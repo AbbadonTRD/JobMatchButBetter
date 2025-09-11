@@ -1,24 +1,43 @@
+@import url('https://fonts.googleapis.com/css2?family=Rational:wght@400;500;600;700&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
-All colors MUST be HSL.
-*/
+/* The Milk Juggers Design System - Inspired by playful, modern job matching */
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
+    /* Brand Colors */
+    --background: 345 50% 95%;
     --foreground: 222.2 84% 4.9%;
-
+    
+    /* Primary Brand Colors */
+    --primary: 222.2 47.4% 11.2%;
+    --primary-foreground: 345 50% 95%;
+    
+    /* Card & Component Colors */
+    --purple: 270 91% 65%;
+    --purple-dark: 250 100% 40%;
+    --blue: 200 100% 70%;
+    --blue-dark: 220 100% 50%;
+    --green: 120 60% 50%;
+    --green-dark: 140 80% 30%;
+    --orange: 25 95% 60%;
+    --orange-dark: 15 100% 50%;
+    
+    /* Gradients */
+    --gradient-purple: linear-gradient(135deg, hsl(var(--purple-dark)), hsl(var(--purple)));
+    --gradient-blue: linear-gradient(135deg, hsl(var(--blue-dark)), hsl(var(--blue)));
+    --gradient-green: linear-gradient(135deg, hsl(var(--green-dark)), hsl(var(--green)));
+    --gradient-orange: linear-gradient(135deg, hsl(var(--orange-dark)), hsl(var(--orange)));
+    --gradient-hero: linear-gradient(135deg, hsl(var(--purple-dark)), hsl(var(--blue-dark)));
+    
+    /* UI Colors */
     --card: 0 0% 100%;
     --card-foreground: 222.2 84% 4.9%;
-
     --popover: 0 0% 100%;
     --popover-foreground: 222.2 84% 4.9%;
-
-    --primary: 222.2 47.4% 11.2%;
-    --primary-foreground: 210 40% 98%;
 
     --secondary: 210 40% 96.1%;
     --secondary-foreground: 222.2 47.4% 11.2%;
