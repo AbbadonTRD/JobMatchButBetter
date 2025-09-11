@@ -1,17 +1,19 @@
 import React from 'react';
+import Navigation from '@/components/Navigation';
 import Hero from '@/components/Hero';
-import Features from '@/components/Features';
-import HowItWorks from '@/components/HowItWorks';
-import DemoSection from '@/components/DemoSection';
+import ProductsSection from '@/components/ProductsSection';
+import InnovationSection from '@/components/InnovationSection';
+import GovernanceSection from '@/components/GovernanceSection';
 import Footer from '@/components/Footer';
 
 const Index = () => {
   return (
-    <div className="min-h-screen bg-background font-rational">
+    <div className="min-h-screen bg-cow-pink font-rational">
+      <Navigation />
       <Hero />
-      <Features />
-      <HowItWorks />
-      <DemoSection />
+      <ProductsSection />
+      <InnovationSection />
+      <GovernanceSection />
       <Footer />
     </div>
   );

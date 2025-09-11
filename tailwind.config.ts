@@ -52,22 +52,14 @@ export default {
           foreground: "hsl(var(--card-foreground))",
         },
         
-        // Brand colors for The Milk Juggers
-        purple: {
-          DEFAULT: "hsl(var(--purple))",
-          dark: "hsl(var(--purple-dark))",
-        },
-        blue: {
-          DEFAULT: "hsl(var(--blue))",
-          dark: "hsl(var(--blue-dark))",
-        },
-        green: {
-          DEFAULT: "hsl(var(--green))",
-          dark: "hsl(var(--green-dark))",
-        },
-        orange: {
-          DEFAULT: "hsl(var(--orange))",
-          dark: "hsl(var(--orange-dark))",
+        // CoW DAO brand colors
+        cow: {
+          pink: "hsl(var(--cow-pink))",
+          purple: "hsl(var(--cow-purple))",
+          blue: "hsl(var(--cow-blue))",
+          green: "hsl(var(--cow-green))",
+          orange: "hsl(var(--cow-orange))",
+          dark: "hsl(var(--cow-dark))",
         },
         
         sidebar: {
