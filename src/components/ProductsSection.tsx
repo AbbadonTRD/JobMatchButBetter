@@ -38,6 +38,16 @@ const ProductsSection: React.FC = () => {
       <div className="max-w-7xl mx-auto">
         {/* Bento Box Container */}
         <div className="bg-white rounded-[3rem] p-8 md:p-12 shadow-lg">
+          {/* Header with colored text */}
+          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-center mb-12 leading-tight">
+            CoW DAO develops the{' '}
+            <span className="text-cow-orange">most user-protective</span>
+            {' '}products in DeFi – so you can{' '}
+            <span className="inline-block bg-cow-purple text-white px-4 py-1 rounded-xl">do more</span>
+            {' '}with{' '}
+            <span className="inline-block bg-cow-blue text-cow-dark px-4 py-1 rounded-xl">less worry</span>
+          </h2>
+
           {/* Products Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {products.map((product, index) => (

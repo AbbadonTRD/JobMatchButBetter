@@ -19,23 +19,6 @@ const Hero: React.FC = () => {
           </h1>
         </div>
 
-        {/* Subtitle */}
-        <div className="bg-white rounded-3xl p-8 md:p-12 shadow-xl max-w-5xl mx-auto">
-          <p className="text-2xl md:text-3xl text-cow-dark leading-relaxed">
-            <span className="font-semibold">CoW DAO develops the </span>
-            <span className="bg-cow-orange/20 px-3 py-1 rounded-xl font-semibold text-cow-orange">
-              most user-protective
-            </span>
-            <span className="font-semibold"> products in DeFi – so you can </span>
-            <span className="bg-cow-purple/20 px-3 py-1 rounded-xl font-semibold text-cow-purple">
-              do more
-            </span>
-            <span className="font-semibold"> with </span>
-            <span className="bg-cow-blue/20 px-3 py-1 rounded-xl font-semibold text-cow-blue">
-              less worry
-            </span>
-          </p>
-        </div>
       </div>
     </section>
   );
