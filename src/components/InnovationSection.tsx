@@ -3,20 +3,24 @@ import { Button } from '@/components/ui/button';
 
 const InnovationSection: React.FC = () => {
   return (
-    <section className="py-20 px-6 bg-gray-50">
+    <section className="py-20 px-6">
       <div className="max-w-4xl mx-auto text-center">
-        <h2 className="text-4xl font-bold text-cow-dark mb-8">Innovation in action</h2>
+        {/* Icon placeholder */}
+        <div className="w-20 h-20 mx-auto mb-8 bg-cow-dark rounded-2xl flex items-center justify-center">
+          <svg className="w-10 h-10 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+          </svg>
+        </div>
+
+        <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-cow-dark mb-6">
+          Innovation in action
+        </h2>
         
-        <p className="text-xl text-gray-600 leading-relaxed mb-12">
-          CoW DAO is famous for pioneering technology at the forefront of intents, MEV protection, and more.
+        <p className="text-lg md:text-xl text-cow-dark/80 mb-8 max-w-2xl mx-auto leading-relaxed">
+          CoW DAO is famous for pioneering technology at the forefront of intents, MEV protection, and more. Whether you're a crypto beginner or an Ethereum OG, you can learn more about these important topics in the CoW DAO Knowledge Base.
         </p>
-        
-        <p className="text-lg text-gray-600 leading-relaxed mb-12">
-          Whether you're a crypto beginner or an Ethereum OG, you can learn more about these important topics 
-          in the CoW DAO Knowledge Base.
-        </p>
-        
-        <Button className="bg-cow-blue text-white hover:bg-blue-600 px-8 py-4 rounded-xl font-semibold text-lg">
+
+        <Button className="bg-cow-dark text-white hover:bg-cow-dark/90 px-8 py-6 text-lg rounded-xl font-semibold">
           Learn more
         </Button>
       </div>
