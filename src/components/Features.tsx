@@ -9,8 +9,13 @@ const Features = () => {
   );
 
   return (
-    <section className="bg-stone-100 text-gray-900 py-20 sm:py-28 overflow-hidden" style={{ fontFamily: "'Inter', sans-serif" }}>
-      <div className="max-w-7xl mx-auto px-6 lg:px-8">
+    <section className="bg-cow-pink text-gray-900 py-20 sm:py-28 pb-32 overflow-hidden relative" style={{ fontFamily: "'Inter', sans-serif" }}>
+      {/* Curved footer cave-in */}
+      <div className="absolute bottom-0 left-0 right-0 h-40 bg-black" style={{
+        borderTopLeftRadius: '120px',
+        borderTopRightRadius: '120px'
+      }}></div>
+      <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
         <div className="text-center mb-16 sm:mb-24">
           <p className="font-semibold text-sm text-green-600 tracking-widest uppercase">FEATURES</p>
           <FontMonoHeader className="mt-4">Powerful Features</FontMonoHeader>
