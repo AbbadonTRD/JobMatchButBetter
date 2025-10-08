@@ -6,30 +6,38 @@ const ProductsSection: React.FC = () => {
     {
       title: "CoW Protocol",
       description: "Open-source, permissionless DEX aggregation protocol",
-      buttonText: "Start building",
-      bgColor: "bg-cow-purple",
-      textColor: "text-white"
+      buttonLabel: "Start building",
+      bgColor: "#42076d",
+      textColor: "#eb9be9",
+      buttonBg: "#eb9be9",
+      buttonTextColor: "#42076d"
     },
     {
       title: "CoW Swap",
       description: "The DEX that lets you do what you want",
-      buttonText: "Start trading", 
-      bgColor: "bg-cow-blue",
-      textColor: "text-cow-dark"
+      buttonLabel: "Start trading", 
+      bgColor: "#84d6fb",
+      textColor: "#102e75",
+      buttonBg: "#102e75",
+      buttonTextColor: "#84d6fb"
     },
     {
       title: "CoW AMM",
       description: "The first MEV-capturing AMM",
-      buttonText: "Deposit liquidity",
-      bgColor: "bg-cow-green",
-      textColor: "text-white"
+      buttonLabel: "Deposit liquidity",
+      bgColor: "#284c14",
+      textColor: "#c6eb87",
+      buttonBg: "#c6eb87",
+      buttonTextColor: "#284c14"
     },
     {
       title: "MEV Blocker",
       description: "The best MEV protection RPC under the sun",
-      buttonText: "Get protected",
-      bgColor: "bg-[#f5e6dc]",
-      textColor: "text-cow-dark"
+      buttonLabel: "Get protected",
+      bgColor: "#fae8d2",
+      textColor: "#da532a",
+      buttonBg: "#da532a",
+      buttonTextColor: "#fae8d2"
     }
   ];
 
@@ -53,24 +61,21 @@ const ProductsSection: React.FC = () => {
             {products.map((product, index) => (
               <div 
                 key={index} 
-                className={`${product.bgColor} ${product.textColor} rounded-3xl p-8 min-h-[320px] flex flex-col justify-between hover:scale-[1.02] transition-transform`}
+                style={{ backgroundColor: product.bgColor, color: product.textColor }}
+                className="rounded-3xl p-8 min-h-[320px] flex flex-col justify-between hover:scale-[1.02] transition-transform"
               >
                 <div>
                   <h3 className="text-2xl md:text-3xl font-bold mb-4">{product.title}</h3>
                   <p className="text-lg mb-6 opacity-90">{product.description}</p>
                   
                   <Button 
-                    className={`${
-                      product.title === "CoW Protocol" 
-                        ? "bg-white/20 text-white hover:bg-white/30" 
-                        : product.title === "CoW Swap"
-                        ? "bg-cow-dark text-white hover:bg-cow-dark/90"
-                        : product.title === "CoW AMM"
-                        ? "bg-white/20 text-white hover:bg-white/30"
-                        : "bg-cow-orange text-white hover:bg-cow-orange/90"
-                    } px-6 py-3 rounded-xl font-semibold transition-all`}
+                    style={{ 
+                      backgroundColor: product.buttonBg, 
+                      color: product.buttonTextColor 
+                    }}
+                    className="px-6 py-3 rounded-xl font-semibold transition-all hover:opacity-90"
                   >
-                    {product.buttonText}
+                    {product.buttonLabel}
                   </Button>
                 </div>
                 
