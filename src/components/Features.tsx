@@ -1,5 +1,6 @@
 import React from 'react';
 import { IphoneMockup } from "@/components/ui/iphone-mockup";
+import { SwipableJobCards } from "@/components/SwipableJobCards";
 
 const Features = () => {
   const FontMonoHeader = ({ children, className = "" }: { children: React.ReactNode; className?: string }) => (
@@ -27,35 +28,7 @@ const Features = () => {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
             <div className="flex justify-center lg:justify-start">
               <IphoneMockup>
-                <div className="w-full h-full bg-white p-4 flex flex-col justify-between">
-                  {/* Card Stack for Swiping */}
-                  <div className="relative flex-grow flex items-center justify-center">
-                    <div className="absolute w-[90%] h-[90%] bg-white border-2 border-stone-200 rounded-2xl -rotate-6 transform"></div>
-                    <div className="absolute w-[95%] h-[95%] bg-white border-2 border-stone-200 rounded-2xl rotate-3 transform"></div>
-                    <div className="absolute w-full h-full bg-white border-2 border-stone-300 rounded-2xl p-4 flex flex-col">
-                      <div className="flex items-center gap-3 mb-3">
-                        <div className="w-10 h-10 bg-blue-500 rounded-lg flex items-center justify-center text-xl">🚀</div>
-                        <div>
-                          <h4 className="font-bold text-sm">Tech Startup Inc.</h4>
-                          <p className="text-xs text-stone-500">San Francisco, CA</p>
-                        </div>
-                      </div>
-                      <p className="text-lg font-bold mb-2">Senior Frontend Developer</p>
-                      <div className="flex gap-2 mb-auto">
-                        <span className="bg-stone-200 text-stone-800 text-xs font-semibold px-2 py-1 rounded">React</span>
-                        <span className="bg-stone-200 text-stone-800 text-xs font-semibold px-2 py-1 rounded">TypeScript</span>
-                      </div>
-                      <div className="w-full text-center bg-green-100 border-2 border-green-300 py-2 rounded-lg">
-                        <p className="text-xl font-bold text-green-700">95% Match</p>
-                      </div>
-                    </div>
-                  </div>
-                  {/* Swipe Buttons */}
-                  <div className="flex justify-around items-center pt-4 flex-shrink-0">
-                    <button className="w-16 h-16 bg-white border-2 border-stone-300 text-red-500 rounded-full flex items-center justify-center text-3xl font-bold hover:bg-red-50 transition">✕</button>
-                    <button className="w-16 h-16 bg-green-500 border-2 border-green-600 text-white rounded-full flex items-center justify-center text-3xl font-bold hover:bg-green-600 transition">♥</button>
-                  </div>
-                </div>
+                <SwipableJobCards />
               </IphoneMockup>
             </div>
             <div className="text-center lg:text-left">

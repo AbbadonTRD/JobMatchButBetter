@@ -3,8 +3,13 @@ import { Button } from '@/components/ui/button';
 
 const GrantsSection: React.FC = () => {
   return (
-    <section className="py-20 px-6">
-      <div className="max-w-4xl mx-auto text-center">
+    <section className="py-20 px-6 pb-32 relative overflow-hidden">
+      {/* Curved footer cave-in */}
+      <div className="absolute bottom-0 left-0 right-0 h-40 bg-cow-dark" style={{
+        borderTopLeftRadius: '120px',
+        borderTopRightRadius: '120px'
+      }}></div>
+      <div className="max-w-4xl mx-auto text-center relative z-10">
         {/* Icon placeholder */}
         <div className="w-20 h-20 mx-auto mb-8 bg-cow-dark rounded-2xl flex items-center justify-center">
           <svg className="w-10 h-10 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
