@@ -13,11 +13,11 @@ const InnovationSection: React.FC = () => {
         </div>
 
         <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-cow-dark mb-6">
-          Innovation in action
+          Job search, reimagined
         </h2>
         
         <p className="text-lg md:text-xl text-cow-dark/80 mb-8 max-w-2xl mx-auto leading-relaxed">
-          CoW DAO is famous for pioneering technology at the forefront of intents, MEV protection, and more. Whether you're a crypto beginner or an Ethereum OG, you can learn more about these important topics in the CoW DAO Knowledge Base.
+          We're pioneering a new way to find jobs—combining AI matching algorithms with an intuitive swipe interface. Whether you're a fresh graduate or a seasoned professional, discover how our platform makes job hunting effortless and effective.
         </p>
 
         <Button className="bg-cow-dark text-white hover:bg-cow-dark/90 px-8 py-6 text-lg rounded-xl font-semibold">

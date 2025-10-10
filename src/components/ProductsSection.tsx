@@ -4,36 +4,36 @@ import { Button } from '@/components/ui/button';
 const ProductsSection: React.FC = () => {
   const products = [
     {
-      title: "CoW Protocol",
-      description: "Open-source, permissionless DEX aggregation protocol",
-      buttonLabel: "Start building",
+      title: "Smart Matching",
+      description: "AI-powered job recommendations based on your skills and preferences",
+      buttonLabel: "Start swiping",
       bgColor: "#42076d",
       textColor: "#eb9be9",
       buttonBg: "#eb9be9",
       buttonTextColor: "#42076d"
     },
     {
-      title: "CoW Swap",
-      description: "The DEX that lets you do what you want",
-      buttonLabel: "Start trading", 
+      title: "Instant Apply",
+      description: "Swipe right to apply instantly—no cover letters required",
+      buttonLabel: "See how it works", 
       bgColor: "#84d6fb",
       textColor: "#102e75",
       buttonBg: "#102e75",
       buttonTextColor: "#84d6fb"
     },
     {
-      title: "CoW AMM",
-      description: "The first MEV-capturing AMM",
-      buttonLabel: "Deposit liquidity",
+      title: "Real-Time Updates",
+      description: "Get notified instantly when employers view your profile",
+      buttonLabel: "Get started",
       bgColor: "#284c14",
       textColor: "#c6eb87",
       buttonBg: "#c6eb87",
       buttonTextColor: "#284c14"
     },
     {
-      title: "MEV Blocker",
-      description: "The best MEV protection RPC under the sun",
-      buttonLabel: "Get protected",
+      title: "Profile Boost",
+      description: "Stand out with AI-optimized resumes and profile highlights",
+      buttonLabel: "Boost your profile",
       bgColor: "#fae8d2",
       textColor: "#da532a",
       buttonBg: "#da532a",
@@ -48,12 +48,12 @@ const ProductsSection: React.FC = () => {
         <div className="bg-white rounded-[3rem] p-8 md:p-12 shadow-lg">
           {/* Header with colored text */}
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-center mb-12 leading-tight">
-            CoW DAO develops the{' '}
-            <span className="text-cow-orange">most user-protective</span>
-            {' '}products in DeFi – so you can{' '}
-            <span className="inline-block bg-cow-purple text-white px-4 py-1 rounded-xl">do more</span>
+            We've built the{' '}
+            <span className="text-cow-orange">smartest job matching</span>
+            {' '}platform – so you can{' '}
+            <span className="inline-block bg-cow-purple text-white px-4 py-1 rounded-xl">find jobs faster</span>
             {' '}with{' '}
-            <span className="inline-block bg-cow-blue text-cow-dark px-4 py-1 rounded-xl">less worry</span>
+            <span className="inline-block bg-cow-blue text-cow-dark px-4 py-1 rounded-xl">less effort</span>
           </h2>
 
           {/* Products Grid */}

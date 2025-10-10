@@ -26,7 +26,7 @@ const GovernanceSection: React.FC = () => {
       )
     },
     {
-      name: "Forum",
+      name: "Career Tips",
       bgColor: "bg-cow-green",
       textColor: "text-white",
       illustration: (
@@ -47,7 +47,7 @@ const GovernanceSection: React.FC = () => {
       )
     },
     {
-      name: "Snapshot",
+      name: "Events",
       bgColor: "bg-[#8b2f2f]",
       textColor: "text-white",
       illustration: (
@@ -79,12 +79,12 @@ const GovernanceSection: React.FC = () => {
           </div>
 
           <h2 className="text-4xl md:text-5xl font-bold text-white mb-6">
-            Governance
+            Join Our Community
           </h2>
           
           <p className="text-lg text-white/90 mb-12 max-w-2xl mx-auto leading-relaxed">
-            Anyone can join CoW DAO by holding{' '}
-            <span className="underline">COW tokens</span>. Tokenholders contribute to CoW DAO's mission by participating in "CoWmunity" discussions on Discord, by adding proposals to the CoW DAO Forum, and by voting on governance actions in Snapshot.
+            Connect with thousands of job seekers and employers in our vibrant community. Share your experiences on{' '}
+            <span className="underline">Discord</span>, discuss career tips in our Forum, and participate in community events to expand your professional network.
           </p>
 
           {/* Platform Cards */}
