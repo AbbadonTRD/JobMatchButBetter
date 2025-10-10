@@ -1,5 +1,4 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 
 const ProductsSection: React.FC = () => {
@@ -8,7 +7,6 @@ const ProductsSection: React.FC = () => {
       title: "Smart Matching",
       description: "AI-powered job recommendations based on your skills and preferences",
       buttonLabel: "Start swiping",
-      buttonLink: "/start-swiping",
       bgColor: "#42076d",
       textColor: "#eb9be9",
       buttonBg: "#eb9be9",
@@ -17,8 +15,7 @@ const ProductsSection: React.FC = () => {
     {
       title: "Instant Apply",
       description: "Swipe right to apply instantly—no cover letters required",
-      buttonLabel: "See how it works",
-      buttonLink: "/how-it-works",
+      buttonLabel: "See how it works", 
       bgColor: "#84d6fb",
       textColor: "#102e75",
       buttonBg: "#102e75",
@@ -28,7 +25,6 @@ const ProductsSection: React.FC = () => {
       title: "Real-Time Updates",
       description: "Get notified instantly when employers view your profile",
       buttonLabel: "Get started",
-      buttonLink: "/get-started",
       bgColor: "#284c14",
       textColor: "#c6eb87",
       buttonBg: "#c6eb87",
@@ -38,7 +34,6 @@ const ProductsSection: React.FC = () => {
       title: "Profile Boost",
       description: "Stand out with AI-optimized resumes and profile highlights",
       buttonLabel: "Boost your profile",
-      buttonLink: "/boost-profile",
       bgColor: "#fae8d2",
       textColor: "#da532a",
       buttonBg: "#da532a",
@@ -73,17 +68,15 @@ const ProductsSection: React.FC = () => {
                   <h3 className="text-2xl md:text-3xl font-bold mb-4">{product.title}</h3>
                   <p className="text-lg mb-6 opacity-90">{product.description}</p>
                   
-                  <Link to={product.buttonLink}>
-                    <Button 
-                      style={{ 
-                        backgroundColor: product.buttonBg, 
-                        color: product.buttonTextColor 
-                      }}
-                      className="px-6 py-3 rounded-xl font-semibold transition-all hover:opacity-90"
-                    >
-                      {product.buttonLabel}
-                    </Button>
-                  </Link>
+                  <Button 
+                    style={{ 
+                      backgroundColor: product.buttonBg, 
+                      color: product.buttonTextColor 
+                    }}
+                    className="px-6 py-3 rounded-xl font-semibold transition-all hover:opacity-90"
+                  >
+                    {product.buttonLabel}
+                  </Button>
                 </div>
                 
                 {/* Product visual placeholder */}
