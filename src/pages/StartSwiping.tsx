@@ -32,18 +32,18 @@ const StartSwiping: React.FC = () => {
           <div className="bg-[#f996ee] rounded-[2rem] overflow-hidden shadow-lg">
             {/* Stats Grid - Pink Background */}
             <div className="px-8 py-6">
-              <div className="grid md:grid-cols-3 gap-8 mb-4 text-center text-black">
+              <div className="grid md:grid-cols-3 gap-8 mb-4 text-center">
                 <div>
-                  <div className="text-4xl md:text-5xl font-bold mb-2">29</div>
-                  <div className="text-sm">active solvers settling batches</div>
+                  <div className="text-4xl md:text-5xl font-bold mb-2 text-[#66018e]">29</div>
+                  <div className="text-sm text-black">active solvers settling batches</div>
                 </div>
                 <div>
-                  <div className="text-4xl md:text-5xl font-bold mb-2">#1</div>
-                  <div className="text-sm">intent-based DEX protocol by volume</div>
+                  <div className="text-4xl md:text-5xl font-bold mb-2 text-[#66018e]">#1</div>
+                  <div className="text-sm text-black">intent-based DEX protocol by volume</div>
                 </div>
                 <div>
-                  <div className="text-4xl md:text-5xl font-bold mb-2">2.1B+</div>
-                  <div className="text-sm">all time transactions</div>
+                  <div className="text-4xl md:text-5xl font-bold mb-2 text-[#66018e]">2.1B+</div>
+                  <div className="text-sm text-black">all time transactions</div>
                 </div>
               </div>
 
