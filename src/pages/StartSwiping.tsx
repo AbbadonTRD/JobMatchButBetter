@@ -1,5 +1,6 @@
 import React from 'react';
 import heroIllustration from '@/assets/hero-illustration.png';
+import protocolWorkflow from '@/assets/protocol-workflow.png';
 
 const StartSwiping: React.FC = () => {
   return (
@@ -30,8 +31,8 @@ const StartSwiping: React.FC = () => {
         <div className="max-w-6xl mx-auto">
           <div className="bg-[#f996ee] rounded-[2rem] overflow-hidden shadow-lg">
             {/* Stats Grid - Pink Background */}
-            <div className="px-8 py-10">
-              <div className="grid md:grid-cols-3 gap-8 mb-6 text-center text-black">
+            <div className="px-8 py-6">
+              <div className="grid md:grid-cols-3 gap-8 mb-4 text-center text-black">
                 <div>
                   <div className="text-4xl md:text-5xl font-bold mb-2">29</div>
                   <div className="text-sm">active solvers settling batches</div>
@@ -54,8 +55,8 @@ const StartSwiping: React.FC = () => {
               </div>
             </div>
 
-            {/* White/Cream Section */}
-            <div className="bg-[#f5e6e8] px-8 py-12 text-center">
+            {/* White Section */}
+            <div className="bg-white px-8 py-12 text-center">
               <div className="w-16 h-16 bg-black rounded-2xl mx-auto mb-6 flex items-center justify-center">
                 <svg className="w-10 h-10 text-white" viewBox="0 0 24 24" fill="currentColor">
                   <path d="M12 2L2 7v10c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-10-5z"/>
@@ -68,9 +69,13 @@ const StartSwiping: React.FC = () => {
                 CoW Protocol leverages intents, batch auctions, and the largest solver network in DeFi to bring surplus-capturing, MEV-protected trades to users
               </p>
               
-              {/* Illustration - Purple Background */}
-              <div className="bg-[#822d9e] rounded-2xl p-8 h-64 flex items-center justify-center">
-                <div className="text-white text-lg">Protocol Workflow Illustration</div>
+              {/* Protocol Workflow Illustration */}
+              <div className="rounded-2xl overflow-hidden">
+                <img 
+                  src={protocolWorkflow} 
+                  alt="Protocol workflow illustration" 
+                  className="w-full"
+                />
               </div>
             </div>
           </div>
