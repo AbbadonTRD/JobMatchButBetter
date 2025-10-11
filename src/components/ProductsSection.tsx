@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 
 const ProductsSection: React.FC = () => {
@@ -7,6 +8,7 @@ const ProductsSection: React.FC = () => {
       title: "Smart Matching",
       description: "AI-powered job recommendations based on your skills and preferences",
       buttonLabel: "Start swiping",
+      buttonLink: "/start-swiping",
       bgColor: "#42076d",
       textColor: "#eb9be9",
       buttonBg: "#eb9be9",
@@ -68,15 +70,17 @@ const ProductsSection: React.FC = () => {
                   <h3 className="text-2xl md:text-3xl font-bold mb-4">{product.title}</h3>
                   <p className="text-lg mb-6 opacity-90">{product.description}</p>
                   
-                  <Button 
-                    style={{ 
-                      backgroundColor: product.buttonBg, 
-                      color: product.buttonTextColor 
-                    }}
-                    className="px-6 py-3 rounded-xl font-semibold transition-all hover:opacity-90"
-                  >
-                    {product.buttonLabel}
-                  </Button>
+                  <Link to={product.buttonLink || "#"}>
+                    <Button 
+                      style={{ 
+                        backgroundColor: product.buttonBg, 
+                        color: product.buttonTextColor 
+                      }}
+                      className="px-6 py-3 rounded-xl font-semibold transition-all hover:opacity-90"
+                    >
+                      {product.buttonLabel}
+                    </Button>
+                  </Link>
                 </div>
                 
                 {/* Product visual placeholder */}
