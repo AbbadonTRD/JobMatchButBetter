@@ -112,7 +112,8 @@ const InstantApply: React.FC = () => {
             {/* Content */}
             <div className="px-10 pt-8 mb-8">
               <h1 className="text-5xl md:text-6xl font-bold text-white mb-6 leading-tight tracking-tight" style={{ fontFamily: 'Rational, sans-serif' }}>
-                Instant job<br />applications are here
+                Instant job<br />
+                <span className="bg-white/10 px-3 rounded-lg inline-block">applications</span> are here
               </h1>
               <p className="text-gray-400 text-lg" style={{ fontFamily: 'Rational, sans-serif' }}>
                 Apply to any job, hassle-free
