@@ -43,7 +43,7 @@ const WaitlistSection: React.FC = () => {
           Join the Waitlist
         </h2>
         
-        <p className="text-lg md:text-xl text-white/70 max-w-2xl mx-auto mb-12">
+        <p className="text-lg md:text-xl text-cow-dark/80 max-w-2xl mx-auto mb-12">
           Be among the first to experience the future of job matching. 
           Swipe your way to your dream career and get notified when we launch.
         </p>
@@ -55,7 +55,7 @@ const WaitlistSection: React.FC = () => {
               placeholder="your.email@example.com"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="flex-1 h-12 bg-white/10 border-white/20 text-white placeholder:text-white/50 focus:border-cow-blue focus:ring-cow-blue"
+              className="flex-1 h-12 bg-white/10 border-cow-dark/30 text-cow-dark placeholder:text-cow-dark/60 focus:border-cow-blue focus:ring-cow-blue"
               disabled={isSubmitting}
             />
             <Button
@@ -68,7 +68,7 @@ const WaitlistSection: React.FC = () => {
           </div>
         </form>
         
-        <p className="text-sm text-white/50 mt-6">
+        <p className="text-sm text-cow-dark/60 mt-6">
           No spam, ever. We respect your inbox.
         </p>
       </div>
