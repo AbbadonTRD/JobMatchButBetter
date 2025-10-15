@@ -52,12 +52,14 @@ const StartBuilding: React.FC = () => {
               </div>
             ))}
           </div>
-          <button 
-            onClick={() => navigate('/')}
-            className="bg-white text-[#822d9e] hover:bg-gray-100 rounded-full px-12 py-4 text-lg font-bold transition-colors shadow-lg"
-          >
-            Get Started Now
-          </button>
+          <div className="bg-white/10 rounded-2xl px-8 py-6 backdrop-blur-sm">
+            <p className="text-white text-xl font-semibold">
+              🚧 Currently in Development
+            </p>
+            <p className="text-white/80 mt-2">
+              We're building something amazing. Stay tuned!
+            </p>
+          </div>
         </div>
       </section>
     </div>
