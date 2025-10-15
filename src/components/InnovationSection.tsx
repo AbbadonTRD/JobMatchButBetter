@@ -1,8 +1,18 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Button } from '@/components/ui/button';
+import { PdfModal } from '@/components/PdfModal';
 
 const InnovationSection: React.FC = () => {
+  const [isPdfModalOpen, setIsPdfModalOpen] = useState(false);
+
   return (
+    <>
+      <PdfModal
+        isOpen={isPdfModalOpen}
+        onClose={() => setIsPdfModalOpen(false)}
+        pdfUrl="/documents/JobMatch-App_Projektantrag_v1.10.pdf"
+        title="JobMatch-App Projektantrag"
+      />
     <section className="py-20 px-6 font-rational">
       <div className="max-w-4xl mx-auto text-center">
         {/* Icon placeholder */}
@@ -20,11 +30,15 @@ const InnovationSection: React.FC = () => {
           We're pioneering a new way to find jobs—combining AI matching algorithms with an intuitive swipe interface. Whether you're a fresh graduate or a seasoned professional, discover how our platform makes job hunting effortless and effective.
         </p>
 
-        <Button className="bg-cow-dark text-white hover:bg-cow-dark/90 px-8 py-6 text-lg rounded-xl font-semibold">
+        <Button 
+          className="bg-cow-dark text-white hover:bg-cow-dark/90 px-8 py-6 text-lg rounded-xl font-semibold"
+          onClick={() => setIsPdfModalOpen(true)}
+        >
           Learn more
         </Button>
       </div>
     </section>
+    </>
   );
 };
 
