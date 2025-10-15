@@ -15,11 +15,11 @@ const ProfileBoost: React.FC = () => {
   const navigate = useNavigate();
   
   return (
-    <div className="w-full bg-[#fae8d2] font-rational">
+    <div className="w-full min-h-screen bg-[#fae8d2] font-rational">
       <BackButton variant="dark" />
       
       {/* Hero Section */}
-      <section className="min-h-screen flex items-center px-6 md:px-12 py-20 bg-[#fae8d2]">
+      <section className="min-h-screen flex items-center px-6 md:px-12 py-20">
         <div className="max-w-7xl mx-auto w-full grid md:grid-cols-2 gap-16 items-center">
           {/* Left Content */}
           <div>
@@ -43,9 +43,9 @@ const ProfileBoost: React.FC = () => {
       </section>
 
       {/* Draggable Cards Section */}
-      <section className="px-6 relative bg-[#fae8d2] py-20">
+      <section className="px-6 relative min-h-screen py-20">
         <DraggableCardContainer className="relative flex min-h-screen w-full items-center justify-center">
-          <p className="absolute top-1/2 mx-auto max-w-2xl -translate-y-3/4 text-center text-2xl font-black text-[#da532a]/40 md:text-4xl z-0">
+          <p className="absolute top-1/2 mx-auto max-w-2xl -translate-y-3/4 text-center text-2xl font-black text-[#da532a]/40 md:text-4xl z-0 pointer-events-none">
             Explore AI-powered profile enhancements. Drag the cards to discover how we boost your visibility.
           </p>
           {[
@@ -98,7 +98,7 @@ const ProfileBoost: React.FC = () => {
       </section>
 
       {/* How It Works Section */}
-      <section className="py-20 px-6 bg-[#fae8d2]">
+      <section className="py-20 px-6">
         <div className="max-w-7xl mx-auto">
           {/* Icon */}
           <div className="flex justify-center mb-8">
