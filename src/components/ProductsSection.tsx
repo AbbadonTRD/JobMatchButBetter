@@ -1,8 +1,20 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
+import { MultiStepLoader } from '@/components/ui/multi-step-loader';
+import { IconSquareRoundedX } from '@tabler/icons-react';
 
 const ProductsSection: React.FC = () => {
+  const [loading, setLoading] = useState(false);
+
+  const loadingStates = [
+    { text: "Setting up notifications..." },
+    { text: "Connecting to your profile..." },
+    { text: "Syncing with employers..." },
+    { text: "Enabling real-time alerts..." },
+    { text: "You're all set!" },
+  ];
+
   const products = [
     {
       title: "Smart Matching",
@@ -46,6 +58,17 @@ const ProductsSection: React.FC = () => {
 
   return (
     <section className="py-20 px-6">
+      <MultiStepLoader loadingStates={loadingStates} loading={loading} duration={2000} loop={false} />
+      
+      {loading && (
+        <button
+          className="fixed top-4 right-4 text-black dark:text-white z-[120]"
+          onClick={() => setLoading(false)}
+        >
+          <IconSquareRoundedX className="h-10 w-10" />
+        </button>
+      )}
+
       <div className="max-w-7xl mx-auto">
         {/* Bento Box Container */}
         <div className="bg-white rounded-[3rem] p-8 md:p-12 shadow-lg">
@@ -71,8 +94,9 @@ const ProductsSection: React.FC = () => {
                   <h3 className="text-2xl md:text-3xl font-bold mb-4">{product.title}</h3>
                   <p className="text-lg mb-6 opacity-90">{product.description}</p>
                   
-                  <Link to={product.buttonLink || "#"}>
+                  {product.buttonLabel === "Get notified" ? (
                     <Button 
+                      onClick={() => setLoading(true)}
                       style={{ 
                         backgroundColor: product.buttonBg, 
                         color: product.buttonTextColor 
@@ -81,7 +105,19 @@ const ProductsSection: React.FC = () => {
                     >
                       {product.buttonLabel}
                     </Button>
-                  </Link>
+                  ) : (
+                    <Link to={product.buttonLink || "#"}>
+                      <Button 
+                        style={{ 
+                          backgroundColor: product.buttonBg, 
+                          color: product.buttonTextColor 
+                        }}
+                        className="px-6 py-3 rounded-xl font-semibold transition-all hover:opacity-90"
+                      >
+                        {product.buttonLabel}
+                      </Button>
+                    </Link>
+                  )}
                 </div>
                 
                 {/* Product visual placeholder */}
