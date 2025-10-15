@@ -84,7 +84,7 @@ const GovernanceSection: React.FC = () => {
           
           <p className="text-lg text-white/90 mb-12 max-w-2xl mx-auto leading-relaxed">
             Connect with thousands of job seekers and employers in our vibrant community. Share your experiences on{' '}
-            <span className="underline">Discord</span>, discuss career tips in our Forum, and participate in community events to expand your professional network.
+            <span className="underline">Slack</span>, discuss career tips in our Forum, and participate in community events to expand your professional network.
           </p>
 
           {/* Platform Cards */}
