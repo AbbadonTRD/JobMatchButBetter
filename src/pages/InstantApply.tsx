@@ -4,8 +4,6 @@ import FeaturesGrid from '@/components/ui/features-grid';
 import GlobalJobsSection from '@/components/GlobalJobsSection';
 import BackButton from '@/components/BackButton';
 import { PointerHighlight } from '@/components/ui/pointer-highlight';
-import { Meteors } from '@/components/ui/meteors';
-import { Spotlight } from '@/components/ui/spotlight-new';
 
 const InstantApply: React.FC = () => {
   const [activeTab, setActiveTab] = useState('apply');
@@ -66,9 +64,6 @@ const InstantApply: React.FC = () => {
 
   return (
     <div className="min-h-screen flex flex-col relative font-rational" style={{ backgroundColor: '#0e0f2d' }}>
-      <div className="fixed inset-0 pointer-events-none overflow-hidden z-0">
-        <Spotlight />
-      </div>
       <BackButton variant="light" />
 
       <div className="w-full max-w-6xl mx-auto flex-1 flex items-center justify-center pt-80 pb-20 px-4">
@@ -112,9 +107,6 @@ const InstantApply: React.FC = () => {
 
             {/* Content */}
             <div className="px-10 pt-20 mb-12 relative overflow-hidden rounded-[2.5rem]">
-              <div className="absolute inset-0 overflow-hidden rounded-[2.5rem]">
-                <Meteors number={40} />
-              </div>
               <h1 className="text-5xl md:text-6xl font-bold text-white mb-6 leading-tight tracking-tight relative z-10 font-rational">
                 Instant job<br />
                 <PointerHighlight rectangleClassName="border-white/50" pointerClassName="text-white">
