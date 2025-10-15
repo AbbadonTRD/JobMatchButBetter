@@ -43,9 +43,9 @@ const ProfileBoost: React.FC = () => {
       </section>
 
       {/* Draggable Cards Section */}
-      <section className="py-20 px-6">
-        <DraggableCardContainer className="relative flex min-h-screen w-full items-center justify-center overflow-clip bg-[#fae8d2]">
-          <p className="absolute top-1/2 mx-auto max-w-2xl -translate-y-3/4 text-center text-2xl font-black text-[#da532a]/40 md:text-4xl">
+      <section className="py-20 px-6 relative">
+        <DraggableCardContainer className="relative flex min-h-screen w-full items-center justify-center bg-[#fae8d2]">
+          <p className="absolute top-1/2 mx-auto max-w-2xl -translate-y-3/4 text-center text-2xl font-black text-[#da532a]/40 md:text-4xl z-0">
             Explore AI-powered profile enhancements. Drag the cards to discover how we boost your visibility.
           </p>
           {[
