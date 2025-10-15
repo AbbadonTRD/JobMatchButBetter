@@ -22,10 +22,16 @@ const RocketLaunchIcon = () => (
   </svg>
 );
 
+const HeartIcon = () => (
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="w-8 h-8">
+    <path d="M11.645 20.91l-.007-.003-.022-.012a15.247 15.247 0 01-.383-.218 25.18 25.18 0 01-4.244-3.17C4.688 15.36 2.25 12.174 2.25 8.25 2.25 5.322 4.714 3 7.688 3A5.5 5.5 0 0112 5.052 5.5 5.5 0 0116.313 3c2.973 0 5.437 2.322 5.437 5.25 0 3.925-2.438 7.111-4.739 9.256a25.175 25.175 0 01-4.244 3.17 15.247 15.247 0 01-.383.219l-.022.012-.007.004-.003.001a.752.752 0 01-.704 0l-.003-.001z" />
+  </svg>
+);
+
 const jobs = [
-  { id: 3, company: "Innovate Inc.", logo: <LightBulbIcon />, logoBg: "bg-yellow-500", title: "Product Designer", tags: ["UI/UX", "Figma"], match: "88%", matchBg: "bg-yellow-100", matchBorder: "border-yellow-300", matchText: "text-yellow-700" },
-  { id: 2, company: "DataCorp", logo: <ChartBarIcon />, logoBg: "bg-purple-500", title: "Data Scientist", tags: ["Python", "SQL"], match: "92%", matchBg: "bg-green-100", matchBorder: "border-green-300", matchText: "text-green-700" },
-  { id: 1, company: "Tech Startup Inc.", logo: <RocketLaunchIcon />, logoBg: "bg-blue-500", title: "Senior Frontend Developer", tags: ["React", "TypeScript"], match: "95%", matchBg: "bg-green-100", matchBorder: "border-green-300", matchText: "text-green-700" },
+  { id: 3, company: "Innovate Inc.", logo: <LightBulbIcon />, logoBg: "bg-yellow-500", title: "Product Designer", tags: ["UI/UX", "Figma"], match: "88%", matchBg: "bg-yellow-100", matchBorder: "border-yellow-300", matchText: "text-yellow-700", description: "Design intuitive and beautiful user interfaces. Collaborate with product managers and engineers to solve complex interaction design problems." },
+  { id: 2, company: "DataCorp", logo: <ChartBarIcon />, logoBg: "bg-purple-500", title: "Data Scientist", tags: ["Python", "SQL"], match: "92%", matchBg: "bg-green-100", matchBorder: "border-green-300", matchText: "text-green-700", description: "Leverage data to drive business solutions. Develop machine learning models and perform large-scale data analysis to extract key insights." },
+  { id: 1, company: "Tech Startup Inc.", logo: <RocketLaunchIcon />, logoBg: "bg-blue-500", title: "Senior Frontend Developer", tags: ["React", "TypeScript"], match: "95%", matchBg: "bg-green-100", matchBorder: "border-green-300", matchText: "text-green-700", description: "Build and maintain our next-generation web applications using modern technologies. You will lead frontend development and mentor junior engineers." },
 ];
 
 const cardVariants = {
@@ -92,12 +98,13 @@ export const SwipableJobCards = () => {
                 </div>
               </div>
               <p className="text-lg font-bold mb-2">{topCard.title}</p>
-              <div className="flex gap-2 mb-auto">
+              <div className="flex gap-2 mb-2">
                 {topCard.tags.map(tag => (
                   <span key={tag} className="bg-stone-200 text-stone-800 text-xs font-semibold px-2 py-1 rounded">{tag}</span>
                 ))}
               </div>
-              <div className={`w-full text-center ${topCard.matchBg} border-2 ${topCard.matchBorder} py-2 rounded-lg`}>
+              <p className="text-xs text-stone-600 leading-relaxed my-3">{topCard.description}</p>
+              <div className="w-full text-center mt-auto bg-green-100 border-2 border-green-300 py-2 rounded-lg">
                 <p className={`text-xl font-bold ${topCard.matchText}`}>{topCard.match}</p>
               </div>
             </motion.div>
@@ -106,7 +113,7 @@ export const SwipableJobCards = () => {
       </div>
       <div className="flex justify-around items-center pt-4 flex-shrink-0">
         <button onClick={() => swipe(-1)} className="w-16 h-16 bg-white border-2 border-stone-300 text-red-500 rounded-full flex items-center justify-center text-3xl font-bold hover:bg-red-50 transition active:scale-90">✕</button>
-        <button onClick={() => swipe(1)} className="w-16 h-16 bg-green-500 border-2 border-green-600 text-white rounded-full flex items-center justify-center text-3xl font-bold hover:bg-green-600 transition active:scale-90">♥</button>
+        <button onClick={() => swipe(1)} className="w-16 h-16 bg-green-500 border-2 border-green-600 text-white rounded-full flex items-center justify-center transition active:scale-90 hover:bg-green-600"><HeartIcon /></button>
       </div>
     </div>
   );
