@@ -3,7 +3,7 @@ import React from 'react';
 const GovernanceSection: React.FC = () => {
   const platforms = [
     {
-      name: "Discord",
+      name: "Slack",
       bgColor: "bg-[#f5c2b8]",
       textColor: "text-cow-dark",
       illustration: (
