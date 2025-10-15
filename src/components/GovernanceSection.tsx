@@ -8,20 +8,18 @@ const GovernanceSection: React.FC = () => {
       textColor: "text-cow-dark",
       illustration: (
         <svg viewBox="0 0 200 200" className="w-full h-full">
-          {/* Discord chat bubbles */}
-          <ellipse cx="100" cy="90" rx="80" ry="60" fill="#6b46c1" />
-          <ellipse cx="100" cy="90" rx="65" ry="48" fill="#8b5cf6" />
-          <rect x="50" y="70" width="40" height="8" rx="4" fill="#e9d5ff" />
-          <rect x="50" y="85" width="55" height="8" rx="4" fill="#e9d5ff" />
+          {/* Slack logo - hash/hashtag symbol */}
+          {/* Vertical bars */}
+          <rect x="70" y="60" width="18" height="50" rx="9" fill="#E01E5A" />
+          <rect x="112" y="90" width="18" height="50" rx="9" fill="#36C5F0" />
           
-          <ellipse cx="100" cy="130" rx="60" ry="45" fill="#6b46c1" />
-          <ellipse cx="100" cy="130" rx="48" ry="36" fill="#8b5cf6" />
-          <rect x="80" y="115" width="35" height="8" rx="4" fill="#e9d5ff" />
-          <rect x="80" y="130" width="45" height="8" rx="4" fill="#e9d5ff" />
+          {/* Horizontal bars */}
+          <rect x="60" y="70" width="50" height="18" rx="9" fill="#2EB67D" />
+          <rect x="90" y="112" width="50" height="18" rx="9" fill="#ECB22E" />
           
-          {/* Red accent dots */}
-          <circle cx="150" cy="70" r="12" fill="#ef4444" />
-          <circle cx="60" cy="145" r="15" fill="#dc2626" />
+          {/* Small accent circles */}
+          <circle cx="145" cy="75" r="8" fill="#E01E5A" />
+          <circle cx="55" cy="125" r="8" fill="#36C5F0" />
         </svg>
       )
     },
