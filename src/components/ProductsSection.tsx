@@ -73,7 +73,7 @@ const ProductsSection: React.FC = () => {
         {/* Bento Box Container */}
         <div className="bg-white rounded-[3rem] p-8 md:p-12 shadow-lg">
           {/* Header with colored text */}
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-center mb-12 leading-tight">
+          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-center mb-12 leading-tight font-rational">
             We've built the{' '}
             <span className="text-cow-orange">smartest job matching</span>
             {' '}platform – so you can{' '}
