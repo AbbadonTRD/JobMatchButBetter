@@ -93,17 +93,19 @@ const InstantApply: React.FC = () => {
                 <button
                   key={tab}
                   onClick={() => setActiveTab(tab.toLowerCase())}
-                  className={`text-base font-semibold transition-colors font-rational px-4 py-2 rounded-lg border-2 ${
+                  className={`text-base font-semibold transition-colors font-rational px-3 py-2 relative ${
                     activeTab === tab.toLowerCase() 
-                      ? 'text-white border-white/30' 
+                      ? 'text-white' 
                       : 'text-gray-500 hover:text-gray-400'
                   }`}
-                  style={{ 
-                    borderColor: activeTab === tab.toLowerCase() ? '#18193b' : '#18193b',
-                    backgroundColor: '#18193b'
-                  }}
                 >
                   {tab}
+                  {activeTab === tab.toLowerCase() && (
+                    <div 
+                      className="absolute bottom-0 left-0 right-0 h-0.5" 
+                      style={{ backgroundColor: '#18193b' }}
+                    />
+                  )}
                 </button>
               ))}
             </div>
