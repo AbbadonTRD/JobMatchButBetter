@@ -30,9 +30,9 @@ export const DraggableCardBody = ({
   const velocityY = useVelocity(mouseY);
 
   const springConfig = {
-    stiffness: 150,
-    damping: 15,
-    mass: 0.3,
+    stiffness: 100,
+    damping: 20,
+    mass: 0.5,
   };
 
   const rotateX = useSpring(
@@ -81,9 +81,6 @@ export const DraggableCardBody = ({
     <motion.div
       ref={cardRef}
       drag
-      dragElastic={0.8}
-      dragTransition={{ bounceStiffness: 200, bounceDamping: 15 }}
-      dragMomentum={true}
       onDragStart={() => {
         document.body.style.cursor = "grabbing";
       }}
@@ -125,14 +122,16 @@ export const DraggableCardBody = ({
         // Bounce back to original position for vertical or small horizontal drags
         animate(x, 0, {
           type: "spring",
-          stiffness: 200,
-          damping: 20,
+          stiffness: 50,
+          damping: 15,
+          mass: 0.8,
         });
         
         animate(y, 0, {
           type: "spring",
-          stiffness: 200,
-          damping: 20,
+          stiffness: 50,
+          damping: 15,
+          mass: 0.8,
         });
       }}
       style={{
