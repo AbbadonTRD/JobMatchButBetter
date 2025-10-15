@@ -39,7 +39,7 @@ const WaitlistSection: React.FC = () => {
       <BackgroundBeams />
       
       <div className="max-w-4xl mx-auto text-center relative z-10">
-        <h2 className="text-5xl md:text-7xl font-black text-white mb-6 leading-tight">
+        <h2 className="text-5xl md:text-7xl font-black text-cow-dark mb-6 leading-tight">
           Join the Waitlist
         </h2>
         
