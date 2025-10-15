@@ -68,7 +68,7 @@ const GovernanceSection: React.FC = () => {
   ];
 
   return (
-    <section className="py-20 px-6">
+    <section className="py-20 px-6 font-rational">
       <div className="max-w-5xl mx-auto">
         <div className="bg-[#21191a] rounded-[3rem] p-8 md:p-16 text-center">
           {/* Icon placeholder */}

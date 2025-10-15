@@ -3,7 +3,7 @@ import { Button } from '@/components/ui/button';
 
 const InnovationSection: React.FC = () => {
   return (
-    <section className="py-20 px-6">
+    <section className="py-20 px-6 font-rational">
       <div className="max-w-4xl mx-auto text-center">
         {/* Icon placeholder */}
         <div className="w-20 h-20 mx-auto mb-8 bg-cow-dark rounded-2xl flex items-center justify-center">

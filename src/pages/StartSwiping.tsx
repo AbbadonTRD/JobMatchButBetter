@@ -8,7 +8,7 @@ const StartSwiping: React.FC = () => {
   const navigate = useNavigate();
   
   return (
-    <div className="min-h-screen bg-[#f5e6e8]">
+    <div className="min-h-screen bg-[#f5e6e8] font-rational">
       <BackButton variant="dark" />
       
       {/* Hero Section */}

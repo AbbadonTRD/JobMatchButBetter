@@ -65,7 +65,7 @@ const InstantApply: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen flex flex-col relative" style={{ backgroundColor: '#0e0f2d' }}>
+    <div className="min-h-screen flex flex-col relative font-rational" style={{ backgroundColor: '#0e0f2d' }}>
       <div className="fixed inset-0 pointer-events-none overflow-hidden z-0">
         <Spotlight />
       </div>

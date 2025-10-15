@@ -42,7 +42,7 @@ const SuccessStories: React.FC = () => {
   ];
   
   return (
-    <div className="min-h-screen bg-[#f5e6e8]">
+    <div className="min-h-screen bg-[#f5e6e8] font-rational">
       <BackButton to="/start-swiping" label="Back" variant="dark" />
 
       {/* Success Stories Section */}

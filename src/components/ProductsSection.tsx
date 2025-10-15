@@ -57,7 +57,7 @@ const ProductsSection: React.FC = () => {
   ];
 
   return (
-    <section className="py-20 px-6">
+    <section className="py-20 px-6 font-rational">
       <MultiStepLoader loadingStates={loadingStates} loading={loading} duration={2000} loop={false} />
       
       {loading && (

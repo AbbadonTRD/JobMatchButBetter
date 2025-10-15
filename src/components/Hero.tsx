@@ -2,7 +2,7 @@ import React from 'react';
 
 const Hero: React.FC = () => {
   return (
-    <section className="min-h-screen bg-cow-pink flex items-center justify-center px-6 pt-20 relative overflow-hidden">
+    <section className="min-h-screen bg-cow-pink flex items-center justify-center px-6 pt-20 relative overflow-hidden font-rational">
       {/* Background decorative elements */}
       <div className="absolute top-1/4 right-1/4 w-64 h-64 bg-white/30 rounded-full opacity-60"></div>
       <div className="absolute bottom-1/3 left-1/4 w-32 h-32 bg-white/20 rounded-full opacity-40"></div>

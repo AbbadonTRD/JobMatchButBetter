@@ -3,7 +3,7 @@ import BackButton from '@/components/BackButton';
 
 const StartBuilding: React.FC = () => {
   return (
-    <div className="min-h-screen bg-[#822d9e]">
+    <div className="min-h-screen bg-[#822d9e] font-rational">
       <BackButton to="/start-swiping" label="Back" variant="light" />
 
       {/* Start Building Section */}
