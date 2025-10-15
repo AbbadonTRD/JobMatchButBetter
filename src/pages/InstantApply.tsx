@@ -89,7 +89,10 @@ const InstantApply: React.FC = () => {
             }}
           >
             {/* Tabs - Now inside the outline */}
-            <div className="flex gap-10 px-10 pt-10 pb-6">
+            <div 
+              className="flex gap-10 px-10 pt-10 pb-6 rounded-t-[2rem]"
+              style={{ backgroundColor: '#18193b' }}
+            >
               {['Apply', 'Search', 'Track'].map((tab) => (
                 <button
                   key={tab}
