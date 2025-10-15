@@ -24,6 +24,12 @@
     --cow-orange: 10 75% 55%;
     --cow-dark: 220 13% 18%;
     
+    /* Instant Apply Section Colors */
+    --apply-bg: 235 50% 12%;
+    --apply-card-border: 236 44% 16%;
+    --apply-card-bg: 236 49% 9%;
+    --apply-button: 189 100% 80%;
+    
     /* UI Colors */
     --card: 0 0% 100%;
     --card-foreground: 220 13% 18%;
