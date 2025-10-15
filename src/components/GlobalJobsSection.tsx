@@ -5,15 +5,15 @@ import { World } from "@/components/ui/globe";
 export default function GlobalJobsSection() {
   const globeConfig = {
     pointSize: 4,
-    globeColor: "#062056",
+    globeColor: "#1a1f3a",
     showAtmosphere: true,
-    atmosphereColor: "#FFFFFF",
-    atmosphereAltitude: 0.1,
-    emissive: "#062056",
-    emissiveIntensity: 0.1,
-    shininess: 0.9,
-    polygonColor: "rgba(255,255,255,0.7)",
-    ambientLight: "#38bdf8",
+    atmosphereColor: "#4a90e2",
+    atmosphereAltitude: 0.15,
+    emissive: "#1a1f3a",
+    emissiveIntensity: 0.2,
+    shininess: 0.95,
+    polygonColor: "rgba(100,149,237,0.5)",
+    ambientLight: "#ffffff",
     directionalLeftLight: "#ffffff",
     directionalTopLight: "#ffffff",
     pointLight: "#ffffff",
@@ -408,10 +408,10 @@ export default function GlobalJobsSection() {
           transition={{
             duration: 1,
           }}
-          className="text-center mb-8 z-50 relative"
+          className="text-center mb-8 md:mb-12 z-50 relative pt-8 md:pt-0"
         >
           <h2 
-            className="text-4xl md:text-5xl font-bold text-white mb-4"
+            className="text-3xl md:text-5xl font-bold text-white mb-4"
             style={{ fontFamily: 'Rational, sans-serif' }}
           >
             Connect with opportunities
@@ -419,7 +419,7 @@ export default function GlobalJobsSection() {
             <span className="bg-white/10 px-3 rounded-lg inline-block mt-2">worldwide</span>
           </h2>
           <p 
-            className="text-gray-400 text-lg max-w-2xl mx-auto"
+            className="text-gray-400 text-base md:text-lg max-w-2xl mx-auto"
             style={{ fontFamily: 'Rational, sans-serif' }}
           >
             Apply to jobs from companies across the globe. One tap, instant connection.
@@ -431,7 +431,7 @@ export default function GlobalJobsSection() {
             backgroundImage: 'linear-gradient(to bottom, transparent, #0e0f2d)'
           }}
         />
-        <div className="absolute w-full -bottom-20 h-72 md:h-full z-10">
+        <div className="absolute w-full top-48 md:top-auto md:-bottom-20 h-[500px] md:h-72 md:h-full z-10">
           <World data={sampleArcs} globeConfig={globeConfig} />
         </div>
       </div>
