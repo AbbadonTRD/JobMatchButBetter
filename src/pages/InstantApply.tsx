@@ -1,11 +1,66 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
+import { IconClick, IconRocket, IconShieldCheck, IconSearch, IconFilter, IconBriefcase, IconBell, IconTrendingUp, IconCheckbox } from '@tabler/icons-react';
 import FeaturesGrid from '@/components/ui/features-grid';
 
 const InstantApply: React.FC = () => {
   const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState('apply');
+
+  const tabContent = {
+    apply: [
+      {
+        title: "One-Tap Application",
+        description: "Apply to jobs instantly with a single tap. No repetitive forms or lengthy applications required.",
+        icon: <IconClick className="w-8 h-8" />,
+      },
+      {
+        title: "Smart Autofill",
+        description: "Your profile automatically fills application fields, saving you hours of manual data entry.",
+        icon: <IconRocket className="w-8 h-8" />,
+      },
+      {
+        title: "Secure & Private",
+        description: "Your data is encrypted and only shared with employers you choose to apply to.",
+        icon: <IconShieldCheck className="w-8 h-8" />,
+      },
+    ],
+    search: [
+      {
+        title: "Advanced Filters",
+        description: "Filter jobs by salary, location, remote options, experience level, and company size.",
+        icon: <IconFilter className="w-8 h-8" />,
+      },
+      {
+        title: "Smart Recommendations",
+        description: "AI-powered job suggestions based on your skills, experience, and career goals.",
+        icon: <IconSearch className="w-8 h-8" />,
+      },
+      {
+        title: "Company Insights",
+        description: "Get detailed information about company culture, benefits, and employee reviews.",
+        icon: <IconBriefcase className="w-8 h-8" />,
+      },
+    ],
+    track: [
+      {
+        title: "Real-Time Updates",
+        description: "Get instant notifications when employers view your application or respond to your profile.",
+        icon: <IconBell className="w-8 h-8" />,
+      },
+      {
+        title: "Application Analytics",
+        description: "Track your application success rate and get insights on how to improve your profile.",
+        icon: <IconTrendingUp className="w-8 h-8" />,
+      },
+      {
+        title: "Interview Scheduler",
+        description: "Manage all your interviews in one place with automatic calendar integration.",
+        icon: <IconCheckbox className="w-8 h-8" />,
+      },
+    ],
+  };
 
   return (
     <div className="min-h-screen py-12 px-4" style={{ backgroundColor: '#0e0f2d' }}>
@@ -62,7 +117,7 @@ const InstantApply: React.FC = () => {
             </div>
 
             {/* Features Grid */}
-            <FeaturesGrid />
+            <FeaturesGrid features={tabContent[activeTab as keyof typeof tabContent]} />
           </div>
         </div>
       </div>
