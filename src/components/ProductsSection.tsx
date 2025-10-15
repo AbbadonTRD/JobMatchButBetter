@@ -49,6 +49,7 @@ const ProductsSection: React.FC = () => {
       title: "Profile Boost",
       description: "Stand out with AI-optimized resumes and profile highlights",
       buttonLabel: "Boost your profile",
+      buttonLink: "/profile-boost",
       bgColor: "#fae8d2",
       textColor: "#da532a",
       buttonBg: "#da532a",
