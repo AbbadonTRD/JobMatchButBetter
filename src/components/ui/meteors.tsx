@@ -31,8 +31,8 @@ export const Meteors = ({
               className,
             )}
             style={{
-              top: "0px",
-              left: `${50 + (idx % 2 === 0 ? 1 : -1) * Math.random() * 30}%`,
+              top: `${Math.random() * 100}%`,
+              left: `${Math.random() * 100}%`,
               animationDelay: Math.random() * 5 + "s",
               animationDuration: Math.floor(Math.random() * (10 - 5) + 5) + "s",
             }}
