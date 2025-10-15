@@ -4,6 +4,7 @@ import FeaturesGrid from '@/components/ui/features-grid';
 import GlobalJobsSection from '@/components/GlobalJobsSection';
 import BackButton from '@/components/BackButton';
 import { PointerHighlight } from '@/components/ui/pointer-highlight';
+import { Spotlight } from '@/components/ui/spotlight-new';
 
 const InstantApply: React.FC = () => {
   const [activeTab, setActiveTab] = useState('apply');
@@ -64,6 +65,14 @@ const InstantApply: React.FC = () => {
 
   return (
     <div className="min-h-screen flex flex-col relative font-rational" style={{ backgroundColor: '#0e0f2d' }}>
+      <div className="fixed inset-0 pointer-events-none overflow-hidden z-0">
+        <Spotlight 
+          gradientFirst="radial-gradient(68.54% 68.72% at 55.02% 31.46%, hsla(210, 100%, 85%, .04) 0, hsla(210, 100%, 55%, .01) 50%, hsla(210, 100%, 45%, 0) 80%)"
+          gradientSecond="radial-gradient(50% 50% at 50% 50%, hsla(210, 100%, 85%, .03) 0, hsla(210, 100%, 55%, .01) 80%, transparent 100%)"
+          gradientThird="radial-gradient(50% 50% at 50% 50%, hsla(210, 100%, 85%, .02) 0, hsla(210, 100%, 45%, .01) 80%, transparent 100%)"
+          duration={15}
+        />
+      </div>
       <BackButton variant="light" />
 
       <div className="w-full max-w-6xl mx-auto flex-1 flex items-center justify-center pt-80 pb-20 px-4">
@@ -81,18 +90,19 @@ const InstantApply: React.FC = () => {
           >
             {/* Tabs - Now inside the outline */}
             <div 
-              className="flex gap-8 px-8 pt-8 pb-5"
+              className="flex gap-8 px-8 pt-8 pb-5 sticky top-0 z-20"
               style={{ backgroundColor: '#0d0e21' }}
             >
               {['Apply', 'Search', 'Track'].map((tab) => (
                 <button
                   key={tab}
                   onClick={() => setActiveTab(tab.toLowerCase())}
-                  className={`text-base font-semibold transition-colors font-rational px-3 py-2 relative ${
+                  className={`text-base font-semibold font-rational px-3 py-2 relative ${
                     activeTab === tab.toLowerCase() 
                       ? 'text-white' 
                       : 'text-gray-500 hover:text-gray-400'
                   }`}
+                  style={{ transition: 'color 0.2s ease' }}
                 >
                   {tab}
                   {activeTab === tab.toLowerCase() && (
