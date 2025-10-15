@@ -15,4 +15,17 @@ export default defineConfig(({ mode }) => ({
       "@": path.resolve(__dirname, "./src"),
     },
   },
+  optimizeDeps: {
+    exclude: ['three/examples/jsm/capabilities/WebGPU.js'],
+    esbuildOptions: {
+      target: 'es2020'
+    }
+  },
+  build: {
+    target: 'es2020',
+    commonjsOptions: {
+      include: [/three/, /node_modules/],
+      transformMixedEsModules: true
+    }
+  }
 }));
