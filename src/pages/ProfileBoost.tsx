@@ -96,6 +96,112 @@ const ProfileBoost: React.FC = () => {
           ))}
         </DraggableCardContainer>
       </section>
+
+      {/* How It Works Section */}
+      <section className="py-20 px-6 bg-[#fae8d2]">
+        <div className="max-w-7xl mx-auto">
+          {/* Icon */}
+          <div className="flex justify-center mb-8">
+            <div className="w-20 h-20 bg-[#da532a] rounded-2xl flex items-center justify-center">
+              <svg className="w-12 h-12 text-[#fae8d2]" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2L2 7v10c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-10-5z"/>
+              </svg>
+            </div>
+          </div>
+
+          {/* Headline */}
+          <h2 className="text-4xl md:text-5xl font-bold text-center mb-6 text-[#da532a]">
+            Finally, AI-powered profile optimization built for job seekers
+          </h2>
+          
+          {/* Subtitle */}
+          <p className="text-center text-lg md:text-xl text-[#da532a]/80 mb-16 max-w-3xl mx-auto">
+            JobMatch uses advanced AI to analyze and enhance your profile, ensuring you stand out to recruiters and match with better opportunities
+          </p>
+
+          {/* Steps Grid */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {[
+              {
+                number: "1.",
+                title: "Upload Your Profile",
+                description: "Share your current resume and profile information with our secure AI analyzer",
+                icon: "upload"
+              },
+              {
+                number: "2.",
+                title: "AI Analysis",
+                description: "Our algorithm scans for keywords, gaps, and optimization opportunities across 50+ data points",
+                icon: "brain"
+              },
+              {
+                number: "3.",
+                title: "Get Recommendations",
+                description: "Receive personalized suggestions to improve your profile score and increase match rate by up to 3x",
+                icon: "target"
+              },
+              {
+                number: "4.",
+                title: "Track Your Success",
+                description: "Monitor profile views, match rates, and recruiter engagement in real-time with detailed analytics",
+                icon: "chart"
+              }
+            ].map((step, index) => (
+              <div 
+                key={index}
+                className="bg-[#da532a] rounded-3xl p-8 min-h-[400px] flex flex-col justify-between hover:scale-[1.02] transition-transform"
+              >
+                <div>
+                  <div className="text-[#fae8d2] font-bold text-xl mb-4">{step.number}</div>
+                  <h3 className="text-[#fae8d2] font-bold text-xl mb-3">{step.title}</h3>
+                  <p className="text-[#fae8d2]/90 text-base leading-relaxed">{step.description}</p>
+                </div>
+                
+                {/* Icon Illustration */}
+                <div className="mt-8 flex justify-center items-center h-32">
+                  {step.icon === "upload" && (
+                    <div className="relative">
+                      <div className="w-24 h-24 bg-[#fae8d2]/20 rounded-2xl flex items-center justify-center">
+                        <svg className="w-16 h-16 text-[#fae8d2]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+                        </svg>
+                      </div>
+                    </div>
+                  )}
+                  {step.icon === "brain" && (
+                    <div className="relative">
+                      <div className="w-24 h-24 bg-[#fae8d2]/20 rounded-full flex items-center justify-center">
+                        <div className="w-20 h-20 bg-[#fae8d2]/30 rounded-full flex items-center justify-center">
+                          <svg className="w-12 h-12 text-[#fae8d2]" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                          </svg>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+                  {step.icon === "target" && (
+                    <div className="relative">
+                      <div className="w-24 h-24 border-4 border-[#fae8d2]/30 rounded-full flex items-center justify-center">
+                        <div className="w-16 h-16 border-4 border-[#fae8d2]/50 rounded-full flex items-center justify-center">
+                          <div className="w-8 h-8 bg-[#fae8d2] rounded-full"></div>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+                  {step.icon === "chart" && (
+                    <div className="flex items-end justify-center gap-2 h-24">
+                      <div className="w-8 h-12 bg-[#fae8d2]/30 rounded-t"></div>
+                      <div className="w-8 h-20 bg-[#fae8d2]/50 rounded-t"></div>
+                      <div className="w-8 h-24 bg-[#fae8d2] rounded-t"></div>
+                      <div className="w-8 h-16 bg-[#fae8d2]/70 rounded-t"></div>
+                    </div>
+                  )}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
     </div>
   );
 };
