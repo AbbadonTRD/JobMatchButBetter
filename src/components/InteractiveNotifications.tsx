@@ -21,7 +21,7 @@ const MicrosoftIcon = () => (
 );
 
 const AppleIcon = () => (
-    <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+    <svg className="w-5 h-5 text-gray-800" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
         <path d="M19.4532 12.332C19.4712 10.028 21.0532 8.356 21.2332 8.236C20.1552 6.818 18.5152 6.304 17.6912 6.262C16.0312 6.096 14.4892 7.152 13.6652 7.152C12.8412 7.152 11.0212 6.138 9.53123 6.198C7.81123 6.28 6.22723 7.234 5.38523 8.652C3.52523 11.83 4.96523 16.4 6.78523 18.6C7.65923 19.646 8.73723 20.84 10.1272 20.81C11.4592 20.78 11.8412 19.966 13.6472 19.966C15.4532 19.966 15.7772 20.81 17.1892 20.792C18.6612 20.774 19.5352 19.646 20.4092 18.6C21.0332 17.882 21.4932 16.946 21.6732 15.932C20.1312 15.118 19.4352 13.82 19.4532 12.332Z"/>
         <path d="M16.3312 4.414C15.7652 5.022 15.3452 5.854 15.1652 6.784C15.3632 6.802 16.1492 6.946 16.9352 6.47C17.5192 5.862 17.9392 4.994 18.1192 4.09C17.5532 4.072 16.8972 4.144 16.3312 4.414Z"/>
     </svg>
@@ -30,7 +30,7 @@ const AppleIcon = () => (
 const notifications = [
     { id: 1, icon: <GoogleIcon />, bgColor: "bg-white", title: "New Job Match:", company: "Google", details: { position: "UX/UI Designer", date: "2m ago", description: "Google is looking for a creative UX/UI Designer to build the next generation of user-centric products. You will work on conceptualizing and crafting beautiful, intuitive, and functional experiences." } },
     { id: 2, icon: <MicrosoftIcon />, bgColor: "bg-white", title: "Interview Request:", company: "Microsoft", details: { position: "Software Engineer", date: "1h ago", description: "The Cloud & AI team at Microsoft has reviewed your application and would like to invite you for a virtual interview. Please select a time that works best for you." } },
-    { id: 3, icon: <AppleIcon />, bgColor: "bg-black", title: "Application Viewed:", company: "Apple", details: { position: "Product Manager", date: "4h ago", description: "Your application for the Product Manager role has been viewed by the hiring team at Apple. You will be notified of any next steps." } },
+    { id: 3, icon: <AppleIcon />, bgColor: "bg-white", title: "Application Viewed:", company: "Apple", details: { position: "Product Manager", date: "4h ago", description: "Your application for the Product Manager role has been viewed by the hiring team at Apple. You will be notified of any next steps." } },
 ];
 
 const screenAnimation = {
