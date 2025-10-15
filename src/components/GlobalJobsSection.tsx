@@ -431,7 +431,7 @@ export default function GlobalJobsSection() {
             backgroundImage: 'linear-gradient(to bottom, transparent, #0e0f2d)'
           }}
         />
-        <div className="absolute w-full top-48 md:top-auto md:-bottom-20 h-[500px] md:h-72 md:h-full z-10">
+        <div className="absolute w-full top-48 md:top-auto md:-bottom-20 h-[600px] md:h-[800px] z-10">
           <World data={sampleArcs} globeConfig={globeConfig} />
         </div>
       </div>
