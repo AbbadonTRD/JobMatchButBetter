@@ -25,7 +25,6 @@ export default function GlobalJobsSection() {
     autoRotate: true,
     autoRotateSpeed: 0.5,
   };
-  
   const colors = ["#06b6d4", "#3b82f6", "#6366f1"];
   const sampleArcs = [
     {
@@ -391,10 +390,7 @@ export default function GlobalJobsSection() {
   ];
 
   return (
-    <div 
-      className="flex flex-row items-center justify-center py-20 min-h-screen relative w-full"
-      style={{ backgroundColor: '#0e0f2d' }}
-    >
+    <div className="flex flex-row items-center justify-center py-20 h-screen md:h-auto bg-white dark:bg-[#0e0f2d] relative w-full">
       <div className="max-w-7xl mx-auto w-full relative overflow-hidden h-full md:h-[40rem] px-4">
         <motion.div
           initial={{
@@ -408,29 +404,22 @@ export default function GlobalJobsSection() {
           transition={{
             duration: 1,
           }}
-          className="text-center mb-8 z-50 relative"
+          className="div"
         >
           <h2 
-            className="text-4xl md:text-5xl font-bold text-white mb-4"
+            className="text-center text-xl md:text-4xl font-bold text-black dark:text-white"
             style={{ fontFamily: 'Rational, sans-serif' }}
           >
-            Connect with opportunities
-            <br />
-            <span className="bg-white/10 px-3 rounded-lg inline-block mt-2">worldwide</span>
+            Connect with opportunities worldwide
           </h2>
           <p 
-            className="text-gray-400 text-lg max-w-2xl mx-auto"
+            className="text-center text-base md:text-lg font-normal text-neutral-700 dark:text-neutral-200 max-w-md mt-2 mx-auto"
             style={{ fontFamily: 'Rational, sans-serif' }}
           >
             Apply to jobs from companies across the globe. One tap, instant connection.
           </p>
         </motion.div>
-        <div 
-          className="absolute w-full bottom-0 inset-x-0 h-40 bg-gradient-to-b pointer-events-none select-none from-transparent z-40" 
-          style={{ 
-            backgroundImage: 'linear-gradient(to bottom, transparent, #0e0f2d)'
-          }}
-        />
+        <div className="absolute w-full bottom-0 inset-x-0 h-40 bg-gradient-to-b pointer-events-none select-none from-transparent to-white dark:to-[#0e0f2d] z-40" />
         <div className="absolute w-full -bottom-20 h-72 md:h-full z-10">
           <World data={sampleArcs} globeConfig={globeConfig} />
         </div>
