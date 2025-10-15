@@ -3,7 +3,6 @@ import { useNavigate } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
 import { IconClick, IconRocket, IconShieldCheck, IconSearch, IconFilter, IconBriefcase, IconBell, IconTrendingUp, IconCheckbox } from '@tabler/icons-react';
 import FeaturesGrid from '@/components/ui/features-grid';
-import GlobeDemo from '@/components/ui/globe-demo';
 
 const InstantApply: React.FC = () => {
   const navigate = useNavigate();
@@ -111,7 +110,7 @@ const InstantApply: React.FC = () => {
             </div>
 
             {/* Content */}
-            <div className="px-10 pt-12 mb-8">
+            <div className="px-10 pt-20 mb-12">
               <h1 className="text-5xl md:text-6xl font-bold text-white mb-6 leading-tight tracking-tight" style={{ fontFamily: 'Rational, sans-serif' }}>
                 Instant job<br />
                 <span className="bg-white/10 px-3 rounded-lg inline-block">applications</span> are here
@@ -123,11 +122,6 @@ const InstantApply: React.FC = () => {
 
             {/* Features Grid */}
             <FeaturesGrid features={tabContent[activeTab as keyof typeof tabContent]} />
-
-            {/* Globe Section */}
-            <div className="mt-20">
-              <GlobeDemo />
-            </div>
           </div>
         </div>
       </div>
