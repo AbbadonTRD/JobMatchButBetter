@@ -27,7 +27,7 @@ const StartSwiping: React.FC = () => {
             </p>
             <button 
               onClick={() => navigate('/start-building')}
-              className="bg-[#822d9e] hover:bg-[#f996ee] text-white rounded-full px-10 py-4 text-lg font-semibold transition-colors"
+              className="bg-[#822d9e] text-white rounded-xl px-6 py-3 font-semibold transition-all hover:opacity-90"
             >
               Start building
             </button>
