@@ -1,6 +1,6 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
-import { ArrowLeft } from 'lucide-react';
+import BackButton from '@/components/BackButton';
 import heroIllustration from '@/assets/hero-illustration.png';
 import protocolWorkflow from '@/assets/protocol-workflow.png';
 
@@ -9,16 +9,8 @@ const StartSwiping: React.FC = () => {
   
   return (
     <div className="min-h-screen bg-[#f5e6e8]">
-      {/* Back Button */}
-      <div className="fixed top-6 left-6 z-50">
-        <button
-          onClick={() => navigate('/')}
-          className="flex items-center gap-2 bg-white hover:bg-gray-50 text-gray-800 rounded-full px-6 py-3 font-semibold transition-colors shadow-lg"
-        >
-          <ArrowLeft size={20} />
-          Back to Home
-        </button>
-      </div>
+      <BackButton variant="dark" />
+      
       {/* Hero Section */}
       <section className="min-h-screen flex items-center px-6 md:px-12 py-20">
         <div className="max-w-7xl mx-auto w-full grid md:grid-cols-2 gap-16 items-center">

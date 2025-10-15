@@ -1,12 +1,10 @@
 import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { ArrowLeft } from 'lucide-react';
 import { IconClick, IconRocket, IconShieldCheck, IconSearch, IconFilter, IconBriefcase, IconBell, IconTrendingUp, IconCheckbox } from '@tabler/icons-react';
 import FeaturesGrid from '@/components/ui/features-grid';
 import GlobalJobsSection from '@/components/GlobalJobsSection';
+import BackButton from '@/components/BackButton';
 
 const InstantApply: React.FC = () => {
-  const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState('apply');
 
   const tabContent = {
@@ -64,19 +62,10 @@ const InstantApply: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen py-12 px-4 flex flex-col" style={{ backgroundColor: '#0e0f2d' }}>
-      {/* Back button */}
-      <div className="max-w-6xl mx-auto mb-12">
-        <button
-          onClick={() => navigate('/')}
-          className="flex items-center gap-2 text-white/70 hover:text-white transition-colors"
-        >
-          <ArrowLeft className="w-5 h-5" />
-          <span className="text-sm font-medium">Back to Home</span>
-        </button>
-      </div>
+    <div className="min-h-screen flex flex-col" style={{ backgroundColor: '#0e0f2d' }}>
+      <BackButton variant="light" />
 
-      <div className="w-full max-w-6xl mx-auto flex-1 flex items-center justify-center pt-32 pb-16">
+      <div className="w-full max-w-6xl mx-auto flex-1 flex items-center justify-center pt-16 pb-16 px-4">
         <div 
           className="rounded-[3rem] p-4"
           style={{ 

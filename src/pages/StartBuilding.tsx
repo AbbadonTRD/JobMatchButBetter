@@ -1,22 +1,10 @@
 import React from 'react';
-import { useNavigate } from 'react-router-dom';
-import { ArrowLeft } from 'lucide-react';
+import BackButton from '@/components/BackButton';
 
 const StartBuilding: React.FC = () => {
-  const navigate = useNavigate();
-  
   return (
     <div className="min-h-screen bg-[#822d9e]">
-      {/* Back Button */}
-      <div className="fixed top-6 left-6 z-50">
-        <button
-          onClick={() => navigate('/start-swiping')}
-          className="flex items-center gap-2 bg-white/20 hover:bg-white/30 text-white rounded-full px-6 py-3 font-semibold transition-colors shadow-lg backdrop-blur-sm"
-        >
-          <ArrowLeft size={20} />
-          Back
-        </button>
-      </div>
+      <BackButton to="/start-swiping" label="Back" variant="light" />
 
       {/* Start Building Section */}
       <section className="min-h-screen flex items-center justify-center py-20 px-6">

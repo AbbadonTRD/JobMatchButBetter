@@ -1,11 +1,8 @@
 import React from 'react';
-import { useNavigate } from 'react-router-dom';
-import { ArrowLeft } from 'lucide-react';
 import { AnimatedTestimonials } from '@/components/ui/animated-testimonials';
+import BackButton from '@/components/BackButton';
 
 const SuccessStories: React.FC = () => {
-  const navigate = useNavigate();
-  
   const testimonials = [
     {
       quote:
@@ -46,16 +43,7 @@ const SuccessStories: React.FC = () => {
   
   return (
     <div className="min-h-screen bg-[#f5e6e8]">
-      {/* Back Button */}
-      <div className="fixed top-6 left-6 z-50">
-        <button
-          onClick={() => navigate('/start-swiping')}
-          className="flex items-center gap-2 bg-white hover:bg-gray-50 text-gray-800 rounded-full px-6 py-3 font-semibold transition-colors shadow-lg"
-        >
-          <ArrowLeft size={20} />
-          Back
-        </button>
-      </div>
+      <BackButton to="/start-swiping" label="Back" variant="dark" />
 
       {/* Success Stories Section */}
       <section className="pt-20">
