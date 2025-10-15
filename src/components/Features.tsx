@@ -1,5 +1,6 @@
 import { IphoneMockup } from "@/components/ui/iphone-mockup";
 import { SwipableJobCards } from "./SwipableJobCards";
+import { TextHoverEffect } from "@/components/ui/text-hover-effect";
 import React, { useState } from 'react';
 
 // --- SVG Icon Components ---
@@ -32,11 +33,15 @@ const Features = () => {
 
   return (
     <section className="bg-cow-pink text-gray-900 py-20 sm:py-28 pb-32 overflow-hidden relative" style={{ fontFamily: "'Inter', sans-serif" }}>
-      {/* Curved footer cave-in */}
-      <div className="absolute bottom-0 left-0 right-0 h-40 bg-black z-0" style={{
+      {/* Curved footer cave-in with DREAM text */}
+      <div className="absolute bottom-0 left-0 right-0 h-40 bg-black z-0 flex items-center justify-center" style={{
         borderTopLeftRadius: '120px',
         borderTopRightRadius: '120px'
-      }}></div>
+      }}>
+        <div className="h-full w-full max-w-4xl">
+          <TextHoverEffect text="DREAM" />
+        </div>
+      </div>
       
       <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
         <div className="text-center mb-16 sm:mb-24">
