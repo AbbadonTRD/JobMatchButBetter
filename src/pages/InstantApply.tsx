@@ -64,9 +64,9 @@ const InstantApply: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen py-12 px-4" style={{ backgroundColor: '#0e0f2d' }}>
+    <div className="min-h-screen py-12 px-4 flex flex-col" style={{ backgroundColor: '#0e0f2d' }}>
       {/* Back button */}
-      <div className="max-w-6xl mx-auto mb-8">
+      <div className="max-w-6xl mx-auto mb-12">
         <button
           onClick={() => navigate('/')}
           className="flex items-center gap-2 text-white/70 hover:text-white transition-colors"
@@ -76,7 +76,7 @@ const InstantApply: React.FC = () => {
         </button>
       </div>
 
-      <div className="w-full max-w-6xl mx-auto mt-20">
+      <div className="w-full max-w-6xl mx-auto flex-1 flex items-center justify-center py-16">
         <div 
           className="rounded-[3rem] p-4"
           style={{ 
