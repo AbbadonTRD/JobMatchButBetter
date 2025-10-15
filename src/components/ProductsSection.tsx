@@ -27,7 +27,7 @@ const ProductsSection: React.FC = () => {
     {
       title: "Real-Time Updates",
       description: "Get notified instantly when employers view your profile",
-      buttonLabel: "Get started",
+      buttonLabel: "Get notified",
       bgColor: "#284c14",
       textColor: "#c6eb87",
       buttonBg: "#c6eb87",
