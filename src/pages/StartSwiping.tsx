@@ -34,23 +34,23 @@ const StartSwiping: React.FC = () => {
             <div className="px-8 py-6">
               <div className="grid md:grid-cols-3 gap-8 mb-4 text-center">
                 <div>
-                  <div className="text-4xl md:text-5xl font-bold mb-2 text-[#66018e]">29</div>
-                  <div className="text-sm text-black">active solvers settling batches</div>
+                  <div className="text-4xl md:text-5xl font-bold mb-2 text-[#66018e]">15K+</div>
+                  <div className="text-sm text-black">active job listings</div>
                 </div>
                 <div>
                   <div className="text-4xl md:text-5xl font-bold mb-2 text-[#66018e]">#1</div>
-                  <div className="text-sm text-black">intent-based DEX protocol by volume</div>
+                  <div className="text-sm text-black">AI-powered job matching platform</div>
                 </div>
                 <div>
-                  <div className="text-4xl md:text-5xl font-bold mb-2 text-[#66018e]">2.1B+</div>
-                  <div className="text-sm text-black">all time transactions</div>
+                  <div className="text-4xl md:text-5xl font-bold mb-2 text-[#66018e]">500K+</div>
+                  <div className="text-sm text-black">successful job matches</div>
                 </div>
               </div>
 
               {/* View Metrics Link */}
               <div className="text-center">
                 <a href="#" className="inline-flex items-center gap-1 text-sm font-medium text-black hover:underline">
-                  View all metrics on DUNE ↗
+                  View all success stories ↗
                 </a>
               </div>
             </div>
@@ -63,10 +63,10 @@ const StartSwiping: React.FC = () => {
                 </svg>
               </div>
               <h3 className="text-3xl md:text-4xl font-bold mb-4 text-black">
-                The leading intents-based<br />DEX aggregation protocol
+                The smartest way to find<br />your perfect job match
               </h3>
               <p className="text-gray-700 max-w-2xl mx-auto mb-8">
-                CoW Protocol leverages intents, batch auctions, and the largest solver network in DeFi to bring surplus-capturing, MEV-protected trades to users
+                JobMatch uses advanced AI algorithms and intuitive swipe mechanics to connect talented professionals with their dream opportunities, ensuring the best fit for both candidates and employers
               </p>
               
               {/* Protocol Workflow Illustration */}
