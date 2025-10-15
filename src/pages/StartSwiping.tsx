@@ -1,10 +1,24 @@
 import React from 'react';
+import { useNavigate } from 'react-router-dom';
+import { ArrowLeft } from 'lucide-react';
 import heroIllustration from '@/assets/hero-illustration.png';
 import protocolWorkflow from '@/assets/protocol-workflow.png';
 
 const StartSwiping: React.FC = () => {
+  const navigate = useNavigate();
+  
   return (
     <div className="min-h-screen bg-[#f5e6e8]">
+      {/* Back Button */}
+      <div className="fixed top-6 left-6 z-50">
+        <button
+          onClick={() => navigate('/')}
+          className="flex items-center gap-2 bg-white hover:bg-gray-50 text-gray-800 rounded-full px-6 py-3 font-semibold transition-colors shadow-lg"
+        >
+          <ArrowLeft size={20} />
+          Back to Home
+        </button>
+      </div>
       {/* Hero Section */}
       <section className="min-h-screen flex items-center px-6 md:px-12 py-20">
         <div className="max-w-7xl mx-auto w-full grid md:grid-cols-2 gap-16 items-center">
@@ -19,7 +33,10 @@ const StartSwiping: React.FC = () => {
             <p className="text-lg md:text-xl mb-10 text-black max-w-xl leading-relaxed">
               JobMatch has the largest employer network and the most advanced matching algorithm - so you can find any career opportunity you can imagine
             </p>
-            <button className="bg-[#822d9e] hover:bg-[#f996ee] text-white rounded-full px-10 py-4 text-lg font-semibold transition-colors">
+            <button 
+              onClick={() => navigate('/')}
+              className="bg-[#822d9e] hover:bg-[#f996ee] text-white rounded-full px-10 py-4 text-lg font-semibold transition-colors"
+            >
               Start building
             </button>
           </div>
@@ -49,9 +66,12 @@ const StartSwiping: React.FC = () => {
 
               {/* View Metrics Link */}
               <div className="text-center">
-                <a href="#" className="inline-flex items-center gap-1 text-sm font-medium text-black hover:underline">
+                <button 
+                  onClick={() => navigate('/')}
+                  className="inline-flex items-center gap-1 text-sm font-medium text-black hover:underline"
+                >
                   View all success stories ↗
-                </a>
+                </button>
               </div>
             </div>
 
