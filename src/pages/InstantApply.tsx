@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useMemo } from 'react';
 import { IconClick, IconRocket, IconShieldCheck, IconSearch, IconFilter, IconBriefcase, IconBell, IconTrendingUp, IconCheckbox } from '@tabler/icons-react';
 import FeaturesGrid from '@/components/ui/features-grid';
 import GlobalJobsSection from '@/components/GlobalJobsSection';
@@ -10,7 +10,7 @@ import { Spotlight } from '@/components/ui/spotlight-new';
 const InstantApply: React.FC = () => {
   const [activeTab, setActiveTab] = useState('apply');
 
-  const tabContent = {
+  const tabContent = useMemo(() => ({
     apply: [
       {
         title: "One-Tap Application",
@@ -62,7 +62,7 @@ const InstantApply: React.FC = () => {
         icon: <IconCheckbox className="w-8 h-8" />,
       },
     ],
-  };
+  }), []);
 
   return (
     <div className="min-h-screen flex flex-col relative font-rational" style={{ backgroundColor: '#0e0f2d' }}>
@@ -127,7 +127,9 @@ const InstantApply: React.FC = () => {
             </div>
 
             {/* Features Grid */}
-            <FeaturesGrid features={tabContent[activeTab as keyof typeof tabContent]} />
+            <div className="transition-opacity duration-200">
+              <FeaturesGrid features={tabContent[activeTab as keyof typeof tabContent]} />
+            </div>
           </div>
         </div>
       </div>
