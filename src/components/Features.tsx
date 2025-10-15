@@ -1,5 +1,6 @@
 import { IphoneMockup } from "@/components/ui/iphone-mockup";
 import { SwipableJobCards } from "./SwipableJobCards";
+import { InteractiveNotifications } from "./InteractiveNotifications";
 import React, { useState } from 'react';
 
 // --- SVG Icon Components ---
@@ -80,25 +81,7 @@ const Features = () => {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
             <div className="flex justify-center lg:justify-start">
               <IphoneMockup>
-                <div className="w-full h-full bg-white overflow-hidden font-rational">
-                  <div className="pt-8 pb-4 px-4 bg-white/80 backdrop-blur-sm sticky top-0 border-b border-stone-200 z-10">
-                    <h3 className="font-bold text-xl">Notifications</h3>
-                  </div>
-                  <div className="p-3 space-y-3">
-                    <div className="bg-white p-3 rounded-lg flex gap-3 items-center border-2 border-stone-200">
-                      <div className="w-8 h-8 bg-blue-500 rounded-lg flex-shrink-0 flex items-center justify-center"><BriefcaseIcon /></div>
-                      <p className="font-semibold text-sm">New Job Match: <span className="font-normal text-stone-600">Google</span></p>
-                    </div>
-                    <div className="bg-white p-3 rounded-lg flex gap-3 items-center border-2 border-stone-200">
-                      <div className="w-8 h-8 bg-green-500 rounded-lg flex-shrink-0 flex items-center justify-center"><CalendarDaysIcon /></div>
-                      <p className="font-semibold text-sm">Interview Request: <span className="font-normal text-stone-600">Microsoft</span></p>
-                    </div>
-                    <div className="bg-white p-3 rounded-lg flex gap-3 items-center border-2 border-stone-200">
-                      <div className="w-8 h-8 bg-yellow-500 rounded-lg flex-shrink-0 flex items-center justify-center"><DocumentTextIcon /></div>
-                      <p className="font-semibold text-sm">Application Viewed: <span className="font-normal text-stone-600">Apple</span></p>
-                    </div>
-                  </div>
-                </div>
+                <InteractiveNotifications />
               </IphoneMockup>
             </div>
             <div className="text-center lg:text-left">
