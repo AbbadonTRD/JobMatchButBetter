@@ -75,7 +75,7 @@ const InstantApply: React.FC = () => {
           }}
         >
           <div 
-            className="rounded-[2.5rem] overflow-hidden"
+            className="rounded-[2.5rem] overflow-hidden relative"
             style={{ 
               backgroundColor: '#0d0e21',
             }}
@@ -102,7 +102,7 @@ const InstantApply: React.FC = () => {
             </div>
 
             {/* Content */}
-            <div className="px-10 pt-20 mb-12 relative">
+            <div className="px-10 pt-20 mb-12 relative overflow-hidden">
               <h1 className="text-5xl md:text-6xl font-bold text-white mb-6 leading-tight tracking-tight relative z-10" style={{ fontFamily: 'Rational, sans-serif' }}>
                 Instant job<br />
                 <PointerHighlight rectangleClassName="border-white/50" pointerClassName="text-white">
@@ -112,7 +112,7 @@ const InstantApply: React.FC = () => {
               <p className="text-gray-400 text-lg relative z-10" style={{ fontFamily: 'Rational, sans-serif' }}>
                 Apply to any job, hassle-free
               </p>
-              <Meteors number={30} />
+              <Meteors number={40} />
             </div>
 
             {/* Features Grid */}
