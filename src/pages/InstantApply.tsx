@@ -83,13 +83,13 @@ const InstantApply: React.FC = () => {
           }}
         >
           <div 
-            className="rounded-[2rem] p-10"
+            className="rounded-[2rem]"
             style={{ 
               backgroundColor: '#0d0e21',
             }}
           >
-            {/* Tabs */}
-            <div className="flex gap-10 mb-12 pb-6 border-b border-white/10">
+            {/* Tabs - Now inside the outline */}
+            <div className="flex gap-10 px-10 pt-10 pb-6">
               {['Apply', 'Search', 'Track'].map((tab) => (
                 <button
                   key={tab}
@@ -107,7 +107,7 @@ const InstantApply: React.FC = () => {
             </div>
 
             {/* Content */}
-            <div className="mb-12">
+            <div className="px-10 mb-8">
               <h1 className="text-5xl md:text-6xl font-bold text-white mb-6 leading-tight tracking-tight" style={{ fontFamily: 'Rational, sans-serif' }}>
                 Instant job<br />applications are here
               </h1>
