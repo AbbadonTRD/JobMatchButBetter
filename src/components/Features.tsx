@@ -29,7 +29,7 @@ const Features = () => {
       
       <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
         <div className="text-center mb-16 sm:mb-24">
-          <p className="font-semibold text-sm tracking-widest uppercase" style={{ color: '#42076d' }}>FEATURES</p>
+          <p className="font-semibold text-sm tracking-widest uppercase" style={{ color: '#d49ce9' }}>FEATURES</p>
           <FontMonoHeader className="mt-4">Powerful Features</FontMonoHeader>
         </div>
         <div className="flex flex-col gap-20 sm:gap-28">
