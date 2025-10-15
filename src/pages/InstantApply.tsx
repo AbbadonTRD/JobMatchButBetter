@@ -1,8 +1,10 @@
 import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
-import { Briefcase, Code, Palette, TrendingUp, Users, Zap } from 'lucide-react';
+import { Briefcase, Code, Palette, TrendingUp, Users, Zap, ArrowLeft } from 'lucide-react';
 
-const InstantApplySection: React.FC = () => {
+const InstantApply: React.FC = () => {
+  const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState('apply');
 
   const jobCategories = [
@@ -15,7 +17,18 @@ const InstantApplySection: React.FC = () => {
   ];
 
   return (
-    <section className="py-24 px-4" style={{ backgroundColor: 'hsl(var(--apply-bg))' }}>
+    <div className="min-h-screen py-12 px-4" style={{ backgroundColor: 'hsl(var(--apply-bg))' }}>
+      {/* Back button */}
+      <div className="max-w-4xl mx-auto mb-8">
+        <button
+          onClick={() => navigate('/')}
+          className="flex items-center gap-2 text-white hover:text-gray-300 transition-colors"
+        >
+          <ArrowLeft className="w-5 h-5" />
+          <span>Back to Home</span>
+        </button>
+      </div>
+
       <div className="max-w-4xl mx-auto">
         <div 
           className="rounded-3xl p-8 md:p-12"
@@ -88,8 +101,8 @@ const InstantApplySection: React.FC = () => {
           </div>
         </div>
       </div>
-    </section>
+    </div>
   );
 };
 
-export default InstantApplySection;
+export default InstantApply;
