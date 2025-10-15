@@ -102,7 +102,7 @@ const InstantApply: React.FC = () => {
             </div>
 
             {/* Content */}
-            <div className="px-10 pt-20 mb-12 relative overflow-hidden rounded-b-[2.5rem]">
+            <div className="px-10 pt-20 mb-12 relative overflow-hidden rounded-[2.5rem]">
               <div className="absolute inset-0 overflow-hidden rounded-[2.5rem]">
                 <Meteors number={40} />
               </div>
