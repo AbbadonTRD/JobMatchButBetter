@@ -17,7 +17,8 @@ const ProductsSection: React.FC = () => {
     {
       title: "Instant Apply",
       description: "Swipe right to apply instantly—no cover letters required",
-      buttonLabel: "See how it works", 
+      buttonLabel: "See how it works",
+      buttonLink: "/instant-apply",
       bgColor: "#84d6fb",
       textColor: "#102e75",
       buttonBg: "#102e75",
