@@ -108,6 +108,14 @@ export default {
           "0%, 100%": { transform: "translateY(0px)" },
           "50%": { transform: "translateY(-10px)" },
         },
+        "meteor-effect": {
+          "0%": { transform: "rotate(45deg) translateX(0)", opacity: "1" },
+          "70%": { opacity: "1" },
+          "100%": {
+            transform: "rotate(45deg) translateX(-500px)",
+            opacity: "0",
+          },
+        },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
@@ -117,6 +125,7 @@ export default {
         "card-enter": "card-enter 0.4s ease-out",
         "match-celebration": "match-celebration 0.5s ease-out",
         "float": "float 3s ease-in-out infinite",
+        "meteor-effect": "meteor-effect linear infinite",
       },
     },
   },

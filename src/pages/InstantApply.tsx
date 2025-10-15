@@ -4,6 +4,7 @@ import FeaturesGrid from '@/components/ui/features-grid';
 import GlobalJobsSection from '@/components/GlobalJobsSection';
 import BackButton from '@/components/BackButton';
 import { PointerHighlight } from '@/components/ui/pointer-highlight';
+import { Meteors } from '@/components/ui/meteors';
 
 const InstantApply: React.FC = () => {
   const [activeTab, setActiveTab] = useState('apply');
@@ -101,16 +102,17 @@ const InstantApply: React.FC = () => {
             </div>
 
             {/* Content */}
-            <div className="px-10 pt-20 mb-12">
-              <h1 className="text-5xl md:text-6xl font-bold text-white mb-6 leading-tight tracking-tight" style={{ fontFamily: 'Rational, sans-serif' }}>
+            <div className="px-10 pt-20 mb-12 relative">
+              <h1 className="text-5xl md:text-6xl font-bold text-white mb-6 leading-tight tracking-tight relative z-10" style={{ fontFamily: 'Rational, sans-serif' }}>
                 Instant job<br />
                 <PointerHighlight rectangleClassName="border-white/50" pointerClassName="text-white">
                   <span>applications</span>
                 </PointerHighlight> are here
               </h1>
-              <p className="text-gray-400 text-lg" style={{ fontFamily: 'Rational, sans-serif' }}>
+              <p className="text-gray-400 text-lg relative z-10" style={{ fontFamily: 'Rational, sans-serif' }}>
                 Apply to any job, hassle-free
               </p>
+              <Meteors number={30} />
             </div>
 
             {/* Features Grid */}
