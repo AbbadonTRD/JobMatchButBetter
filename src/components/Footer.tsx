@@ -1,9 +1,15 @@
 import React from 'react';
+import { TextHoverEffect } from '@/components/ui/text-hover-effect';
 
 const Footer: React.FC = () => {
   return (
     <footer className="bg-cow-dark text-white py-16 px-6">
       <div className="max-w-6xl mx-auto">
+        {/* Dream Text Hover Effect */}
+        <div className="h-[20rem] flex items-center justify-center mb-12">
+          <TextHoverEffect text="DREAM" />
+        </div>
+
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
           {/* Company Info */}
           <div className="md:col-span-2">
