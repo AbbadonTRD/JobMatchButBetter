@@ -32,13 +32,13 @@ const Features = () => {
   const [showStatusModal, setShowStatusModal] = useState(false);
 
   return (
-    <section className="bg-cow-pink text-gray-900 py-20 sm:py-28 pb-32 overflow-hidden relative" style={{ fontFamily: "'Inter', sans-serif" }}>
+    <section className="bg-cow-pink text-gray-900 py-20 sm:py-28 pb-96 overflow-hidden relative" style={{ fontFamily: "'Inter', sans-serif" }}>
       {/* Curved footer cave-in with DREAM text */}
-      <div className="absolute bottom-0 left-0 right-0 h-40 bg-black z-0 flex items-center justify-center" style={{
+      <div className="absolute bottom-0 left-0 right-0 h-80 bg-black z-0 flex items-center justify-center pt-20" style={{
         borderTopLeftRadius: '120px',
         borderTopRightRadius: '120px'
       }}>
-        <div className="h-full w-full max-w-4xl">
+        <div className="h-full w-full max-w-6xl flex items-center justify-center">
           <TextHoverEffect text="DREAM" />
         </div>
       </div>
