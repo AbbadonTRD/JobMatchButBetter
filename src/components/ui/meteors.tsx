@@ -31,10 +31,10 @@ export const Meteors = ({
               className,
             )}
             style={{
-              top: "-40px", // Start above the container
-              left: position + "px",
-              animationDelay: Math.random() * 5 + "s", // Random delay between 0-5s
-              animationDuration: Math.floor(Math.random() * (10 - 5) + 5) + "s", // Keep some randomness in duration
+              top: "0px",
+              left: `${50 + (idx % 2 === 0 ? 1 : -1) * Math.random() * 30}%`,
+              animationDelay: Math.random() * 5 + "s",
+              animationDuration: Math.floor(Math.random() * (10 - 5) + 5) + "s",
             }}
           ></span>
         );
