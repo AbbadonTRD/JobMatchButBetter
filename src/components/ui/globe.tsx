@@ -173,11 +173,44 @@ export function WebGLRendererConfig() {
 }
 export function World(props: WorldProps) {
   const {
-    globeConfig
+    globeConfig,
+    data
   } = props;
   const scene = new Scene();
   scene.fog = new Fog(0xffffff, 400, 2000);
-  return;
+  
+  return (
+    <Canvas scene={scene} camera={{ position: [0, 0, cameraZ], fov: 45 }}>
+      <WebGLRendererConfig />
+      <ambientLight color={globeConfig.ambientLight} intensity={0.6} />
+      <directionalLight
+        color={globeConfig.directionalLeftLight}
+        position={new Vector3(-400, 100, 400)}
+        intensity={0.8}
+      />
+      <directionalLight
+        color={globeConfig.directionalTopLight}
+        position={new Vector3(-200, 500, 200)}
+        intensity={0.8}
+      />
+      <pointLight
+        color={globeConfig.pointLight}
+        position={new Vector3(-200, 500, 200)}
+        intensity={0.8}
+      />
+      <Globe {...props} />
+      <OrbitControls
+        enablePan={false}
+        enableZoom={false}
+        minDistance={cameraZ}
+        maxDistance={cameraZ}
+        autoRotateSpeed={globeConfig.autoRotateSpeed}
+        autoRotate={globeConfig.autoRotate}
+        minPolarAngle={Math.PI / 3.5}
+        maxPolarAngle={Math.PI - Math.PI / 3}
+      />
+    </Canvas>
+  );
 }
 export function hexToRgb(hex: string) {
   var shorthandRegex = /^#?([a-f\d])([a-f\d])([a-f\d])$/i;
