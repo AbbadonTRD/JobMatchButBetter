@@ -5,6 +5,7 @@ import GlobalJobsSection from '@/components/GlobalJobsSection';
 import BackButton from '@/components/BackButton';
 import { PointerHighlight } from '@/components/ui/pointer-highlight';
 import { Meteors } from '@/components/ui/meteors';
+import { Spotlight } from '@/components/ui/spotlight-new';
 
 const InstantApply: React.FC = () => {
   const [activeTab, setActiveTab] = useState('apply');
@@ -64,7 +65,8 @@ const InstantApply: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen flex flex-col" style={{ backgroundColor: '#0e0f2d' }}>
+    <div className="min-h-screen flex flex-col relative overflow-hidden" style={{ backgroundColor: '#0e0f2d' }}>
+      <Spotlight />
       <BackButton variant="light" />
 
       <div className="w-full max-w-6xl mx-auto flex-1 flex items-center justify-center pt-80 pb-20 px-4">
