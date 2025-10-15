@@ -33,12 +33,12 @@ const StartSwiping: React.FC = () => {
             <p className="text-lg md:text-xl mb-10 text-black max-w-xl leading-relaxed">
               JobMatch has the largest employer network and the most advanced matching algorithm - so you can find any career opportunity you can imagine
             </p>
-            <a 
-              href="#start-building"
-              className="bg-[#822d9e] hover:bg-[#f996ee] text-white rounded-full px-10 py-4 text-lg font-semibold transition-colors inline-block"
+            <button 
+              onClick={() => navigate('/start-building')}
+              className="bg-[#822d9e] hover:bg-[#f996ee] text-white rounded-full px-10 py-4 text-lg font-semibold transition-colors"
             >
               Start building
-            </a>
+            </button>
           </div>
         </div>
       </section>
@@ -66,12 +66,12 @@ const StartSwiping: React.FC = () => {
 
               {/* View Metrics Link */}
               <div className="text-center">
-                <a 
-                  href="#success-stories"
+                <button 
+                  onClick={() => navigate('/success-stories')}
                   className="inline-flex items-center gap-1 text-sm font-medium text-black hover:underline"
                 >
                   View all success stories ↗
-                </a>
+                </button>
               </div>
             </div>
 
@@ -99,60 +99,6 @@ const StartSwiping: React.FC = () => {
               </div>
             </div>
           </div>
-        </div>
-      </section>
-
-      {/* Success Stories Section */}
-      <section id="success-stories" className="py-20 px-6">
-        <div className="max-w-6xl mx-auto">
-          <h2 className="text-4xl md:text-5xl font-bold text-center mb-12 text-black">Success Stories</h2>
-          <div className="grid md:grid-cols-3 gap-8">
-            {[
-              { name: "Sarah Chen", role: "Software Engineer", company: "Tech Startup Inc.", story: "Found my dream job in just 3 days! The AI matching was incredibly accurate." },
-              { name: "Michael Rodriguez", role: "Data Scientist", company: "DataCorp", story: "JobMatch connected me with opportunities I didn't even know existed. Game changer!" },
-              { name: "Emily Thompson", role: "Product Designer", company: "Innovate Inc.", story: "The swipe interface made job hunting actually fun. Landed an amazing role!" }
-            ].map((story, index) => (
-              <div key={index} className="bg-white rounded-2xl p-6 shadow-lg">
-                <div className="w-12 h-12 bg-[#822d9e] rounded-full mb-4 flex items-center justify-center text-white text-xl font-bold">
-                  {story.name[0]}
-                </div>
-                <h3 className="font-bold text-lg mb-1 text-black">{story.name}</h3>
-                <p className="text-sm text-gray-600 mb-3">{story.role} at {story.company}</p>
-                <p className="text-gray-700 italic">"{story.story}"</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Start Building Section */}
-      <section id="start-building" className="py-20 px-6 bg-[#822d9e]">
-        <div className="max-w-6xl mx-auto text-center">
-          <h2 className="text-4xl md:text-5xl font-bold mb-6 text-white">Start Building Your Career Today</h2>
-          <p className="text-xl mb-10 text-white max-w-2xl mx-auto">
-            Join thousands of professionals who have found their perfect match with JobMatch's AI-powered platform
-          </p>
-          <div className="grid md:grid-cols-3 gap-8 mb-12">
-            {[
-              { title: "Create Profile", desc: "Set up your professional profile in minutes" },
-              { title: "Start Swiping", desc: "Browse and swipe through personalized job matches" },
-              { title: "Get Hired", desc: "Connect with employers and land your dream job" }
-            ].map((step, index) => (
-              <div key={index} className="bg-white/10 rounded-2xl p-6 backdrop-blur-sm">
-                <div className="w-12 h-12 bg-white rounded-full mb-4 mx-auto flex items-center justify-center text-[#822d9e] text-xl font-bold">
-                  {index + 1}
-                </div>
-                <h3 className="font-bold text-lg mb-2 text-white">{step.title}</h3>
-                <p className="text-white/80">{step.desc}</p>
-              </div>
-            ))}
-          </div>
-          <button 
-            onClick={() => navigate('/')}
-            className="bg-white text-[#822d9e] hover:bg-gray-100 rounded-full px-10 py-4 text-lg font-semibold transition-colors"
-          >
-            Get Started Now
-          </button>
         </div>
       </section>
     </div>
