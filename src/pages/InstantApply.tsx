@@ -65,7 +65,7 @@ const InstantApply: React.FC = () => {
     <div className="min-h-screen flex flex-col" style={{ backgroundColor: '#0e0f2d' }}>
       <BackButton variant="light" />
 
-      <div className="w-full max-w-6xl mx-auto flex-1 flex items-center justify-center py-20 px-4">
+      <div className="w-full max-w-6xl mx-auto flex-1 flex items-center justify-center pt-40 pb-16 px-4">
         <div 
           className="rounded-[3rem] p-4"
           style={{ 
