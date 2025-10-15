@@ -103,7 +103,7 @@ const InstantApply: React.FC = () => {
 
             {/* Content */}
             <div className="px-10 pt-20 mb-12 relative overflow-hidden rounded-b-[2.5rem]">
-              <div className="absolute inset-0 overflow-hidden">
+              <div className="absolute inset-0 overflow-hidden rounded-[2.5rem]">
                 <Meteors number={40} />
               </div>
               <h1 className="text-5xl md:text-6xl font-bold text-white mb-6 leading-tight tracking-tight relative z-10" style={{ fontFamily: 'Rational, sans-serif' }}>
