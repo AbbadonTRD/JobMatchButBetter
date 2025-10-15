@@ -76,7 +76,7 @@ const InstantApply: React.FC = () => {
         </button>
       </div>
 
-      <div className="w-full max-w-6xl mx-auto flex-1 flex items-center justify-center py-16">
+      <div className="w-full max-w-6xl mx-auto flex-1 flex items-center justify-center pt-32 pb-16">
         <div 
           className="rounded-[3rem] p-4"
           style={{ 
