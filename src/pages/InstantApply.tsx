@@ -3,7 +3,6 @@ import { useNavigate } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
 import { IconClick, IconRocket, IconShieldCheck, IconSearch, IconFilter, IconBriefcase, IconBell, IconTrendingUp, IconCheckbox } from '@tabler/icons-react';
 import FeaturesGrid from '@/components/ui/features-grid';
-import GlobalJobsSection from '@/components/GlobalJobsSection';
 
 const InstantApply: React.FC = () => {
   const navigate = useNavigate();
@@ -126,9 +125,6 @@ const InstantApply: React.FC = () => {
           </div>
         </div>
       </div>
-
-      {/* Globe Section */}
-      <GlobalJobsSection />
     </div>
   );
 };
