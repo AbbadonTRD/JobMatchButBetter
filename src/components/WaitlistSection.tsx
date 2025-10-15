@@ -61,7 +61,8 @@ const WaitlistSection: React.FC = () => {
             <Button
               type="submit"
               disabled={isSubmitting}
-              className="h-12 px-8 bg-cow-blue hover:bg-cow-blue/90 text-cow-dark font-bold text-lg"
+              className="h-12 px-8 text-cow-dark font-bold text-lg"
+              style={{ backgroundColor: '#d49ce9' }}
             >
               {isSubmitting ? 'Joining...' : 'Join Waitlist'}
             </Button>
