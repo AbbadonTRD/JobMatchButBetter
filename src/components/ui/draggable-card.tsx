@@ -22,8 +22,12 @@ export const DraggableCardBody = ({
   const mouseY = useMotionValue(0);
   const cardRef = useRef<HTMLDivElement>(null);
   const controls = useAnimationControls();
-  const x = useMotionValue(0);
-  const y = useMotionValue(0);
+  const [constraints, setConstraints] = useState({
+    top: 0,
+    left: 0,
+    right: 0,
+    bottom: 0,
+  });
 
   // physics biatch
   const velocityX = useVelocity(mouseX);
@@ -54,6 +58,29 @@ export const DraggableCardBody = ({
     springConfig,
   );
 
+  useEffect(() => {
+    // Update constraints when component mounts or window resizes
+    const updateConstraints = () => {
+      if (typeof window !== "undefined") {
+        setConstraints({
+          top: -window.innerHeight * 2,
+          left: -window.innerWidth * 2,
+          right: window.innerWidth * 2,
+          bottom: window.innerHeight * 2,
+        });
+      }
+    };
+
+    updateConstraints();
+
+    // Add resize listener
+    window.addEventListener("resize", updateConstraints);
+
+    // Clean up
+    return () => {
+      window.removeEventListener("resize", updateConstraints);
+    };
+  }, []);
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     const { clientX, clientY } = e;
@@ -81,15 +108,9 @@ export const DraggableCardBody = ({
     <motion.div
       ref={cardRef}
       drag
+      dragConstraints={constraints}
       onDragStart={() => {
         document.body.style.cursor = "grabbing";
-      }}
-      onDrag={(event, info) => {
-        // Check if dragged far left or right to vanish
-        const threshold = window.innerWidth * 0.4;
-        if (Math.abs(info.offset.x) > threshold) {
-          // Card will vanish - could trigger a callback here if needed
-        }
       }}
       onDragEnd={(event, info) => {
         document.body.style.cursor = "default";
@@ -102,32 +123,29 @@ export const DraggableCardBody = ({
             ...springConfig,
           },
         });
-
         const currentVelocityX = velocityX.get();
         const currentVelocityY = velocityY.get();
-        const cardRect = cardRef.current?.getBoundingClientRect();
-        
-        // Check if swiped far left or right - let it vanish
-        const swipeThreshold = window.innerWidth * 0.3;
-        if (Math.abs(info.offset.x) > swipeThreshold || Math.abs(currentVelocityX) > 500) {
-          // Animate out
-          const direction = info.offset.x > 0 ? 1 : -1;
-          animate(x, direction * window.innerWidth * 1.5, {
-            duration: 0.5,
-            ease: "easeOut",
-          });
-          return;
-        }
 
-        // Bounce back to original position for vertical or small horizontal drags
-        animate(x, 0, {
+        const velocityMagnitude = Math.sqrt(
+          currentVelocityX * currentVelocityX +
+            currentVelocityY * currentVelocityY,
+        );
+        const bounce = Math.min(0.8, velocityMagnitude / 1000);
+
+        animate(info.point.x, info.point.x + currentVelocityX * 0.3, {
+          duration: 0.8,
+          ease: [0.2, 0, 0, 1],
+          bounce,
           type: "spring",
           stiffness: 50,
           damping: 15,
           mass: 0.8,
         });
-        
-        animate(y, 0, {
+
+        animate(info.point.y, info.point.y + currentVelocityY * 0.3, {
+          duration: 0.8,
+          ease: [0.2, 0, 0, 1],
+          bounce,
           type: "spring",
           stiffness: 50,
           damping: 15,
@@ -135,8 +153,6 @@ export const DraggableCardBody = ({
         });
       }}
       style={{
-        x,
-        y,
         rotateX,
         rotateY,
         opacity,
