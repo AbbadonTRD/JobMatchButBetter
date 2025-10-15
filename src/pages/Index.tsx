@@ -4,6 +4,7 @@ import ProductsSection from '@/components/ProductsSection';
 import InnovationSection from '@/components/InnovationSection';
 import GovernanceSection from '@/components/GovernanceSection';
 import Features from '@/components/Features';
+import WaitlistSection from '@/components/WaitlistSection';
 
 const Index = () => {
   return (
@@ -13,6 +14,7 @@ const Index = () => {
       <InnovationSection />
       <GovernanceSection />
       <Features />
+      <WaitlistSection />
     </div>
   );
 };
