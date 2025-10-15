@@ -9,6 +9,7 @@ import StartSwiping from "./pages/StartSwiping";
 import SuccessStories from "./pages/SuccessStories";
 import StartBuilding from "./pages/StartBuilding";
 import InstantApply from "./pages/InstantApply";
+import ProfileBoost from "./pages/ProfileBoost";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -26,6 +27,7 @@ const App = () => (
           <Route path="/success-stories" element={<SuccessStories />} />
           <Route path="/start-building" element={<StartBuilding />} />
           <Route path="/instant-apply" element={<InstantApply />} />
+          <Route path="/profile-boost" element={<ProfileBoost />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
