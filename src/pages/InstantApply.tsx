@@ -75,7 +75,7 @@ const InstantApply: React.FC = () => {
           }}
         >
           <div 
-            className="rounded-[2.5rem] relative"
+            className="rounded-[2.5rem] relative overflow-hidden"
             style={{ 
               backgroundColor: '#0d0e21',
             }}
