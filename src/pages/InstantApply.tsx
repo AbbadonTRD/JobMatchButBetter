@@ -93,12 +93,11 @@ const InstantApply: React.FC = () => {
                 <button
                   key={tab}
                   onClick={() => setActiveTab(tab.toLowerCase())}
-                  className={`text-base font-semibold transition-colors ${
+                  className={`text-base font-semibold transition-colors font-rational ${
                     activeTab === tab.toLowerCase() 
                       ? 'text-white' 
                       : 'text-gray-500 hover:text-gray-400'
                   }`}
-                  style={{ fontFamily: 'Rational, sans-serif' }}
                 >
                   {tab}
                 </button>
@@ -110,13 +109,13 @@ const InstantApply: React.FC = () => {
               <div className="absolute inset-0 overflow-hidden rounded-[2.5rem]">
                 <Meteors number={40} />
               </div>
-              <h1 className="text-5xl md:text-6xl font-bold text-white mb-6 leading-tight tracking-tight relative z-10" style={{ fontFamily: 'Rational, sans-serif' }}>
+              <h1 className="text-5xl md:text-6xl font-bold text-white mb-6 leading-tight tracking-tight relative z-10 font-rational">
                 Instant job<br />
                 <PointerHighlight rectangleClassName="border-white/50" pointerClassName="text-white">
                   <span>applications</span>
                 </PointerHighlight> are here
               </h1>
-              <p className="text-gray-400 text-lg relative z-10" style={{ fontFamily: 'Rational, sans-serif' }}>
+              <p className="text-gray-400 text-lg relative z-10 font-rational">
                 Apply to any job, hassle-free
               </p>
             </div>

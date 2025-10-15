@@ -18,16 +18,12 @@ const FontMonoHeader = ({
 }: {
   children: React.ReactNode;
   className?: string;
-}) => <h2 className={`font-mono text-3xl sm:text-4xl font-bold tracking-tight ${className}`} style={{
-  fontFamily: "'Roboto Mono', monospace"
-}}>
+}) => <h2 className={`font-rational text-3xl sm:text-4xl font-bold tracking-tight ${className}`}>
     {children}
   </h2>;
 const Features = () => {
   const [showStatusModal, setShowStatusModal] = useState(false);
-  return <section className="bg-cow-pink text-gray-900 py-20 sm:py-28 pb-32 overflow-hidden relative" style={{
-    fontFamily: "'Inter', sans-serif"
-  }}>
+  return <section className="bg-cow-pink text-gray-900 py-20 sm:py-28 pb-32 overflow-hidden relative font-rational">
       {/* Curved footer cave-in */}
       
       
@@ -58,9 +54,7 @@ const Features = () => {
             </div>
             <div className="flex justify-center lg:justify-end order-1 lg:order-2">
               <IphoneMockup>
-                <div className="w-full h-full bg-white flex flex-col items-center justify-center pt-8 pb-4 px-6 text-center" style={{
-                fontFamily: "'Figtree', sans-serif"
-              }}>
+                <div className="w-full h-full bg-white flex flex-col items-center justify-center pt-8 pb-4 px-6 text-center font-rational">
                   <div className="w-24 h-24 border-4 border-green-500 rounded-full flex items-center justify-center mb-6">
                     <span className="text-5xl text-green-500">✓</span>
                   </div>
@@ -86,9 +80,7 @@ const Features = () => {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
             <div className="flex justify-center lg:justify-start">
               <IphoneMockup>
-                <div className="w-full h-full bg-white overflow-hidden" style={{
-                fontFamily: "'Figtree', sans-serif"
-              }}>
+                <div className="w-full h-full bg-white overflow-hidden font-rational">
                   <div className="pt-8 pb-4 px-4 bg-white/80 backdrop-blur-sm sticky top-0 border-b border-stone-200 z-10">
                     <h3 className="font-bold text-xl">Notifications</h3>
                   </div>

@@ -56,7 +56,7 @@ export const SwipableJobCards = () => {
   const rotate = useTransform(x, [-150, 0, 150], [-10, 0, 10]);
 
   return (
-    <div className="w-full h-full bg-white pt-8 pb-4 px-4 flex flex-col justify-between" style={{ fontFamily: "'Figtree', sans-serif" }}>
+    <div className="w-full h-full bg-white pt-8 pb-4 px-4 flex flex-col justify-between font-rational">
       <div className="relative flex-grow flex items-center justify-center">
         {activeCards.slice(0, -1).map((job, index) => (
           <motion.div

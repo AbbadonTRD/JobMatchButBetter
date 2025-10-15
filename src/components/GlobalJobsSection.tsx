@@ -59,16 +59,14 @@ export default function GlobalJobsSection() {
           className="text-center mb-12 z-50 relative"
         >
           <h2 
-            className="text-4xl md:text-5xl font-bold text-white mb-4"
-            style={{ fontFamily: 'Rational, sans-serif' }}
+            className="text-4xl md:text-5xl font-bold text-white mb-4 font-rational"
           >
             Connect with opportunities
             <br />
             <span className="bg-white/10 px-3 rounded-lg inline-block mt-2">worldwide</span>
           </h2>
           <p 
-            className="text-gray-400 text-lg max-w-2xl mx-auto"
-            style={{ fontFamily: 'Rational, sans-serif' }}
+            className="text-gray-400 text-lg max-w-2xl mx-auto font-rational"
           >
             Apply to jobs from companies across the globe. One tap, instant connection.
           </p>

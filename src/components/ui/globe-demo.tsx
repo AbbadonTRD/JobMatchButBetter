@@ -92,12 +92,12 @@ export default function GlobeDemo() {
           }}
           className="text-center mb-8"
         >
-          <h2 className="text-4xl md:text-5xl font-bold text-white mb-4" style={{ fontFamily: 'Rational, sans-serif' }}>
+          <h2 className="text-4xl md:text-5xl font-bold text-white mb-4 font-rational">
             Connect with opportunities
             <br />
             <span className="bg-white/10 px-3 rounded-lg inline-block">worldwide</span>
           </h2>
-          <p className="text-gray-400 text-lg max-w-2xl mx-auto" style={{ fontFamily: 'Rational, sans-serif' }}>
+          <p className="text-gray-400 text-lg max-w-2xl mx-auto font-rational">
             Apply to jobs from companies across the globe. One tap, instant connection.
           </p>
         </motion.div>
