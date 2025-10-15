@@ -20,7 +20,7 @@ const BackButton: React.FC<BackButtonProps> = ({
     : 'text-gray-800/70 hover:text-gray-800';
 
   return (
-    <div className="px-6 pt-12 pb-6">
+    <div className="fixed top-6 left-6 z-50">
       <button
         onClick={() => navigate(to)}
         className={`flex items-center gap-2 transition-colors ${buttonClasses}`}
