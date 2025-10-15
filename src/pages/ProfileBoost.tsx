@@ -149,20 +149,24 @@ const ProfileBoost: React.FC = () => {
             ].map((step, index) => (
               <div 
                 key={index}
-                className="bg-[#da532a] rounded-3xl p-8 min-h-[400px] flex flex-col justify-between hover:scale-[1.02] transition-transform"
+                className="rounded-3xl p-8 min-h-[400px] flex flex-col justify-between hover:scale-[1.02] transition-transform"
+                style={{
+                  background: 'linear-gradient(135deg, #fef3e8 0%, #fce8d5 100%)',
+                  border: '1px solid rgba(218, 83, 42, 0.1)'
+                }}
               >
                 <div>
-                  <div className="text-[#fae8d2] font-bold text-xl mb-4">{step.number}</div>
-                  <h3 className="text-[#fae8d2] font-bold text-xl mb-3">{step.title}</h3>
-                  <p className="text-[#fae8d2]/90 text-base leading-relaxed">{step.description}</p>
+                  <div className="text-[#da532a] font-bold text-xl mb-4">{step.number}</div>
+                  <h3 className="text-[#da532a] font-bold text-xl mb-3">{step.title}</h3>
+                  <p className="text-[#da532a]/80 text-base leading-relaxed">{step.description}</p>
                 </div>
                 
                 {/* Icon Illustration */}
                 <div className="mt-8 flex justify-center items-center h-32">
                   {step.icon === "upload" && (
                     <div className="relative">
-                      <div className="w-24 h-24 bg-[#fae8d2]/20 rounded-2xl flex items-center justify-center">
-                        <svg className="w-16 h-16 text-[#fae8d2]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <div className="w-24 h-24 bg-[#da532a]/10 rounded-2xl flex items-center justify-center">
+                        <svg className="w-16 h-16 text-[#da532a]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
                         </svg>
                       </div>
@@ -170,9 +174,9 @@ const ProfileBoost: React.FC = () => {
                   )}
                   {step.icon === "brain" && (
                     <div className="relative">
-                      <div className="w-24 h-24 bg-[#fae8d2]/20 rounded-full flex items-center justify-center">
-                        <div className="w-20 h-20 bg-[#fae8d2]/30 rounded-full flex items-center justify-center">
-                          <svg className="w-12 h-12 text-[#fae8d2]" fill="currentColor" viewBox="0 0 24 24">
+                      <div className="w-24 h-24 bg-[#da532a]/10 rounded-full flex items-center justify-center">
+                        <div className="w-20 h-20 bg-[#da532a]/20 rounded-full flex items-center justify-center">
+                          <svg className="w-12 h-12 text-[#da532a]" fill="currentColor" viewBox="0 0 24 24">
                             <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
                           </svg>
                         </div>
@@ -181,19 +185,19 @@ const ProfileBoost: React.FC = () => {
                   )}
                   {step.icon === "target" && (
                     <div className="relative">
-                      <div className="w-24 h-24 border-4 border-[#fae8d2]/30 rounded-full flex items-center justify-center">
-                        <div className="w-16 h-16 border-4 border-[#fae8d2]/50 rounded-full flex items-center justify-center">
-                          <div className="w-8 h-8 bg-[#fae8d2] rounded-full"></div>
+                      <div className="w-24 h-24 border-4 border-[#da532a]/20 rounded-full flex items-center justify-center">
+                        <div className="w-16 h-16 border-4 border-[#da532a]/40 rounded-full flex items-center justify-center">
+                          <div className="w-8 h-8 bg-[#da532a] rounded-full"></div>
                         </div>
                       </div>
                     </div>
                   )}
                   {step.icon === "chart" && (
                     <div className="flex items-end justify-center gap-2 h-24">
-                      <div className="w-8 h-12 bg-[#fae8d2]/30 rounded-t"></div>
-                      <div className="w-8 h-20 bg-[#fae8d2]/50 rounded-t"></div>
-                      <div className="w-8 h-24 bg-[#fae8d2] rounded-t"></div>
-                      <div className="w-8 h-16 bg-[#fae8d2]/70 rounded-t"></div>
+                      <div className="w-8 h-12 bg-[#da532a]/30 rounded-t"></div>
+                      <div className="w-8 h-20 bg-[#da532a]/50 rounded-t"></div>
+                      <div className="w-8 h-24 bg-[#da532a] rounded-t"></div>
+                      <div className="w-8 h-16 bg-[#da532a]/70 rounded-t"></div>
                     </div>
                   )}
                 </div>
