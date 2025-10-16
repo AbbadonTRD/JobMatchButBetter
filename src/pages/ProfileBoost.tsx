@@ -80,16 +80,16 @@ const ProfileBoost: React.FC = () => {
               className: "absolute top-20 right-[35%] rotate-[2deg]",
             },
           ].map((item, index) => (
-            <DraggableCardBody key={index} className={`${item.className} bg-white border border-[#da532a]/20`}>
+            <DraggableCardBody key={index} className={`${item.className} bg-white border-2 border-[#da532a]/20`}>
               <img
                 src={item.image}
                 alt={item.title}
-                className="pointer-events-none relative z-10 h-32 md:h-64 w-full object-cover rounded-lg mb-2 md:mb-4"
+                className="pointer-events-none relative z-10 h-64 w-full object-cover rounded-lg mb-4"
               />
-              <h3 className="text-center text-base md:text-xl font-bold text-[#da532a] mb-1 md:mb-2">
+              <h3 className="text-center text-xl font-bold text-[#da532a] mb-2">
                 {item.title}
               </h3>
-              <p className="text-center text-xs md:text-sm text-[#da532a]/70">
+              <p className="text-center text-sm text-[#da532a]/70">
                 {item.description}
               </p>
             </DraggableCardBody>
