@@ -42,7 +42,7 @@ const Features = () => {
             <div className="text-center lg:text-left">
               <FontMonoHeader>Smart Job Matching</FontMonoHeader>
               <p className="mt-4 text-lg text-stone-600">Our AI analyzes your skills, experience, and preferences to show you the most relevant job opportunities with match percentages.</p>
-              <a href="#" className="mt-8 inline-block bg-black text-white font-bold px-8 py-3 rounded-md hover:bg-stone-800 transition-colors">Get Started</a>
+              <a href="#waitlist" className="mt-8 inline-block bg-black text-white font-bold px-8 py-3 rounded-md hover:bg-stone-800 transition-colors scroll-smooth">Get Started</a>
             </div>
           </div>
 
@@ -51,7 +51,7 @@ const Features = () => {
             <div className="text-center lg:text-right order-2 lg:order-1">
               <FontMonoHeader>Instant Applications</FontMonoHeader>
               <p className="mt-4 text-lg text-stone-600">When you match with a job, your tailored resume is automatically sent to the employer. No more manual applications or cover letters.</p>
-              <a href="#" className="mt-8 inline-block bg-black text-white font-bold px-8 py-3 rounded-md hover:bg-stone-800 transition-colors">Get Started</a>
+              <a href="#waitlist" className="mt-8 inline-block bg-black text-white font-bold px-8 py-3 rounded-md hover:bg-stone-800 transition-colors scroll-smooth">Get Started</a>
             </div>
             <div className="flex justify-center lg:justify-end order-1 lg:order-2">
               <IphoneMockup>
@@ -87,7 +87,7 @@ const Features = () => {
             <div className="text-center lg:text-left">
               <FontMonoHeader>Real-time Notifications</FontMonoHeader>
               <p className="mt-4 text-lg text-stone-600">Stay updated with instant notifications about new job matches, application status updates, and interview requests.</p>
-              <a href="#" className="mt-8 inline-block bg-black text-white font-bold px-8 py-3 rounded-md hover:bg-stone-800 transition-colors">Get Started</a>
+              <a href="#waitlist" className="mt-8 inline-block bg-black text-white font-bold px-8 py-3 rounded-md hover:bg-stone-800 transition-colors scroll-smooth">Get Started</a>
             </div>
           </div>
         </div>

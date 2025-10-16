@@ -35,7 +35,7 @@ const WaitlistSection: React.FC = () => {
   };
 
   return (
-    <section className="min-h-screen relative flex items-center justify-center px-6 py-20 overflow-hidden font-rational" style={{ backgroundColor: '#f4e2ed' }}>
+    <section id="waitlist" className="min-h-screen relative flex items-center justify-center px-6 py-20 overflow-hidden font-rational" style={{ backgroundColor: '#f4e2ed' }}>
       <BackgroundBeams />
       
       <div className="max-w-4xl mx-auto text-center relative z-10">
