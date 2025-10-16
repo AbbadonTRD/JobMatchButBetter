@@ -5,6 +5,19 @@ import { PdfModal } from '@/components/PdfModal';
 const InnovationSection: React.FC = () => {
   const [isPdfModalOpen, setIsPdfModalOpen] = useState(false);
 
+  const handleLearnMore = () => {
+    // Check if mobile device
+    const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+    
+    if (isMobile) {
+      // On mobile, open PDF in new tab for better viewing experience
+      window.open('/documents/JobMatch-App_Projektantrag_v1.10.pdf', '_blank');
+    } else {
+      // On desktop, show modal
+      setIsPdfModalOpen(true);
+    }
+  };
+
   return (
     <>
       <PdfModal
@@ -32,7 +45,7 @@ const InnovationSection: React.FC = () => {
 
         <Button 
           className="bg-cow-dark text-white hover:bg-cow-dark/90 px-8 py-6 text-lg rounded-xl font-semibold"
-          onClick={() => setIsPdfModalOpen(true)}
+          onClick={handleLearnMore}
         >
           Learn more
         </Button>
