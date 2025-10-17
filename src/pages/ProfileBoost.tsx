@@ -18,95 +18,102 @@ const ProfileBoost: React.FC = () => {
     <div className="w-full min-h-screen bg-[#fae8d2] font-rational overflow-x-hidden">
       <BackButton variant="dark" />
       
-      {/* Hero Section */}
-      <section className="min-h-screen flex items-center px-6 md:px-12 py-20">
-        <div className="max-w-7xl mx-auto w-full grid md:grid-cols-2 gap-16 items-center">
-          {/* Left Content */}
-          <div>
-            <h2 className="text-[#da532a] text-xl font-semibold mb-4 pb-2 border-b-2 border-[#da532a] inline-block">
-              Profile Boost
-            </h2>
-            <h1 className="text-5xl md:text-6xl font-bold mb-8 leading-tight text-[#da532a] mt-8">
-              Stand out from<br />the crowd
-            </h1>
-            <p className="text-lg md:text-xl mb-10 text-[#da532a] max-w-xl leading-relaxed">
-              Optimize your profile with AI-powered insights and recommendations to increase your match rate and land your dream job faster
-            </p>
-            <button 
-              onClick={() => {
-                navigate('/');
-                setTimeout(() => {
-                  const waitlistSection = document.getElementById('waitlist');
-                  if (waitlistSection) {
-                    waitlistSection.scrollIntoView({ behavior: 'smooth' });
-                  }
-                }, 100);
-              }}
-              className="bg-[#da532a] text-[#fae8d2] rounded-xl px-6 py-3 font-semibold transition-all hover:opacity-90"
-            >
-              Get started
-            </button>
+      {/* Large Draggable Area Container */}
+      <div style={{ minHeight: '200vh' }} className="relative w-full overflow-x-hidden">
+        <DraggableCardContainer className="w-full h-full overflow-x-hidden">
+        
+        {/* Hero Section */}
+        <section className="min-h-screen flex items-center px-6 md:px-12 py-20 relative z-10 pointer-events-none">
+          <div className="max-w-7xl mx-auto w-full grid md:grid-cols-2 gap-16 items-center">
+            {/* Left Content */}
+            <div className="pointer-events-auto">
+              <h2 className="text-[#da532a] text-xl font-semibold mb-4 pb-2 border-b-2 border-[#da532a] inline-block">
+                Profile Boost
+              </h2>
+              <h1 className="text-5xl md:text-6xl font-bold mb-8 leading-tight text-[#da532a] mt-8">
+                Stand out from<br />the crowd
+              </h1>
+              <p className="text-lg md:text-xl mb-10 text-[#da532a] max-w-xl leading-relaxed">
+                Optimize your profile with AI-powered insights and recommendations to increase your match rate and land your dream job faster
+              </p>
+              <button 
+                onClick={() => {
+                  navigate('/');
+                  setTimeout(() => {
+                    const waitlistSection = document.getElementById('waitlist');
+                    if (waitlistSection) {
+                      waitlistSection.scrollIntoView({ behavior: 'smooth' });
+                    }
+                  }, 100);
+                }}
+                className="bg-[#da532a] text-[#fae8d2] rounded-xl px-6 py-3 font-semibold transition-all hover:opacity-90"
+              >
+                Get started
+              </button>
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* Draggable Cards Section */}
-      <section className="px-6 relative min-h-screen py-20 overflow-hidden">
-        <DraggableCardContainer className="relative flex min-h-screen w-full items-center justify-center overflow-hidden">
-          <p className="absolute top-1/2 mx-auto max-w-2xl -translate-y-3/4 text-center text-2xl font-black text-[#da532a]/40 md:text-4xl z-0 pointer-events-none">
+        {/* Instructional Text */}
+        <div className="px-6 relative py-10 md:py-20 pointer-events-none">
+          <p className="mx-auto max-w-2xl text-center text-xl md:text-3xl font-black text-[#da532a]/40 z-0">
             Explore AI-powered profile enhancements. Drag the cards to discover how we boost your visibility.
           </p>
-          {[
-            {
-              title: "AI Resume Optimizer",
-              description: "Get your resume ATS-ready with keyword optimization",
-              image: profileResume,
-              className: "absolute top-10 left-[20%] rotate-[-5deg]",
-            },
-            {
-              title: "Professional Photo Guide",
-              description: "Learn what makes a standout profile picture",
-              image: profilePhoto,
-              className: "absolute top-40 left-[25%] rotate-[-7deg]",
-            },
-            {
-              title: "Skills Showcase",
-              description: "Highlight your technical and soft skills effectively",
-              image: profileSkills,
-              className: "absolute top-5 left-[40%] rotate-[8deg]",
-            },
-            {
-              title: "Experience Amplifier",
-              description: "Make your work history stand out to recruiters",
-              image: profileExperience,
-              className: "absolute top-32 left-[55%] rotate-[10deg]",
-            },
-            {
-              title: "Achievement Tracker",
-              description: "Quantify your impact with data-driven results",
-              image: profileAchievements,
-              className: "absolute top-20 right-[35%] rotate-[2deg]",
-            },
-          ].map((item, index) => (
-            <DraggableCardBody key={index} className={`${item.className} bg-white border border-[#da532a]/20`}>
-              <img
-                src={item.image}
-                alt={item.title}
-                className="pointer-events-none relative z-10 h-32 md:h-64 w-full object-cover rounded-lg mb-2 md:mb-4"
-              />
-              <h3 className="text-center text-base md:text-xl font-bold text-[#da532a] mb-1 md:mb-2">
-                {item.title}
-              </h3>
-              <p className="text-center text-xs md:text-sm text-[#da532a]/70">
-                {item.description}
-              </p>
-            </DraggableCardBody>
-          ))}
+        </div>
+
+        {/* Draggable Cards - Positioned Absolutely */}
+        {[
+          {
+            title: "AI Resume Optimizer",
+            description: "Get your resume ATS-ready with keyword optimization",
+            image: profileResume,
+            className: "absolute top-[20vh] left-[15%] md:left-[20%] rotate-[-5deg]",
+          },
+          {
+            title: "Professional Photo Guide",
+            description: "Learn what makes a standout profile picture",
+            image: profilePhoto,
+            className: "absolute top-[35vh] left-[10%] md:left-[25%] rotate-[-7deg]",
+          },
+          {
+            title: "Skills Showcase",
+            description: "Highlight your technical and soft skills effectively",
+            image: profileSkills,
+            className: "absolute top-[15vh] left-[45%] md:left-[40%] rotate-[8deg]",
+          },
+          {
+            title: "Experience Amplifier",
+            description: "Make your work history stand out to recruiters",
+            image: profileExperience,
+            className: "absolute top-[30vh] right-[10%] md:left-[55%] rotate-[10deg]",
+          },
+          {
+            title: "Achievement Tracker",
+            description: "Quantify your impact with data-driven results",
+            image: profileAchievements,
+            className: "absolute top-[22vh] right-[20%] md:right-[35%] rotate-[2deg]",
+          },
+        ].map((item, index) => (
+          <DraggableCardBody key={index} className={`${item.className} bg-white border border-[#da532a]/20 w-56 md:w-80`}>
+            <img
+              src={item.image}
+              alt={item.title}
+              className="pointer-events-none relative z-10 h-32 md:h-64 w-full object-cover rounded-lg mb-2 md:mb-4"
+            />
+            <h3 className="text-center text-base md:text-xl font-bold text-[#da532a] mb-1 md:mb-2">
+              {item.title}
+            </h3>
+            <p className="text-center text-xs md:text-sm text-[#da532a]/70">
+              {item.description}
+            </p>
+          </DraggableCardBody>
+        ))}
+
         </DraggableCardContainer>
-      </section>
+      </div>
 
       {/* How It Works Section */}
-      <section className="py-20 px-6">
+      <section className="py-20 px-6 relative z-20">
         <div className="max-w-7xl mx-auto">
           {/* Icon */}
           <div className="flex justify-center mb-8">
