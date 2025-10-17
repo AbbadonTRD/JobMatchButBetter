@@ -1,6 +1,7 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import BackButton from '@/components/BackButton';
+import WaitlistSection from '@/components/WaitlistSection';
 import {
   DraggableCardBody,
   DraggableCardContainer,
@@ -33,7 +34,9 @@ const ProfileBoost: React.FC = () => {
               Optimize your profile with AI-powered insights and recommendations to increase your match rate and land your dream job faster
             </p>
             <button 
-              onClick={() => navigate('/instant-apply')}
+              onClick={() => {
+                window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+              }}
               className="bg-[#da532a] text-[#fae8d2] rounded-xl px-6 py-3 font-semibold transition-all hover:opacity-90"
             >
               Get started
@@ -206,6 +209,8 @@ const ProfileBoost: React.FC = () => {
           </div>
         </div>
       </section>
+
+      <WaitlistSection />
     </div>
   );
 };

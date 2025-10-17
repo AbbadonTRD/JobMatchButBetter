@@ -1,6 +1,7 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import BackButton from '@/components/BackButton';
+import WaitlistSection from '@/components/WaitlistSection';
 import heroIllustration from '@/assets/hero-illustration.png';
 import protocolWorkflow from '@/assets/protocol-workflow.png';
 
@@ -26,7 +27,9 @@ const StartSwiping: React.FC = () => {
               JobMatch has the largest employer network and the most advanced matching algorithm - so you can find any career opportunity you can imagine
             </p>
             <button 
-              onClick={() => navigate('/start-building')}
+              onClick={() => {
+                window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+              }}
               className="bg-[#822d9e] text-white rounded-xl px-6 py-3 font-semibold transition-all hover:opacity-90"
             >
               Start building
@@ -93,6 +96,8 @@ const StartSwiping: React.FC = () => {
           </div>
         </div>
       </section>
+
+      <WaitlistSection />
     </div>
   );
 };
