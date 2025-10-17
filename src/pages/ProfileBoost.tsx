@@ -10,8 +10,10 @@ import profilePhoto from '@/assets/profile-photo.jpg';
 import profileSkills from '@/assets/profile-skills.jpg';
 import profileExperience from '@/assets/profile-experience.jpg';
 import profileAchievements from '@/assets/profile-achievements.jpg';
+import { useThemeColor } from '@/hooks/use-theme-color';
 
 const ProfileBoost: React.FC = () => {
+  useThemeColor('#fae8d2');
   const navigate = useNavigate();
   
   return (

@@ -6,8 +6,10 @@ import BackButton from '@/components/BackButton';
 import { PointerHighlight } from '@/components/ui/pointer-highlight';
 import { Meteors } from '@/components/ui/meteors';
 import { Spotlight } from '@/components/ui/spotlight-new';
+import { useThemeColor } from '@/hooks/use-theme-color';
 
 const InstantApply: React.FC = () => {
+  useThemeColor('#0e0f2d');
   const [activeTab, setActiveTab] = useState('apply');
 
   const tabContent = useMemo(() => ({
