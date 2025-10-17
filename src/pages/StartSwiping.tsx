@@ -26,7 +26,15 @@ const StartSwiping: React.FC = () => {
               JobMatch has the largest employer network and the most advanced matching algorithm - so you can find any career opportunity you can imagine
             </p>
             <button 
-              onClick={() => navigate('/#waitlist')}
+              onClick={() => {
+                navigate('/');
+                setTimeout(() => {
+                  const waitlistSection = document.getElementById('waitlist');
+                  if (waitlistSection) {
+                    waitlistSection.scrollIntoView({ behavior: 'smooth' });
+                  }
+                }, 100);
+              }}
               className="bg-[#822d9e] text-white rounded-xl px-6 py-3 font-semibold transition-all hover:opacity-90"
             >
               Start building

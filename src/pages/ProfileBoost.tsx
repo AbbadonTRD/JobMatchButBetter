@@ -33,7 +33,15 @@ const ProfileBoost: React.FC = () => {
               Optimize your profile with AI-powered insights and recommendations to increase your match rate and land your dream job faster
             </p>
             <button 
-              onClick={() => navigate('/#waitlist')}
+              onClick={() => {
+                navigate('/');
+                setTimeout(() => {
+                  const waitlistSection = document.getElementById('waitlist');
+                  if (waitlistSection) {
+                    waitlistSection.scrollIntoView({ behavior: 'smooth' });
+                  }
+                }, 100);
+              }}
               className="bg-[#da532a] text-[#fae8d2] rounded-xl px-6 py-3 font-semibold transition-all hover:opacity-90"
             >
               Get started
