@@ -11,7 +11,7 @@ const Hero: React.FC = () => {
         {/* Main Headline */}
         <div className="mb-16">
           <h1 className="text-6xl md:text-8xl font-black text-cow-dark mb-12 leading-tight">
-            Swipe Your Way to Your Dream Apprenticeship
+            Swipe Into Your Dream Apprenticeship
           </h1>
           <p className="text-xl md:text-2xl text-cow-dark/80 max-w-3xl mx-auto">
             Match with apprenticeships that fit you perfectly. No more endless applications—just swipe, match, and start your career journey.
