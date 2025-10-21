@@ -32,7 +32,7 @@ const ProfileBoost: React.FC = () => {
               Stand out from<br />the crowd
             </h1>
             <p className="text-lg md:text-xl mb-10 text-[#da532a] max-w-xl leading-relaxed">
-              Optimize your profile with AI-powered insights and recommendations to increase your match rate and land your dream job faster
+              Optimize your profile with AI-powered insights and recommendations to increase your match rate and land your dream apprenticeship faster
             </p>
             <button 
               onClick={() => {
@@ -60,8 +60,8 @@ const ProfileBoost: React.FC = () => {
           </p>
           {[
             {
-              title: "AI Resume Optimizer",
-              description: "Get your resume ATS-ready with keyword optimization",
+              title: "Profile Optimizer",
+              description: "Get your profile ready with keyword optimization",
               image: profileResume,
               className: "absolute top-10 left-[20%] rotate-[-5deg]",
             },
@@ -79,13 +79,13 @@ const ProfileBoost: React.FC = () => {
             },
             {
               title: "Experience Amplifier",
-              description: "Make your work history stand out to recruiters",
+              description: "Make your education and projects stand out",
               image: profileExperience,
               className: "absolute top-32 left-[55%] rotate-[10deg]",
             },
             {
               title: "Achievement Tracker",
-              description: "Quantify your impact with data-driven results",
+              description: "Showcase your accomplishments with impact",
               image: profileAchievements,
               className: "absolute top-20 right-[35%] rotate-[2deg]",
             },
@@ -121,12 +121,12 @@ const ProfileBoost: React.FC = () => {
 
           {/* Headline */}
           <h2 className="text-4xl md:text-5xl font-bold text-center mb-6 text-[#da532a]">
-            Finally, AI-powered profile optimization built for job seekers
+            Finally, AI-powered profile optimization built for apprentices
           </h2>
           
           {/* Subtitle */}
           <p className="text-center text-lg md:text-xl text-[#da532a]/80 mb-16 max-w-3xl mx-auto">
-            JobMatch uses advanced AI to analyze and enhance your profile, ensuring you stand out to recruiters and match with better opportunities
+            JobMatch uses advanced AI to analyze and enhance your profile, ensuring you stand out to companies and match with better apprenticeship opportunities
           </p>
 
           {/* Steps Grid */}
@@ -135,7 +135,7 @@ const ProfileBoost: React.FC = () => {
               {
                 number: "1.",
                 title: "Upload Your Profile",
-                description: "Share your current resume and profile information with our secure AI analyzer",
+                description: "Share your current profile information with our secure AI analyzer",
                 icon: "upload"
               },
               {
@@ -153,7 +153,7 @@ const ProfileBoost: React.FC = () => {
               {
                 number: "4.",
                 title: "Track Your Success",
-                description: "Monitor profile views, match rates, and recruiter engagement in real-time with detailed analytics",
+                description: "Monitor profile views, match rates, and company engagement in real-time with detailed analytics",
                 icon: "chart"
               }
             ].map((step, index) => (

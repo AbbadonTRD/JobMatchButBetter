@@ -36,11 +36,11 @@ const InnovationSection: React.FC = () => {
         </div>
 
         <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-cow-dark mb-6">
-          Job search, reimagined
+          Apprenticeship search, reimagined
         </h2>
         
         <p className="text-lg md:text-xl text-cow-dark/80 mb-8 max-w-2xl mx-auto leading-relaxed">
-          We're pioneering a new way to find jobs—combining AI matching algorithms with an intuitive swipe interface. Whether you're a fresh graduate or a seasoned professional, discover how our platform makes job hunting effortless and effective.
+          We're pioneering a new way to find apprenticeships—combining AI matching algorithms with an intuitive swipe interface. Whether you're looking for your first Lehrstelle or exploring career options, discover how our platform makes finding the perfect apprenticeship effortless and effective.
         </p>
 
         <Button 

@@ -61,14 +61,14 @@ export default function GlobalJobsSection() {
           <h2 
             className="text-4xl md:text-5xl font-bold text-white mb-4 font-rational"
           >
-            Connect with opportunities
+            Connect with apprenticeships
             <br />
-            <span className="bg-white/10 px-3 rounded-lg inline-block mt-2">worldwide</span>
+            <span className="bg-white/10 px-3 rounded-lg inline-block mt-2">across Switzerland</span>
           </h2>
           <p 
             className="text-gray-400 text-lg max-w-2xl mx-auto font-rational"
           >
-            Apply to jobs from companies across the globe. One tap, instant connection.
+            Apply to Lehrstellen from companies throughout Switzerland. One tap, instant connection.
           </p>
         </motion.div>
         <div className="relative z-10">

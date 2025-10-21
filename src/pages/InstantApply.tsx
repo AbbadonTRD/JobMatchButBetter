@@ -16,7 +16,7 @@ const InstantApply: React.FC = () => {
     apply: [
       {
         title: "One-Tap Application",
-        description: "Apply to jobs instantly with a single tap. No repetitive forms or lengthy applications required.",
+        description: "Apply to apprenticeships instantly with a single tap. No repetitive forms or lengthy applications required.",
         icon: <IconClick className="w-8 h-8" />,
       },
       {
@@ -26,31 +26,31 @@ const InstantApply: React.FC = () => {
       },
       {
         title: "Secure & Private",
-        description: "Your data is encrypted and only shared with employers you choose to apply to.",
+        description: "Your data is encrypted and only shared with companies you choose to apply to.",
         icon: <IconShieldCheck className="w-8 h-8" />,
       },
     ],
     search: [
       {
         title: "Advanced Filters",
-        description: "Filter jobs by salary, location, remote options, experience level, and company size.",
+        description: "Filter apprenticeships by location, field, company size, and training options.",
         icon: <IconFilter className="w-8 h-8" />,
       },
       {
         title: "Smart Recommendations",
-        description: "AI-powered job suggestions based on your skills, experience, and career goals.",
+        description: "AI-powered apprenticeship suggestions based on your skills, interests, and career goals.",
         icon: <IconSearch className="w-8 h-8" />,
       },
       {
         title: "Company Insights",
-        description: "Get detailed information about company culture, benefits, and employee reviews.",
+        description: "Get detailed information about company culture, training programs, and apprentice reviews.",
         icon: <IconBriefcase className="w-8 h-8" />,
       },
     ],
     track: [
       {
         title: "Real-Time Updates",
-        description: "Get instant notifications when employers view your application or respond to your profile.",
+        description: "Get instant notifications when companies view your application or respond to your profile.",
         icon: <IconBell className="w-8 h-8" />,
       },
       {
@@ -118,13 +118,13 @@ const InstantApply: React.FC = () => {
                 <Meteors number={40} />
               </div>
               <h1 className="text-5xl md:text-6xl font-bold text-white mb-6 leading-tight tracking-tight relative z-10 font-rational">
-                Instant job<br />
+                Instant apprenticeship<br />
                 <PointerHighlight rectangleClassName="border-white/50" pointerClassName="text-white">
                   <span>applications</span>
                 </PointerHighlight> are here
               </h1>
               <p className="text-gray-400 text-lg relative z-10 font-rational">
-                Apply to any job, hassle-free
+                Apply to any Lehrstelle, hassle-free
               </p>
             </div>
 

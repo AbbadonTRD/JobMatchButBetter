@@ -34,14 +34,14 @@ const Features = () => {
           <FontMonoHeader className="mt-4">Powerful Features</FontMonoHeader>
         </div>
         <div className="flex flex-col gap-20 sm:gap-28">
-          {/* Feature 1: Smart Job Matching */}
+          {/* Feature 1: Smart Apprenticeship Matching */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
             <div className="flex justify-center lg:justify-start">
               <IphoneMockup><SwipableJobCards /></IphoneMockup>
             </div>
             <div className="text-center lg:text-left">
-              <FontMonoHeader>Smart Job Matching</FontMonoHeader>
-              <p className="mt-4 text-lg text-stone-600">Our AI analyzes your skills, experience, and preferences to show you the most relevant job opportunities with match percentages.</p>
+              <FontMonoHeader>Smart Apprenticeship Matching</FontMonoHeader>
+              <p className="mt-4 text-lg text-stone-600">Our AI analyzes your skills, interests, and preferences to show you the most relevant apprenticeship opportunities with match percentages.</p>
               <a href="#waitlist" className="mt-8 inline-block bg-black text-white font-bold px-8 py-3 rounded-md hover:bg-stone-800 transition-colors scroll-smooth">Get Started</a>
             </div>
           </div>
@@ -50,7 +50,7 @@ const Features = () => {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
             <div className="text-center lg:text-right order-2 lg:order-1">
               <FontMonoHeader>Instant Applications</FontMonoHeader>
-              <p className="mt-4 text-lg text-stone-600">When you match with a job, your tailored resume is automatically sent to the employer. No more manual applications or cover letters.</p>
+              <p className="mt-4 text-lg text-stone-600">When you match with an apprenticeship, your profile is automatically sent to the company. No more manual applications or cover letters.</p>
               <a href="#waitlist" className="mt-8 inline-block bg-black text-white font-bold px-8 py-3 rounded-md hover:bg-stone-800 transition-colors scroll-smooth">Get Started</a>
             </div>
             <div className="flex justify-center lg:justify-end order-1 lg:order-2">
@@ -86,7 +86,7 @@ const Features = () => {
             </div>
             <div className="text-center lg:text-left">
               <FontMonoHeader>Real-time Notifications</FontMonoHeader>
-              <p className="mt-4 text-lg text-stone-600">Stay updated with instant notifications about new job matches, application status updates, and interview requests.</p>
+              <p className="mt-4 text-lg text-stone-600">Stay updated with instant notifications about new apprenticeship matches, application status updates, and interview requests.</p>
               <a href="#waitlist" className="mt-8 inline-block bg-black text-white font-bold px-8 py-3 rounded-md hover:bg-stone-800 transition-colors scroll-smooth">Get Started</a>
             </div>
           </div>
