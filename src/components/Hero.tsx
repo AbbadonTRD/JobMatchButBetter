@@ -10,11 +10,11 @@ const Hero: React.FC = () => {
       <div className="max-w-6xl mx-auto text-center relative z-10">
         {/* Main Headline */}
         <div className="mb-16">
-          <h1 className="text-6xl md:text-8xl font-black text-cow-dark mb-12 leading-tight">
+          <h1 className="text-5xl md:text-7xl font-black text-cow-dark mb-12 leading-tight">
             Swipe Into Your Dream Apprenticeship
           </h1>
           <p className="text-xl md:text-2xl text-cow-dark/80 max-w-3xl mx-auto">
-            Match with apprenticeships that fit you perfectly. No more endless applications just swipe, match, and start your career journey.
+            Match with apprenticeships that fit you perfectly. No more endless applications—just swipe, match, and start your career journey.
           </p>
         </div>
 
