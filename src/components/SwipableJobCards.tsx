@@ -65,7 +65,7 @@ const jobs = [
     location: "Zurich, CH",
     logo: <MicrosoftIcon />,
     logoBg: "bg-white",
-    title: "IT Specialist EFZ",
+    title: "Developer Digital Business EFZ",
     tags: ["Platforms", "Systems"],
     match: "92%",
     matchBg: "bg-green-100",

@@ -46,7 +46,7 @@ const notifications = [
     title: "New Match:",
     company: "Google",
     details: {
-      position: "App. Developer EFZ",
+      position: "Appl. Developer EFZ",
       date: "2m ago",
       description:
         "Google is looking for an apprentice application developer. You will work on internal tools and learn modern web technologies.",
@@ -59,7 +59,7 @@ const notifications = [
     title: "Interview Request:",
     company: "Microsoft",
     details: {
-      position: "IT Specialist EFZ",
+      position: "Developer Digital Business EFZ",
       date: "1h ago",
       description:
         "The Cloud & AI team at Microsoft has reviewed your application and would like to invite you for a virtual interview. Please select a time.",
