@@ -1,77 +1,107 @@
 import { IphoneMockup } from "@/components/ui/iphone-mockup";
 import { SwipableJobCards } from "./SwipableJobCards";
 import { InteractiveNotifications } from "./InteractiveNotifications";
-import React, { useState } from 'react';
+import React, { useState } from "react";
 
-// --- SVG Icon Components ---
-const BriefcaseIcon = () => <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="w-5 h-5 text-white">
-    <path d="M12.378 1.602a.75.75 0 00-.756 0L3 6.632l9 5.25 9-5.25-8.622-5.03zM21.75 7.93l-9 5.25v9l8.628-5.032a.75.75 0 00.372-.648V7.93zM11.25 22.18v-9l-9-5.25v8.57a.75.75 0 00.372.648l8.628 5.032z" />
-  </svg>;
-const CalendarDaysIcon = () => <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="w-5 h-5 text-white">
-    <path fillRule="evenodd" d="M6.75 2.25A.75.75 0 017.5 3v1.5h9V3A.75.75 0 0118 2.25s.75 0 .75.75v1.5a.75.75 0 01-.75.75H7.5A.75.75 0 016.75 6V3.75A.75.75 0 016.75 2.25zM4.125 7.5h15.75a.375.375 0 01.375.375v11.25a.375.375 0 01-.375.375H4.125a.375.375 0 01-.375-.375V7.875A.375.375 0 014.125 7.5z" clipRule="evenodd" />
-  </svg>;
-const DocumentTextIcon = () => <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="w-5 h-5 text-white">
-    <path fillRule="evenodd" d="M5.625 1.5c-1.036 0-1.875.84-1.875 1.875v17.25c0 1.035.84 1.875 1.875 1.875h12.75c1.035 0 1.875-.84 1.875-1.875V12.75A3.75 3.75 0 0016.5 9h-1.875a.375.375 0 01-.375-.375V6.75A3.75 3.75 0 009 3H5.625zM12.75 3.161c.263 0 .514.05.742.144l4.338 2.169a.75.75 0 01.258.258l2.17 4.338c.093.188.143.39.143.599v5.823a1.875 1.875 0 01-1.875 1.875H5.625a.375.375 0 01-.375-.375V3.375c0-.207.168-.375.375-.375h7.125c.163 0 .323.017.476.05v-.044z" clipRule="evenodd" />
-  </svg>;
-const FontMonoHeader = ({
-  children,
-  className
-}: {
-  children: React.ReactNode;
-  className?: string;
-}) => <h2 className={`font-rational text-3xl sm:text-4xl font-bold tracking-tight ${className}`}>
-    {children}
-  </h2>;
 const Features = () => {
   const [showStatusModal, setShowStatusModal] = useState(false);
-  return <section className="bg-cow-pink text-gray-900 py-20 sm:py-28 pb-32 overflow-hidden relative font-rational">
-      {/* Curved footer cave-in */}
-      
-      
-      <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
+
+  return (
+    <section className="bg-stone-100 text-gray-900 py-20 sm:py-28 overflow-hidden">
+      <div className="max-w-7xl mx-auto px-6 lg:px-8">
         <div className="text-center mb-16 sm:mb-24">
-          <p className="font-semibold text-sm tracking-widest uppercase" style={{ color: '#d49ce9' }}>FEATURES</p>
-          <FontMonoHeader className="mt-4">Powerful Features</FontMonoHeader>
+          <p className="font-semibold text-sm text-green-600 tracking-widest uppercase">FEATURES</p>
+          <h1 className="mt-4 text-4xl sm:text-5xl font-extrabold tracking-tight">Powerful Features</h1>
         </div>
+
         <div className="flex flex-col gap-20 sm:gap-28">
-          {/* Feature 1: Smart Apprenticeship Matching */}
+          {/* Feature 1: Smart Job Matching */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
             <div className="flex justify-center lg:justify-start">
-              <IphoneMockup><SwipableJobCards /></IphoneMockup>
+              {/* --- FIX APPLIED HERE --- */}
+              <IphoneMockup withHomeIndicator={false}>
+                <SwipableJobCards />
+              </IphoneMockup>
             </div>
             <div className="text-center lg:text-left">
-              <FontMonoHeader>Smart Apprenticeship Matching</FontMonoHeader>
-              <p className="mt-4 text-lg text-stone-600">Our AI analyzes your skills, interests, and preferences to show you the most relevant apprenticeship opportunities with match percentages.</p>
-              <a href="#waitlist" className="mt-8 inline-block bg-black text-white font-bold px-8 py-3 rounded-md hover:bg-stone-800 transition-colors scroll-smooth">Get Started</a>
+              <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight">Smart Job Matching</h2>
+              <p className="mt-4 text-lg text-stone-600">
+                Our AI analyzes your skills, experience, and preferences to show you the most relevant apprenticeship
+                opportunities with match percentages.
+              </p>
+              <a
+                href="#"
+                className="mt-8 inline-block bg-black text-white font-bold px-8 py-3 rounded-md hover:bg-stone-800 transition-colors"
+              >
+                Get Started
+              </a>
             </div>
           </div>
 
           {/* Feature 2: Instant Applications */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
             <div className="text-center lg:text-right order-2 lg:order-1">
-              <FontMonoHeader>Instant Applications</FontMonoHeader>
-              <p className="mt-4 text-lg text-stone-600">When you match with an apprenticeship, your profile is automatically sent to the company. No more manual applications or cover letters.</p>
-              <a href="#waitlist" className="mt-8 inline-block bg-black text-white font-bold px-8 py-3 rounded-md hover:bg-stone-800 transition-colors scroll-smooth">Get Started</a>
+              <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight">Instant Applications</h2>
+              <p className="mt-4 text-lg text-stone-600">
+                When you match with an apprenticeship, your tailored resume is automatically sent to the employer. No
+                more manual applications or cover letters.
+              </p>
+              <a
+                href="#"
+                className="mt-8 inline-block bg-black text-white font-bold px-8 py-3 rounded-md hover:bg-stone-800 transition-colors"
+              >
+                Get Started
+              </a>
             </div>
             <div className="flex justify-center lg:justify-end order-1 lg:order-2">
-              <IphoneMockup>
-                <div className="w-full h-full bg-white flex flex-col items-center justify-center pt-8 pb-4 px-6 text-center font-rational">
+              {/* --- FIX APPLIED HERE --- */}
+              <IphoneMockup withHomeIndicator={false}>
+                <div className="w-full h-full bg-white flex flex-col items-center justify-center pt-8 pb-4 px-6 text-center">
                   <div className="w-24 h-24 border-4 border-green-500 rounded-full flex items-center justify-center mb-6">
                     <span className="text-5xl text-green-500">✓</span>
                   </div>
                   <h3 className="text-2xl font-bold mb-2">Application Sent!</h3>
-                  <p className="text-stone-600 text-base mb-6">Your resume has been sent to<br /><strong className="font-semibold text-black">Tech Startup Inc.</strong></p>
-                  <button onClick={() => setShowStatusModal(true)} className="w-full bg-green-500 text-white font-bold py-3 rounded-md hover:bg-green-600 transition-colors">View Status</button>
-                  {showStatusModal && <div className="absolute inset-0 bg-white flex flex-col items-center justify-center p-6 text-center z-20">
+                  <p className="text-stone-600 text-base mb-6">
+                    Your resume has been sent to
+                    <br />
+                    <strong className="font-semibold text-black">Tech Startup Inc.</strong>
+                  </p>
+                  <button
+                    onClick={() => setShowStatusModal(true)}
+                    className="w-full bg-green-500 text-white font-bold py-3 rounded-md hover:bg-green-600 transition-colors"
+                  >
+                    View Status
+                  </button>
+
+                  {showStatusModal && (
+                    <div className="absolute inset-0 bg-white flex flex-col items-center justify-center p-6 text-center z-20">
                       <h3 className="text-2xl font-bold mb-3">Application Status</h3>
-                      <p className="text-stone-600 text-base mb-6">Your application for <strong className="font-semibold text-black">Tech Startup Inc.</strong> is currently under review.</p>
+                      <p className="text-stone-600 text-base mb-6">
+                        Your application for <strong className="font-semibold text-black">Tech Startup Inc.</strong> is
+                        currently under review.
+                      </p>
                       <ul className="text-left space-y-2 text-sm w-full max-w-[200px]">
-                        <li className="flex items-center gap-2"><span className="w-2.5 h-2.5 bg-green-500 rounded-full"></span>Submitted: <span className="text-stone-500">Just now</span></li>
-                        <li className="flex items-center gap-2"><span className="w-2.5 h-2.5 bg-yellow-500 rounded-full"></span>Viewed by employer: <span className="text-stone-500">Pending</span></li>
-                        <li className="flex items-center gap-2"><span className="w-2.5 h-2.5 bg-blue-500 rounded-full"></span>Interview scheduled: <span className="text-stone-500">Not yet</span></li>
+                        <li className="flex items-center gap-2">
+                          <span className="w-2.5 h-2.5 bg-green-500 rounded-full"></span>Submitted:{" "}
+                          <span className="text-stone-500">Just now</span>
+                        </li>
+                        <li className="flex items-center gap-2">
+                          <span className="w-2.5 h-2.5 bg-yellow-500 rounded-full"></span>Viewed by employer:{" "}
+                          <span className="text-stone-500">Pending</span>
+                        </li>
+                        <li className="flex items-center gap-2">
+                          <span className="w-2.5 h-2.5 bg-blue-500 rounded-full"></span>Interview scheduled:{" "}
+                          <span className="text-stone-500">Not yet</span>
+                        </li>
                       </ul>
-                      <button onClick={() => setShowStatusModal(false)} className="mt-8 w-full bg-black text-white font-bold py-3 rounded-md hover:bg-stone-800 transition-colors">Close</button>
-                    </div>}
+                      <button
+                        onClick={() => setShowStatusModal(false)}
+                        className="mt-8 w-full bg-black text-white font-bold py-3 rounded-md hover:bg-stone-800 transition-colors"
+                      >
+                        Close
+                      </button>
+                    </div>
+                  )}
                 </div>
               </IphoneMockup>
             </div>
@@ -80,18 +110,29 @@ const Features = () => {
           {/* Feature 3: Real-time Notifications */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
             <div className="flex justify-center lg:justify-start">
-              <IphoneMockup>
+              {/* --- FIX APPLIED HERE --- */}
+              <IphoneMockup withHomeIndicator={false}>
                 <InteractiveNotifications />
               </IphoneMockup>
             </div>
             <div className="text-center lg:text-left">
-              <FontMonoHeader>Real-time Notifications</FontMonoHeader>
-              <p className="mt-4 text-lg text-stone-600">Stay updated with instant notifications about new apprenticeship matches, application status updates, and interview requests.</p>
-              <a href="#waitlist" className="mt-8 inline-block bg-black text-white font-bold px-8 py-3 rounded-md hover:bg-stone-800 transition-colors scroll-smooth">Get Started</a>
+              <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight">Real-time Notifications</h2>
+              <p className="mt-4 text-lg text-stone-600">
+                Stay updated with instant notifications about new apprenticeship matches, application status updates,
+                and interview requests.
+              </p>
+              <a
+                href="#"
+                className="mt-8 inline-block bg-black text-white font-bold px-8 py-3 rounded-md hover:bg-stone-800 transition-colors"
+              >
+                Get Started
+              </a>
             </div>
           </div>
         </div>
       </div>
-    </section>;
+    </section>
+  );
 };
+
 export default Features;
