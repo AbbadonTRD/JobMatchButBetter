@@ -53,9 +53,9 @@ const Index = () => {
       {/* Success Stories Section */}
       <section className="pt-20 bg-[#f5e6e8] overflow-hidden">
         <div className="max-w-6xl mx-auto px-6">
-          <h2 className="text-4xl md:text-5xl font-bold text-center mb-4 text-black">Success Stories</h2>
+          <h2 className="text-4xl md:text-5xl font-bold text-center mb-4 text-black">The Team Behind</h2>
           <p className="text-center text-gray-600 mb-8 max-w-2xl mx-auto">
-            Real stories from professionals who found their perfect match with JobMatch
+            Meet the passionate team of Digital Business Developers driving innovation at JobMatch
           </p>
         </div>
         <AnimatedTestimonials testimonials={testimonials} autoplay={true} />
