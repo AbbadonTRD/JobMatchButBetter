@@ -80,7 +80,7 @@ const jobs = [
     location: "Zurich, CH",
     logo: <GoogleIcon />,
     logoBg: "bg-white",
-    title: "App. Developer EFZ",
+    title: "Application. Developer EFZ",
     tags: ["Code", "Apps", "Web"],
     match: "95%",
     matchBg: "bg-green-100",
