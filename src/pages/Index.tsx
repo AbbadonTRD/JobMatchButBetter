@@ -50,8 +50,8 @@ const Index = () => {
     <div className="min-h-screen bg-cow-pink font-rational">
       <Hero />
       
-      {/* Success Stories Section */}
-      <section className="pt-20 bg-[#f5e6e8] overflow-hidden">
+      {/* The Team Behind Section */}
+      <section className="pt-20 bg-[#f1e2ec] overflow-hidden">
         <div className="max-w-6xl mx-auto px-6">
           <h2 className="text-4xl md:text-5xl font-bold text-center mb-4 text-black">The Team Behind</h2>
           <p className="text-center text-gray-600 mb-8 max-w-2xl mx-auto">
