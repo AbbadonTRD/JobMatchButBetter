@@ -93,13 +93,13 @@ const jobs = [
 
 const cardVariants = {
   enter: { x: 200, opacity: 0, scale: 0.8 },
-  center: { zIndex: 1, x: 0, opacity: 1, scale: 1, transition: { duration: 0.3, ease: [0.42, 0, 0.58, 1] } },
-  exit: (direction) => ({
+  center: { zIndex: 1, x: 0, opacity: 1, scale: 1, transition: { duration: 0.3, ease: "easeInOut" as const } },
+  exit: (direction: number) => ({
     zIndex: 0,
     x: direction < 0 ? -200 : 200,
     opacity: 0,
     scale: 0.8,
-    transition: { duration: 0.3, ease: [0.42, 0, 0.58, 1] },
+    transition: { duration: 0.3, ease: "easeInOut" as const },
   }),
 };
 

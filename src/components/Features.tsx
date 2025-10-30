@@ -7,7 +7,7 @@ const Features = () => {
   const [showStatusModal, setShowStatusModal] = useState(false);
 
   return (
-    <section className="bg-stone-100 text-gray-900 py-20 sm:py-28 overflow-hidden">
+    <section className="bg-[#f1e2ec] text-gray-900 py-20 sm:py-28 overflow-hidden">
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
         <div className="text-center mb-16 sm:mb-24">
           <p className="font-semibold text-sm text-green-600 tracking-widest uppercase">FEATURES</p>
@@ -18,7 +18,7 @@ const Features = () => {
           {/* Feature 1: Smart Job Matching */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
             <div className="flex justify-center lg:justify-start">
-              <IphoneMockup withHomeIndicator={false}>
+              <IphoneMockup>
                 <SwipableJobCards />
               </IphoneMockup>
             </div>
@@ -53,7 +53,7 @@ const Features = () => {
               </a>
             </div>
             <div className="flex justify-center lg:justify-end order-1 lg:order-2">
-              <IphoneMockup withHomeIndicator={false}>
+              <IphoneMockup>
                 <div className="w-full h-full bg-white flex flex-col items-center justify-center pt-8 pb-4 px-6 text-center">
                   <div className="w-24 h-24 border-4 border-green-500 rounded-full flex items-center justify-center mb-6">
                     <span className="text-5xl text-green-500">✓</span>
@@ -108,7 +108,7 @@ const Features = () => {
           {/* Feature 3: Real-time Notifications */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
             <div className="flex justify-center lg:justify-start">
-              <IphoneMockup withHomeIndicator={false}>
+              <IphoneMockup>
                 <InteractiveNotifications />
               </IphoneMockup>
             </div>
