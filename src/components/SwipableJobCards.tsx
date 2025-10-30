@@ -47,7 +47,7 @@ const jobs = [
   {
     id: 3,
     company: "Apple",
-    location: "Cupertino, CA",
+    location: "Zurich, CH",
     logo: <AppleIcon />,
     logoBg: "bg-white",
     title: "Mediamatician EFZ",
@@ -57,12 +57,12 @@ const jobs = [
     matchBorder: "border-yellow-300",
     matchText: "text-yellow-700",
     description:
-      "Learn to create and manage digital media. You will design websites, produce videos, and support marketing campaigns.",
+      "Learn to create and manage digital media. You will design websites, produce videos, and support marketing campaigns for real-world projects.",
   },
   {
     id: 2,
     company: "Microsoft",
-    location: "Redmond, WA",
+    location: "Zurich, CH",
     logo: <MicrosoftIcon />,
     logoBg: "bg-white",
     title: "IT Specialist EFZ",
@@ -72,12 +72,12 @@ const jobs = [
     matchBorder: "border-green-300",
     matchText: "text-green-700",
     description:
-      "Become an IT specialist. You'll build and maintain servers, networks, and complex IT platforms for our clients.",
+      "Become an IT specialist. You'll build and maintain servers, networks, and complex IT platforms for a variety of business needs.",
   },
   {
     id: 1,
     company: "Google",
-    location: "Mountain View, CA",
+    location: "Zurich, CH",
     logo: <GoogleIcon />,
     logoBg: "bg-white",
     title: "App. Developer EFZ",
@@ -87,7 +87,7 @@ const jobs = [
     matchBorder: "border-green-300",
     matchText: "text-green-700",
     description:
-      "Learn to develop modern web and mobile applications. You will write code, test software, and work in an agile team.",
+      "Learn to develop modern web and mobile applications. You will write clean code, test software, and collaborate effectively in an agile team environment.",
   },
 ];
 
