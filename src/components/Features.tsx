@@ -62,7 +62,7 @@ const Features = () => {
                   <p className="text-stone-600 text-base mb-6">
                     Your resume has been sent to
                     <br />
-                    <strong className="font-semibold text-black">Tech Startup Inc.</strong>
+                    <strong className="font-semibold text-black">Yousty</strong>
                   </p>
                   <button
                     onClick={() => setShowStatusModal(true)}
