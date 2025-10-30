@@ -186,9 +186,6 @@ export const InteractiveNotifications = () => {
                 <p className="text-sm text-stone-700 leading-relaxed flex-grow">
                   {selectedNotification.details.description}
                 </p>
-                <button className="w-full mt-auto bg-green-500 text-white font-bold py-3 rounded-md hover:bg-green-600 transition-colors">
-                  Respond
-                </button>
               </div>
             )}
           </motion.div>
