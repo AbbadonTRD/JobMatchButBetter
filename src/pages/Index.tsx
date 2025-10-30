@@ -1,33 +1,30 @@
-import React from 'react';
-import Hero from '@/components/Hero';
-import { AnimatedTestimonials } from '@/components/ui/animated-testimonials';
-import ProductsSection from '@/components/ProductsSection';
-import InnovationSection from '@/components/InnovationSection';
-import GovernanceSection from '@/components/GovernanceSection';
-import Features from '@/components/Features';
-import WaitlistSection from '@/components/WaitlistSection';
+import React from "react";
+import Hero from "@/components/Hero";
+import { AnimatedTestimonials } from "@/components/ui/animated-testimonials";
+import ProductsSection from "@/components/ProductsSection";
+import InnovationSection from "@/components/InnovationSection";
+import GovernanceSection from "@/components/GovernanceSection";
+import Features from "@/components/Features";
+import WaitlistSection from "@/components/WaitlistSection";
 
 const Index = () => {
   const testimonials = [
     {
-      quote:
-        "Found my dream job in just 3 days! The AI matching was incredibly accurate and connected me with opportunities I didn't even know existed.",
-      name: "Sarah Chen",
-      designation: "Software Engineer at Tech Startup Inc.",
+      quote: "We Came up with the Idea to get Apprenticeships the easy way. I made my Apprentice Pregnant",
+      name: "Tiago Cevallos de Carvalho",
+      designation: "Digital Business Developer at Swisscom.",
       src: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=3540&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
     },
     {
-      quote:
-        "JobMatch connected me with opportunities I didn't even know existed. The platform's flexibility and AI-powered matching is a complete game changer!",
-      name: "Michael Rodriguez",
-      designation: "Data Scientist at DataCorp",
+      quote: "I dont really know waht were building im just here for the Muettermilchglace",
+      name: "Ilia Drovossekov",
+      designation: "Digital Business Developer at Santis Training AG",
       src: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=3540&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
     },
     {
-      quote:
-        "The swipe interface made job hunting actually fun. I landed an amazing role that perfectly matches my skills and career goals.",
-      name: "Emily Thompson",
-      designation: "Product Designer at Innovate Inc.",
+      quote: "I want to stay anonymous pls dont ask me anything",
+      name: "Niam Würth",
+      designation: "Digital Business Developer at Yousty.",
       src: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?q=80&w=3540&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
     },
     {
@@ -49,9 +46,9 @@ const Index = () => {
   return (
     <div className="min-h-screen bg-cow-pink font-rational">
       <Hero />
-      
-      {/* The Team Behind Section */}
-      <section className="pt-20 bg-[#f1e2ec] overflow-hidden">
+
+      {/* Success Stories Section */}
+      <section className="pt-20 bg-[#f5e6e8] overflow-hidden">
         <div className="max-w-6xl mx-auto px-6">
           <h2 className="text-4xl md:text-5xl font-bold text-center mb-4 text-black">The Team Behind</h2>
           <p className="text-center text-gray-600 mb-8 max-w-2xl mx-auto">
