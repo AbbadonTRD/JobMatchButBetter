@@ -75,8 +75,8 @@ const Features = () => {
                     <div className="absolute inset-0 bg-white flex flex-col items-center justify-center p-6 text-center z-20">
                       <h3 className="text-2xl font-bold mb-3">Application Status</h3>
                       <p className="text-stone-600 text-base mb-6">
-                        Your application for <strong className="font-semibold text-black">Tech Startup Inc.</strong> is
-                        currently under review.
+                        Your application for <strong className="font-semibold text-black">Yousty.</strong> is currently
+                        under review.
                       </p>
                       <ul className="text-left space-y-2 text-sm w-full max-w-[200px]">
                         <li className="flex items-center gap-2">
