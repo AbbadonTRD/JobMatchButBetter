@@ -44,10 +44,10 @@ export const AnimatedTestimonials = ({
   };
 
   return (
-    <div className="mx-auto max-w-sm px-4 py-20 font-rational antialiased md:max-w-4xl md:px-8 lg:px-12">
+    <div className="mx-auto max-w-sm px-4 py-20 font-rational antialiased md:max-w-4xl lg:max-w-6xl md:px-8 lg:px-12">
       <div className="relative grid grid-cols-1 gap-20 md:grid-cols-2">
         <div>
-          <div className="relative h-80 w-full overflow-hidden">
+          <div className="relative h-80 w-full overflow-hidden md:h-96 lg:h-[500px]">
             <AnimatePresence>
               {testimonials.map((testimonial, index) => (
                 <motion.div
