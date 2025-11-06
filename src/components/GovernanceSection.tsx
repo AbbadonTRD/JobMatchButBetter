@@ -1,4 +1,5 @@
 import React from 'react';
+import slackLogo from '@/assets/slack-logo.png';
 
 const GovernanceSection: React.FC = () => {
   const platforms = [
@@ -7,20 +8,7 @@ const GovernanceSection: React.FC = () => {
       bgColor: "bg-[#f5c2b8]",
       textColor: "text-cow-dark",
       illustration: (
-        <svg viewBox="0 0 200 200" className="w-full h-full">
-          {/* Slack logo - hash/hashtag symbol */}
-          {/* Vertical bars */}
-          <rect x="70" y="60" width="18" height="50" rx="9" fill="#E01E5A" />
-          <rect x="112" y="90" width="18" height="50" rx="9" fill="#36C5F0" />
-          
-          {/* Horizontal bars */}
-          <rect x="60" y="70" width="50" height="18" rx="9" fill="#2EB67D" />
-          <rect x="90" y="112" width="50" height="18" rx="9" fill="#ECB22E" />
-          
-          {/* Small accent circles */}
-          <circle cx="145" cy="75" r="8" fill="#E01E5A" />
-          <circle cx="55" cy="125" r="8" fill="#36C5F0" />
-        </svg>
+        <img src={slackLogo} alt="Slack Logo" className="w-32 h-32 object-contain" />
       )
     },
     {
