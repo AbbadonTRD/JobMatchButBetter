@@ -1,5 +1,6 @@
 "use client";
 
+import React from "react";
 import { IconArrowLeft, IconArrowRight } from "@tabler/icons-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useEffect, useState } from "react";
@@ -11,7 +12,7 @@ type Testimonial = {
   src: string;
 };
 
-export const AnimatedTestimonials = ({
+export const AnimatedTestimonials = React.memo(({
   testimonials,
   autoplay = false,
 }: {
@@ -163,4 +164,6 @@ export const AnimatedTestimonials = ({
       </div>
     </div>
   );
-};
+});
+
+AnimatedTestimonials.displayName = "AnimatedTestimonials";
