@@ -78,9 +78,9 @@ const ProductsSection: React.FC = () => {
             We've built the{' '}
             <span className="text-cow-orange">smartest apprenticeship matching</span>
             {' '}platform – so you can{' '}
-            <span className="inline-block bg-cow-purple text-white px-2 py-0.5 md:px-4 md:py-1 rounded-lg md:rounded-xl text-sm md:text-base">find your Lehrstelle faster</span>
+            <span className="text-cow-purple md:inline-block md:bg-cow-purple md:text-white md:px-4 md:py-1 md:rounded-xl">find your Lehrstelle faster</span>
             {' '}with{' '}
-            <span className="inline-block bg-cow-blue text-cow-dark px-2 py-0.5 md:px-4 md:py-1 rounded-lg md:rounded-xl text-sm md:text-base">less effort</span>
+            <span className="text-cow-dark md:inline-block md:bg-cow-blue md:text-cow-dark md:px-4 md:py-1 md:rounded-xl">less effort</span>
           </h2>
 
           {/* Products Grid */}
