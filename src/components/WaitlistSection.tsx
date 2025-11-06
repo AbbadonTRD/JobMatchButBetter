@@ -61,8 +61,10 @@ const WaitlistSection: React.FC = () => {
       } else if (response.status === 400) {
         // Duplicate email or validation error
         const errorData = await response.json();
-        const isDuplicate = errorData.message?.toLowerCase().includes('duplicate') || 
-                           errorData.message?.toLowerCase().includes('already exists');
+        const isDuplicate = errorData.code === 'duplicate_parameter' ||
+                           errorData.message?.toLowerCase().includes('duplicate') || 
+                           errorData.message?.toLowerCase().includes('already exists') ||
+                           errorData.message?.toLowerCase().includes('already associated');
         
         toast({
           title: isDuplicate ? "Already on the list!" : "Invalid email",
