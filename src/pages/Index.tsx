@@ -6,40 +6,29 @@ import InnovationSection from "@/components/InnovationSection";
 import GovernanceSection from "@/components/GovernanceSection";
 import Features from "@/components/Features";
 import WaitlistSection from "@/components/WaitlistSection";
+import teamIlia from "@/assets/team-ilia.png";
+import teamTiago from "@/assets/team-tiago.png";
+import teamNiam from "@/assets/team-niam.png";
 
 const Index = () => {
   const testimonials = [
     {
-      quote: "We Came up with the Idea to get Apprenticeships the easy way. I made my Apprentice Pregnant",
-      name: "Tiago Cevallos de Carvalho",
-      designation: "Digital Business Developer at Swisscom.",
-      src: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=3540&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
-    },
-    {
       quote: "I dont really know waht were building im just here for the Muettermilchglace",
       name: "Ilia Drovossekov",
       designation: "Digital Business Developer at Santis Training AG",
-      src: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=3540&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+      src: teamIlia,
+    },
+    {
+      quote: "We Came up with the Idea to get Apprenticeships the easy way. I made my Apprentice Pregnant",
+      name: "Tiago Cevallos de Carvalho",
+      designation: "Digital Business Developer at Swisscom.",
+      src: teamTiago,
     },
     {
       quote: "I want to stay anonymous pls dont ask me anything",
       name: "Niam Würth",
       designation: "Digital Business Developer at Yousty.",
-      src: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?q=80&w=3540&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
-    },
-    {
-      quote:
-        "Outstanding platform with robust features. The personalized job recommendations saved me countless hours of searching.",
-      name: "James Kim",
-      designation: "Engineering Lead at DataPro",
-      src: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=3540&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
-    },
-    {
-      quote:
-        "The match quality has been phenomenal for my career growth. Highly recommend to anyone looking to advance their professional journey.",
-      name: "Lisa Anderson",
-      designation: "Marketing Manager at FutureNet",
-      src: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=3540&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+      src: teamNiam,
     },
   ];
 
