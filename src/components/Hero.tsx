@@ -10,7 +10,7 @@ const Hero: React.FC = () => {
       <div className="max-w-6xl mx-auto text-center relative z-10">
         {/* Main Headline */}
         <div className="mb-16">
-          <h1 className="text-4xl sm:text-5xl md:text-7xl font-black text-cow-dark mb-8 md:mb-12 leading-tight px-4">
+          <h1 className="text-5xl md:text-7xl font-black text-cow-dark mb-8 md:mb-12 leading-tight px-4">
             Swipe Into Your Dream Apprenticeship
           </h1>
           <p className="text-lg sm:text-xl md:text-2xl text-cow-dark/80 max-w-3xl mx-auto px-4 leading-relaxed">

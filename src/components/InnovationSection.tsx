@@ -35,7 +35,7 @@ const InnovationSection: React.FC = () => {
           </svg>
         </div>
 
-        <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-cow-dark mb-6">
+        <h2 className="text-5xl md:text-7xl font-bold text-cow-dark mb-6">
           Apprenticeship search, reimagined
         </h2>
         
