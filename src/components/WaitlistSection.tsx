@@ -3,6 +3,13 @@ import { BackgroundBeams } from '@/components/ui/background-beams';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { useToast } from '@/hooks/use-toast';
+import { z } from 'zod';
+
+const emailSchema = z.string()
+  .trim()
+  .email({ message: "Please enter a valid email address" })
+  .min(1, { message: "Email cannot be empty" })
+  .max(255, { message: "Email is too long" });
 
 const WaitlistSection: React.FC = () => {
   const [email, setEmail] = useState('');
@@ -12,26 +19,94 @@ const WaitlistSection: React.FC = () => {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     
-    if (!email || !email.includes('@')) {
+    // Validate email with Zod
+    const validationResult = emailSchema.safeParse(email);
+    if (!validationResult.success) {
       toast({
         title: "Invalid email",
-        description: "Please enter a valid email address.",
+        description: validationResult.error.errors[0].message,
         variant: "destructive",
       });
       return;
     }
 
     setIsSubmitting(true);
+    const normalizedEmail = email.trim().toLowerCase();
     
-    // Simulate API call
-    setTimeout(() => {
-      toast({
-        title: "You're on the list!",
-        description: "We'll notify you when we launch.",
+    try {
+      console.log('Submitting email to Brevo:', normalizedEmail);
+      
+      const response = await fetch('https://api.brevo.com/v3/contacts', {
+        method: 'POST',
+        headers: {
+          'Accept': 'application/json',
+          'Content-Type': 'application/json',
+          'api-key': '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'
+        },
+        body: JSON.stringify({
+          email: normalizedEmail,
+          listIds: [3],
+          updateEnabled: false
+        })
       });
-      setEmail('');
+
+      if (response.status === 201) {
+        // Success
+        toast({
+          title: "You're on the list!",
+          description: "We'll notify you when we launch.",
+        });
+        setEmail('');
+        console.log('Successfully added to Brevo waitlist');
+      } else if (response.status === 400) {
+        // Duplicate email or validation error
+        const errorData = await response.json();
+        const isDuplicate = errorData.message?.toLowerCase().includes('duplicate') || 
+                           errorData.message?.toLowerCase().includes('already exists');
+        
+        toast({
+          title: isDuplicate ? "Already on the list!" : "Invalid email",
+          description: isDuplicate 
+            ? "You're already on our waitlist! We'll notify you soon." 
+            : "Please check your email address and try again.",
+          variant: isDuplicate ? "default" : "destructive",
+        });
+      } else if (response.status === 401) {
+        // Invalid API key
+        toast({
+          title: "Configuration error",
+          description: "Please contact support.",
+          variant: "destructive",
+        });
+        console.error('Brevo API authentication failed');
+      } else if (response.status === 429) {
+        // Rate limit
+        toast({
+          title: "Too many requests",
+          description: "Please try again in a few minutes.",
+          variant: "destructive",
+        });
+      } else {
+        // Other errors
+        const errorData = await response.json().catch(() => ({}));
+        toast({
+          title: "Something went wrong",
+          description: errorData.message || "Please try again later.",
+          variant: "destructive",
+        });
+        console.error('Brevo API error:', response.status, errorData);
+      }
+    } catch (error) {
+      // Network errors
+      console.error('Network error:', error);
+      toast({
+        title: "Network error",
+        description: "Unable to connect. Please check your internet connection.",
+        variant: "destructive",
+      });
+    } finally {
       setIsSubmitting(false);
-    }, 1000);
+    }
   };
 
   return (
