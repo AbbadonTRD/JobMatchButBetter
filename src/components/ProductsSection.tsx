@@ -120,11 +120,6 @@ const ProductsSection: React.FC = () => {
                     </Link>
                   )}
                 </div>
-                
-                {/* Product visual placeholder */}
-                <div className="mt-6 h-32 opacity-30 rounded-2xl flex items-center justify-center">
-                  <span className="text-sm font-medium">[Product Visual]</span>
-                </div>
               </div>
             ))}
           </div>
