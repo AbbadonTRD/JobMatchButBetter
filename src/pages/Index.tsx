@@ -13,7 +13,7 @@ import teamNiam from "@/assets/team-niam.png";
 const Index = () => {
   const testimonials = [
     {
-      quote: "I dont really know waht were building im just here for the Muettermilchglace",
+      quote: "I dont really know what were building im just here for the Muettermilchglace",
       name: "Ilia Drovossekov",
       designation: "Digital Business Developer at Santis Training AG",
       src: teamIlia,
@@ -21,13 +21,13 @@ const Index = () => {
     {
       quote: "We Came up with the Idea to get Apprenticeships the easy way. I made my Apprentice Pregnant",
       name: "Tiago Cevallos de Carvalho",
-      designation: "Digital Business Developer at Swisscom.",
+      designation: "Digital Business Developer at Swisscom (Schweiz) AG.",
       src: teamTiago,
     },
     {
       quote: "I want to stay anonymous pls dont ask me anything",
       name: "Niam Würth",
-      designation: "Digital Business Developer at Yousty.",
+      designation: "Digital Business Developer at Yousty AG.",
       src: teamNiam,
     },
   ];
