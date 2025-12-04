@@ -32,7 +32,7 @@ const InnovationSection: React.FC = () => {
         pdfUrl="/documents/JobMatch-App_Projektantrag_v1.10.pdf"
         title="JobMatch-App Projektantrag"
       />
-    <section className="py-20 px-6 font-rational relative overflow-hidden">
+    <section className="py-20 px-4 sm:px-6 font-rational relative overflow-hidden">
       {/* Parallax background decorations */}
       <motion.div 
         className="absolute -top-20 -right-20 w-[300px] h-[300px] rounded-full opacity-10 pointer-events-none"
@@ -57,7 +57,7 @@ const InnovationSection: React.FC = () => {
           </svg>
         </div>
 
-        <h2 className="text-5xl md:text-7xl font-bold text-cow-dark mb-6">
+        <h2 className="text-3xl sm:text-5xl md:text-7xl font-bold text-cow-dark mb-6 break-words">
           Apprenticeship search, reimagined
         </h2>
         

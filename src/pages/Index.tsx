@@ -34,7 +34,7 @@ const Index = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-cow-pink font-rational">
+    <div className="min-h-screen bg-cow-pink font-rational overflow-x-hidden">
       <Hero />
 
       {/* Team Section */}
