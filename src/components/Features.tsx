@@ -30,7 +30,8 @@ const Features = () => {
               </p>
               <a
                 href="#"
-                className="mt-8 inline-block bg-black text-white font-bold px-8 py-3 rounded-md hover:bg-stone-800 transition-colors"
+                className="mt-8 inline-block bg-black text-white font-bold px-8 py-3 rounded-md transition-all duration-300 hover:bg-stone-800 hover:scale-105 hover:-translate-y-0.5"
+                style={{ transitionTimingFunction: 'cubic-bezier(0.34, 1.56, 0.64, 1)' }}
               >
                 Get Started
               </a>
@@ -47,7 +48,8 @@ const Features = () => {
               </p>
               <a
                 href="#"
-                className="mt-8 inline-block bg-black text-white font-bold px-8 py-3 rounded-md hover:bg-stone-800 transition-colors"
+                className="mt-8 inline-block bg-black text-white font-bold px-8 py-3 rounded-md transition-all duration-300 hover:bg-stone-800 hover:scale-105 hover:-translate-y-0.5"
+                style={{ transitionTimingFunction: 'cubic-bezier(0.34, 1.56, 0.64, 1)' }}
               >
                 Get Started
               </a>
@@ -66,7 +68,8 @@ const Features = () => {
                   </p>
                   <button
                     onClick={() => setShowStatusModal(true)}
-                    className="w-full bg-green-500 text-white font-bold py-3 rounded-md hover:bg-green-600 transition-colors"
+                    className="w-full bg-green-500 text-white font-bold py-3 rounded-md transition-all duration-300 hover:bg-green-600 hover:scale-[1.02]"
+                    style={{ transitionTimingFunction: 'cubic-bezier(0.22, 1, 0.36, 1)' }}
                   >
                     View Status
                   </button>
@@ -94,7 +97,8 @@ const Features = () => {
                       </ul>
                       <button
                         onClick={() => setShowStatusModal(false)}
-                        className="mt-8 w-full bg-black text-white font-bold py-3 rounded-md hover:bg-stone-800 transition-colors"
+                        className="mt-8 w-full bg-black text-white font-bold py-3 rounded-md transition-all duration-300 hover:bg-stone-800 hover:scale-[1.02]"
+                        style={{ transitionTimingFunction: 'cubic-bezier(0.22, 1, 0.36, 1)' }}
                       >
                         Close
                       </button>
@@ -120,7 +124,8 @@ const Features = () => {
               </p>
               <a
                 href="#"
-                className="mt-8 inline-block bg-black text-white font-bold px-8 py-3 rounded-md hover:bg-stone-800 transition-colors"
+                className="mt-8 inline-block bg-black text-white font-bold px-8 py-3 rounded-md transition-all duration-300 hover:bg-stone-800 hover:scale-105 hover:-translate-y-0.5"
+                style={{ transitionTimingFunction: 'cubic-bezier(0.34, 1.56, 0.64, 1)' }}
               >
                 Get Started
               </a>

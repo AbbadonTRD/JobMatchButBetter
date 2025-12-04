@@ -88,8 +88,12 @@ const ProductsSection: React.FC = () => {
             {products.map((product, index) => (
               <div 
                 key={index} 
-                style={{ backgroundColor: product.bgColor, color: product.textColor }}
-                className="rounded-3xl p-8 min-h-[320px] flex flex-col justify-between hover:scale-[1.02] transition-transform"
+                style={{ 
+                  backgroundColor: product.bgColor, 
+                  color: product.textColor,
+                  transitionTimingFunction: 'cubic-bezier(0.34, 1.56, 0.64, 1)',
+                }}
+                className="rounded-3xl p-8 min-h-[320px] flex flex-col justify-between hover:scale-[1.02] hover:-translate-y-1 transition-all duration-300 hover:shadow-xl"
               >
                 <div>
                   <h3 className="text-2xl md:text-3xl font-bold mb-4">{product.title}</h3>
@@ -100,9 +104,10 @@ const ProductsSection: React.FC = () => {
                       onClick={() => setLoading(true)}
                       style={{ 
                         backgroundColor: product.buttonBg, 
-                        color: product.buttonTextColor 
+                        color: product.buttonTextColor,
+                        transitionTimingFunction: 'cubic-bezier(0.22, 1, 0.36, 1)',
                       }}
-                      className="px-6 py-3 rounded-xl font-semibold transition-all hover:opacity-90"
+                      className="px-6 py-3 rounded-xl font-semibold transition-all duration-300 hover:opacity-90 hover:scale-105"
                     >
                       {product.buttonLabel}
                     </Button>
@@ -111,9 +116,10 @@ const ProductsSection: React.FC = () => {
                       <Button 
                         style={{ 
                           backgroundColor: product.buttonBg, 
-                          color: product.buttonTextColor 
+                          color: product.buttonTextColor,
+                          transitionTimingFunction: 'cubic-bezier(0.22, 1, 0.36, 1)',
                         }}
-                        className="px-6 py-3 rounded-xl font-semibold transition-all hover:opacity-90"
+                        className="px-6 py-3 rounded-xl font-semibold transition-all duration-300 hover:opacity-90 hover:scale-105"
                       >
                         {product.buttonLabel}
                       </Button>
