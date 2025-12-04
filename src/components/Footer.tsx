@@ -23,13 +23,13 @@ const Footer: React.FC = () => {
               Building the most user-protective products in DeFi so you can do more with less worry.
             </p>
             <div className="flex space-x-4">
-              <a href="#" className="w-10 h-10 bg-cow-purple rounded-lg flex items-center justify-center hover:scale-110 transition-transform">
+              <a href="#" className="w-10 h-10 bg-cow-purple rounded-lg flex items-center justify-center transition-all duration-300 hover:scale-110 hover:-translate-y-1 hover:shadow-lg" style={{ transitionTimingFunction: 'cubic-bezier(0.34, 1.56, 0.64, 1)' }}>
                 📧
               </a>
-              <a href="#" className="w-10 h-10 bg-cow-blue rounded-lg flex items-center justify-center hover:scale-110 transition-transform">
+              <a href="#" className="w-10 h-10 bg-cow-blue rounded-lg flex items-center justify-center transition-all duration-300 hover:scale-110 hover:-translate-y-1 hover:shadow-lg" style={{ transitionTimingFunction: 'cubic-bezier(0.34, 1.56, 0.64, 1)' }}>
                 🐦
               </a>
-              <a href="#" className="w-10 h-10 bg-cow-green rounded-lg flex items-center justify-center hover:scale-110 transition-transform">
+              <a href="#" className="w-10 h-10 bg-cow-green rounded-lg flex items-center justify-center transition-all duration-300 hover:scale-110 hover:-translate-y-1 hover:shadow-lg" style={{ transitionTimingFunction: 'cubic-bezier(0.34, 1.56, 0.64, 1)' }}>
                 💼
               </a>
             </div>
@@ -39,10 +39,10 @@ const Footer: React.FC = () => {
           <div>
             <h4 className="text-xl font-semibold mb-6">Products</h4>
             <ul className="space-y-3 text-gray-300">
-              <li><a href="#" className="hover:text-cow-purple transition-colors">CoW Swap</a></li>
-              <li><a href="#" className="hover:text-cow-blue transition-colors">CoW Protocol</a></li>
-              <li><a href="#" className="hover:text-cow-green transition-colors">CoW AMM</a></li>
-              <li><a href="#" className="hover:text-cow-orange transition-colors">MEV Blocker</a></li>
+              <li><a href="#" className="transition-all duration-200 hover:text-cow-purple hover:translate-x-1 inline-block" style={{ transitionTimingFunction: 'cubic-bezier(0.22, 1, 0.36, 1)' }}>CoW Swap</a></li>
+              <li><a href="#" className="transition-all duration-200 hover:text-cow-blue hover:translate-x-1 inline-block" style={{ transitionTimingFunction: 'cubic-bezier(0.22, 1, 0.36, 1)' }}>CoW Protocol</a></li>
+              <li><a href="#" className="transition-all duration-200 hover:text-cow-green hover:translate-x-1 inline-block" style={{ transitionTimingFunction: 'cubic-bezier(0.22, 1, 0.36, 1)' }}>CoW AMM</a></li>
+              <li><a href="#" className="transition-all duration-200 hover:text-cow-orange hover:translate-x-1 inline-block" style={{ transitionTimingFunction: 'cubic-bezier(0.22, 1, 0.36, 1)' }}>MEV Blocker</a></li>
             </ul>
           </div>
 
@@ -50,10 +50,10 @@ const Footer: React.FC = () => {
           <div>
             <h4 className="text-xl font-semibold mb-6">Community</h4>
             <ul className="space-y-3 text-gray-300">
-              <li><a href="#" className="hover:text-cow-purple transition-colors">Discord</a></li>
-              <li><a href="#" className="hover:text-cow-blue transition-colors">Forum</a></li>
-              <li><a href="#" className="hover:text-cow-green transition-colors">Snapshot</a></li>
-              <li><a href="#" className="hover:text-cow-orange transition-colors">Learn</a></li>
+              <li><a href="#" className="transition-all duration-200 hover:text-cow-purple hover:translate-x-1 inline-block" style={{ transitionTimingFunction: 'cubic-bezier(0.22, 1, 0.36, 1)' }}>Discord</a></li>
+              <li><a href="#" className="transition-all duration-200 hover:text-cow-blue hover:translate-x-1 inline-block" style={{ transitionTimingFunction: 'cubic-bezier(0.22, 1, 0.36, 1)' }}>Forum</a></li>
+              <li><a href="#" className="transition-all duration-200 hover:text-cow-green hover:translate-x-1 inline-block" style={{ transitionTimingFunction: 'cubic-bezier(0.22, 1, 0.36, 1)' }}>Snapshot</a></li>
+              <li><a href="#" className="transition-all duration-200 hover:text-cow-orange hover:translate-x-1 inline-block" style={{ transitionTimingFunction: 'cubic-bezier(0.22, 1, 0.36, 1)' }}>Learn</a></li>
             </ul>
           </div>
         </div>

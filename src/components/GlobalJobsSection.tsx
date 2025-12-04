@@ -54,7 +54,8 @@ export default function GlobalJobsSection() {
             y: 0,
           }}
           transition={{
-            duration: 1,
+            duration: 0.8,
+            ease: [0.22, 1, 0.36, 1],
           }}
           className="text-center mb-12 z-50 relative"
         >
