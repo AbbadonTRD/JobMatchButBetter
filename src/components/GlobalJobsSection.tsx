@@ -40,7 +40,7 @@ export default function GlobalJobsSection() {
 
   return (
     <div 
-      className="flex flex-row items-center justify-center py-20 min-h-screen relative w-full"
+      className="flex flex-row items-center justify-center py-12 sm:py-20 min-h-[70vh] sm:min-h-screen relative w-full overflow-hidden"
       style={{ backgroundColor: '#0e0f2d' }}
     >
       <div className="max-w-7xl mx-auto w-full relative px-4">
@@ -57,17 +57,17 @@ export default function GlobalJobsSection() {
             duration: 0.8,
             ease: [0.22, 1, 0.36, 1],
           }}
-          className="text-center mb-12 z-50 relative"
+          className="text-center mb-8 sm:mb-12 z-50 relative"
         >
           <h2 
-            className="text-4xl md:text-5xl font-bold text-white mb-4 font-rational"
+            className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-4 font-rational px-2"
           >
             Connect with apprenticeships
             <br />
-            <span className="bg-white/10 px-3 rounded-lg inline-block mt-2">across Switzerland</span>
+            <span className="bg-white/10 px-2 sm:px-3 rounded-lg inline-block mt-2 text-xl sm:text-2xl md:text-3xl lg:text-4xl">across Switzerland</span>
           </h2>
           <p 
-            className="text-gray-400 text-lg max-w-2xl mx-auto font-rational"
+            className="text-gray-400 text-base sm:text-lg max-w-2xl mx-auto font-rational px-4"
           >
             Apply to apprenticeships from companies throughout Switzerland. One tap, instant connection.
           </p>
