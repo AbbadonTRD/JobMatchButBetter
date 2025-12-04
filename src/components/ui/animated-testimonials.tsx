@@ -48,7 +48,7 @@ export const AnimatedTestimonials = React.memo(({
     <div className="mx-auto max-w-sm px-4 py-20 font-rational antialiased md:max-w-4xl lg:max-w-6xl md:px-8 lg:px-12">
       <div className="relative grid grid-cols-1 gap-20 md:grid-cols-2">
         <div>
-          <div className="relative h-80 w-full overflow-hidden md:h-96 lg:h-[500px]">
+          <div className="relative h-80 w-full md:h-96 lg:h-[500px]">
             <AnimatePresence>
               {testimonials.map((testimonial, index) => (
                 <motion.div
@@ -76,8 +76,8 @@ export const AnimatedTestimonials = React.memo(({
                     rotate: randomRotateY(),
                   }}
                   transition={{
-                    duration: 0.4,
-                    ease: "easeInOut",
+                    duration: 0.5,
+                    ease: [0.34, 1.56, 0.64, 1],
                   }}
                   className="absolute inset-0 origin-bottom"
                 >
@@ -110,8 +110,8 @@ export const AnimatedTestimonials = React.memo(({
               opacity: 0,
             }}
             transition={{
-              duration: 0.2,
-              ease: "easeInOut",
+              duration: 0.35,
+              ease: [0.22, 1, 0.36, 1],
             }}
           >
             <h3 className="text-2xl font-bold text-black dark:text-white">
@@ -149,13 +149,15 @@ export const AnimatedTestimonials = React.memo(({
           <div className="flex gap-4 pt-12 md:pt-0">
             <button
               onClick={handlePrev}
-              className="group/button flex h-7 w-7 items-center justify-center rounded-full bg-gray-100 dark:bg-neutral-800"
+              className="group/button flex h-9 w-9 items-center justify-center rounded-full bg-gray-100 transition-all duration-300 hover:bg-gray-200 hover:scale-110 dark:bg-neutral-800 dark:hover:bg-neutral-700"
+              style={{ transitionTimingFunction: 'cubic-bezier(0.34, 1.56, 0.64, 1)' }}
             >
               <IconArrowLeft className="h-5 w-5 text-black transition-transform duration-300 group-hover/button:rotate-12 dark:text-neutral-400" />
             </button>
             <button
               onClick={handleNext}
-              className="group/button flex h-7 w-7 items-center justify-center rounded-full bg-gray-100 dark:bg-neutral-800"
+              className="group/button flex h-9 w-9 items-center justify-center rounded-full bg-gray-100 transition-all duration-300 hover:bg-gray-200 hover:scale-110 dark:bg-neutral-800 dark:hover:bg-neutral-700"
+              style={{ transitionTimingFunction: 'cubic-bezier(0.34, 1.56, 0.64, 1)' }}
             >
               <IconArrowRight className="h-5 w-5 text-black transition-transform duration-300 group-hover/button:-rotate-12 dark:text-neutral-400" />
             </button>
