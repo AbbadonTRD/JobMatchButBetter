@@ -48,7 +48,7 @@ export const AnimatedTestimonials = React.memo(({
     <div className="mx-auto max-w-sm px-4 py-20 font-rational antialiased md:max-w-4xl lg:max-w-6xl md:px-8 lg:px-12">
       <div className="relative grid grid-cols-1 gap-20 md:grid-cols-2">
         <div>
-          <div className="relative h-80 w-full md:h-96 lg:h-[500px]">
+          <div className="relative h-80 w-full md:h-96 lg:h-[500px] overflow-hidden rounded-3xl">
             <AnimatePresence>
               {testimonials.map((testimonial, index) => (
                 <motion.div
