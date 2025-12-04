@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { MultiStepLoader } from '@/components/ui/multi-step-loader';
 import { IconSquareRoundedX } from '@tabler/icons-react';
+import { ScrollRevealContainer, ScrollRevealItem } from '@/components/ui/scroll-reveal';
 
 const ProductsSection: React.FC = () => {
   const [loading, setLoading] = useState(false);
@@ -84,36 +85,24 @@ const ProductsSection: React.FC = () => {
           </h2>
 
           {/* Products Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <ScrollRevealContainer className="grid grid-cols-1 md:grid-cols-2 gap-6" staggerDelay={0.15}>
             {products.map((product, index) => (
-              <div 
-                key={index} 
-                style={{ 
-                  backgroundColor: product.bgColor, 
-                  color: product.textColor,
-                  transitionTimingFunction: 'cubic-bezier(0.34, 1.56, 0.64, 1)',
-                }}
-                className="rounded-3xl p-8 min-h-[320px] flex flex-col justify-between hover:scale-[1.02] hover:-translate-y-1 transition-all duration-300 hover:shadow-xl"
-              >
-                <div>
-                  <h3 className="text-2xl md:text-3xl font-bold mb-4">{product.title}</h3>
-                  <p className="text-lg mb-6 opacity-90">{product.description}</p>
-                  
-                  {product.buttonLabel === "Get notified" ? (
-                    <Button 
-                      onClick={() => setLoading(true)}
-                      style={{ 
-                        backgroundColor: product.buttonBg, 
-                        color: product.buttonTextColor,
-                        transitionTimingFunction: 'cubic-bezier(0.22, 1, 0.36, 1)',
-                      }}
-                      className="px-6 py-3 rounded-xl font-semibold transition-all duration-300 hover:opacity-90 hover:scale-105"
-                    >
-                      {product.buttonLabel}
-                    </Button>
-                  ) : (
-                    <Link to={product.buttonLink || "#"}>
+              <ScrollRevealItem key={index}>
+                <div 
+                  style={{ 
+                    backgroundColor: product.bgColor, 
+                    color: product.textColor,
+                    transitionTimingFunction: 'cubic-bezier(0.34, 1.56, 0.64, 1)',
+                  }}
+                  className="rounded-3xl p-8 min-h-[320px] flex flex-col justify-between hover:scale-[1.02] hover:-translate-y-1 transition-all duration-300 hover:shadow-xl"
+                >
+                  <div>
+                    <h3 className="text-2xl md:text-3xl font-bold mb-4">{product.title}</h3>
+                    <p className="text-lg mb-6 opacity-90">{product.description}</p>
+                    
+                    {product.buttonLabel === "Get notified" ? (
                       <Button 
+                        onClick={() => setLoading(true)}
                         style={{ 
                           backgroundColor: product.buttonBg, 
                           color: product.buttonTextColor,
@@ -123,12 +112,25 @@ const ProductsSection: React.FC = () => {
                       >
                         {product.buttonLabel}
                       </Button>
-                    </Link>
-                  )}
+                    ) : (
+                      <Link to={product.buttonLink || "#"}>
+                        <Button 
+                          style={{ 
+                            backgroundColor: product.buttonBg, 
+                            color: product.buttonTextColor,
+                            transitionTimingFunction: 'cubic-bezier(0.22, 1, 0.36, 1)',
+                          }}
+                          className="px-6 py-3 rounded-xl font-semibold transition-all duration-300 hover:opacity-90 hover:scale-105"
+                        >
+                          {product.buttonLabel}
+                        </Button>
+                      </Link>
+                    )}
+                  </div>
                 </div>
-              </div>
+              </ScrollRevealItem>
             ))}
-          </div>
+          </ScrollRevealContainer>
         </div>
       </div>
     </section>
