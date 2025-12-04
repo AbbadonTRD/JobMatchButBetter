@@ -173,8 +173,9 @@ export const SwipableJobCards = () => {
                 ))}
               </div>
               <p className="text-xs text-stone-600 leading-relaxed my-3">{topCard.description}</p>
-              <div className="w-full text-center mt-auto bg-green-100 border-2 border-green-300 py-2 rounded-lg">
-                <p className={`text-xl font-bold ${topCard.matchText}`}>{topCard.match}</p>
+              <div className="w-full mt-auto bg-gradient-to-r from-stone-50 to-stone-100 border border-stone-200 py-3 px-4 rounded-xl flex items-center justify-between">
+                <span className="text-xs font-medium text-stone-500 uppercase tracking-wide">Match Score</span>
+                <span className={`text-lg font-bold ${topCard.matchText}`}>{topCard.match}</span>
               </div>
             </motion.div>
           )}
