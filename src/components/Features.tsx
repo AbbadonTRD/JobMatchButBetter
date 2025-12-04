@@ -81,17 +81,26 @@ const Features = () => {
                         Your application for <strong className="font-semibold text-black">Yousty.</strong> is currently
                         under review.
                       </p>
-                      <ul className="text-left space-y-2 text-sm w-full max-w-[200px]">
-                        <li className="flex items-center gap-2">
-                          <span className="w-2.5 h-2.5 bg-green-500 rounded-full"></span>Submitted:{" "}
+                      <ul className="text-left space-y-2 text-sm w-full max-w-[220px]">
+                        <li className="flex items-center justify-between gap-2">
+                          <span className="flex items-center gap-2">
+                            <span className="w-2.5 h-2.5 bg-green-500 rounded-full flex-shrink-0"></span>
+                            Submitted:
+                          </span>
                           <span className="text-stone-500">Just now</span>
                         </li>
-                        <li className="flex items-center gap-2">
-                          <span className="w-2.5 h-2.5 bg-yellow-500 rounded-full"></span>Viewed by employer:{" "}
+                        <li className="flex items-center justify-between gap-2">
+                          <span className="flex items-center gap-2">
+                            <span className="w-2.5 h-2.5 bg-yellow-500 rounded-full flex-shrink-0"></span>
+                            Viewed:
+                          </span>
                           <span className="text-stone-500">Pending</span>
                         </li>
-                        <li className="flex items-center gap-2">
-                          <span className="w-2.5 h-2.5 bg-blue-500 rounded-full"></span>Interview scheduled:{" "}
+                        <li className="flex items-center justify-between gap-2">
+                          <span className="flex items-center gap-2">
+                            <span className="w-2.5 h-2.5 bg-blue-500 rounded-full flex-shrink-0"></span>
+                            Interview:
+                          </span>
                           <span className="text-stone-500">Not yet</span>
                         </li>
                       </ul>
