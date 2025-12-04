@@ -13,9 +13,9 @@ const Hero: React.FC = () => {
   const textOpacity = useTransform(scrollY, [0, 300], [1, 0.3]);
 
   return (
-    <section className="min-h-screen bg-cow-pink flex items-center justify-center px-4 sm:px-6 pt-20 relative overflow-x-hidden font-rational">
+    <section className="min-h-screen bg-cow-pink flex items-center justify-center px-4 sm:px-6 pt-20 relative overflow-hidden font-rational">
       {/* Animated gradient background with parallax */}
-      <div className="absolute inset-0 overflow-hidden">
+      <div className="absolute inset-0 overflow-hidden pointer-events-none">
         <motion.div 
           className="absolute top-1/4 right-1/4 w-[500px] h-[500px] rounded-full opacity-40"
           style={{ 
