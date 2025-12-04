@@ -13,7 +13,7 @@ const Hero: React.FC = () => {
   const textOpacity = useTransform(scrollY, [0, 300], [1, 0.3]);
 
   return (
-    <section className="min-h-screen bg-cow-pink flex items-center justify-center px-6 pt-20 relative overflow-hidden font-rational">
+    <section className="min-h-screen bg-cow-pink flex items-center justify-center px-4 sm:px-6 pt-20 relative overflow-x-hidden font-rational">
       {/* Animated gradient background with parallax */}
       <div className="absolute inset-0 overflow-hidden">
         <motion.div 
@@ -89,7 +89,7 @@ const Hero: React.FC = () => {
           transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
         >
           <motion.h1 
-            className="text-5xl md:text-7xl font-black text-cow-dark mb-8 md:mb-12 leading-tight px-4"
+            className="text-4xl sm:text-5xl md:text-7xl font-black text-cow-dark mb-8 md:mb-12 leading-tight px-2 sm:px-4 break-words"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
