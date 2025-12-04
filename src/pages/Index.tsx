@@ -38,7 +38,7 @@ const Index = () => {
       <Hero />
 
       {/* Team Section */}
-      <section className="pt-20 bg-[#f1e2ec] overflow-visible">
+      <section id="team" className="pt-20 bg-[#f1e2ec] overflow-visible">
         <div className="max-w-6xl mx-auto px-6">
           <ScrollReveal variant="slideUp">
             <h2 className="text-5xl md:text-7xl font-bold text-center mb-4 text-black">Meet the Team</h2>
@@ -55,7 +55,9 @@ const Index = () => {
       </section>
 
       <ScrollReveal variant="slideUp">
-        <ProductsSection />
+        <div id="products">
+          <ProductsSection />
+        </div>
       </ScrollReveal>
       
       <ScrollReveal variant="slideUp">
@@ -67,7 +69,9 @@ const Index = () => {
       </ScrollReveal>
       
       <ScrollReveal variant="slideUp">
-        <Features />
+        <div id="features">
+          <Features />
+        </div>
       </ScrollReveal>
       
       <ScrollReveal variant="fade">
