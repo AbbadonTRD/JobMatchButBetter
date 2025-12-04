@@ -1,20 +1,30 @@
 import React from 'react';
-import { motion } from 'framer-motion';
+import { motion, useScroll, useTransform } from 'framer-motion';
 
 const Hero: React.FC = () => {
+  const { scrollY } = useScroll();
+  
+  // Parallax transforms for background elements
+  const blob1Y = useTransform(scrollY, [0, 500], [0, 150]);
+  const blob2Y = useTransform(scrollY, [0, 500], [0, -100]);
+  const blob3Y = useTransform(scrollY, [0, 500], [0, 80]);
+  const gridY = useTransform(scrollY, [0, 500], [0, 50]);
+  const textY = useTransform(scrollY, [0, 500], [0, 30]);
+  const textOpacity = useTransform(scrollY, [0, 300], [1, 0.3]);
+
   return (
     <section className="min-h-screen bg-cow-pink flex items-center justify-center px-6 pt-20 relative overflow-hidden font-rational">
-      {/* Animated gradient background */}
+      {/* Animated gradient background with parallax */}
       <div className="absolute inset-0 overflow-hidden">
         <motion.div 
           className="absolute top-1/4 right-1/4 w-[500px] h-[500px] rounded-full opacity-40"
           style={{ 
             background: 'radial-gradient(circle, hsl(270 60% 85% / 0.6) 0%, transparent 70%)',
+            y: blob1Y,
           }}
           animate={{ 
             scale: [1, 1.2, 1],
             x: [0, 30, 0],
-            y: [0, -20, 0],
           }}
           transition={{ 
             duration: 8,
@@ -26,11 +36,11 @@ const Hero: React.FC = () => {
           className="absolute bottom-1/4 left-1/6 w-[400px] h-[400px] rounded-full opacity-30"
           style={{ 
             background: 'radial-gradient(circle, hsl(194 75% 75% / 0.5) 0%, transparent 70%)',
+            y: blob2Y,
           }}
           animate={{ 
             scale: [1, 1.15, 1],
             x: [0, -20, 0],
-            y: [0, 30, 0],
           }}
           transition={{ 
             duration: 10,
@@ -43,6 +53,7 @@ const Hero: React.FC = () => {
           className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full opacity-20"
           style={{ 
             background: 'radial-gradient(circle, hsl(321 44% 82% / 0.4) 0%, transparent 60%)',
+            y: blob3Y,
           }}
           animate={{ 
             scale: [1, 1.1, 1],
@@ -56,16 +67,20 @@ const Hero: React.FC = () => {
         />
       </div>
 
-      {/* Subtle grid pattern overlay */}
-      <div 
+      {/* Subtle grid pattern overlay with parallax */}
+      <motion.div 
         className="absolute inset-0 opacity-[0.03]"
         style={{
           backgroundImage: `linear-gradient(hsl(var(--cow-dark)) 1px, transparent 1px), linear-gradient(90deg, hsl(var(--cow-dark)) 1px, transparent 1px)`,
           backgroundSize: '60px 60px',
+          y: gridY,
         }}
       />
       
-      <div className="max-w-6xl mx-auto text-center relative z-10">
+      <motion.div 
+        className="max-w-6xl mx-auto text-center relative z-10"
+        style={{ y: textY, opacity: textOpacity }}
+      >
         {/* Main Headline */}
         <motion.div 
           className="mb-16"
@@ -90,7 +105,7 @@ const Hero: React.FC = () => {
             Match with apprenticeships that fit you perfectly. No more endless applications—just swipe, match, and start your career.
           </motion.p>
         </motion.div>
-      </div>
+      </motion.div>
     </section>
   );
 };

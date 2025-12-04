@@ -1,9 +1,15 @@
 import React, { useState } from 'react';
+import { motion, useScroll, useTransform } from 'framer-motion';
 import { Button } from '@/components/ui/button';
 import { PdfModal } from '@/components/PdfModal';
 
 const InnovationSection: React.FC = () => {
   const [isPdfModalOpen, setIsPdfModalOpen] = useState(false);
+  const { scrollYProgress } = useScroll();
+  
+  // Parallax for decorative elements
+  const circle1Y = useTransform(scrollYProgress, [0, 1], [0, -200]);
+  const circle2Y = useTransform(scrollYProgress, [0, 1], [0, 150]);
 
   const handleLearnMore = () => {
     // Check if mobile device
@@ -26,8 +32,24 @@ const InnovationSection: React.FC = () => {
         pdfUrl="/documents/JobMatch-App_Projektantrag_v1.10.pdf"
         title="JobMatch-App Projektantrag"
       />
-    <section className="py-20 px-6 font-rational">
-      <div className="max-w-4xl mx-auto text-center">
+    <section className="py-20 px-6 font-rational relative overflow-hidden">
+      {/* Parallax background decorations */}
+      <motion.div 
+        className="absolute -top-20 -right-20 w-[300px] h-[300px] rounded-full opacity-10 pointer-events-none"
+        style={{ 
+          background: 'radial-gradient(circle, hsl(270 60% 70%) 0%, transparent 70%)',
+          y: circle1Y,
+        }}
+      />
+      <motion.div 
+        className="absolute -bottom-20 -left-20 w-[250px] h-[250px] rounded-full opacity-10 pointer-events-none"
+        style={{ 
+          background: 'radial-gradient(circle, hsl(194 75% 65%) 0%, transparent 70%)',
+          y: circle2Y,
+        }}
+      />
+
+      <div className="max-w-4xl mx-auto text-center relative z-10">
         {/* Icon placeholder */}
         <div className="w-20 h-20 mx-auto mb-8 bg-cow-dark rounded-2xl flex items-center justify-center">
           <svg className="w-10 h-10 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
