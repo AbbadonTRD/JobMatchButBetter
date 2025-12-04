@@ -3,7 +3,7 @@ import { TextHoverEffect } from '@/components/ui/text-hover-effect';
 
 const Footer: React.FC = () => {
   return (
-    <footer className="bg-cow-dark text-white py-16 px-6">
+    <footer className="bg-cow-dark text-white py-16 px-4 sm:px-6 overflow-hidden">
       <div className="max-w-6xl mx-auto">
         {/* Dream Text Hover Effect */}
         <div className="h-[20rem] flex items-center justify-center mb-12">
