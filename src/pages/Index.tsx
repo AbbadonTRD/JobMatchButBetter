@@ -6,6 +6,7 @@ import InnovationSection from "@/components/InnovationSection";
 import GovernanceSection from "@/components/GovernanceSection";
 import Features from "@/components/Features";
 import WaitlistSection from "@/components/WaitlistSection";
+import { ScrollReveal } from "@/components/ui/scroll-reveal";
 import teamIlia from "@/assets/team-ilia.png";
 import teamTiago from "@/assets/team-tiago.png";
 import teamNiam from "@/assets/team-niam.png";
@@ -39,19 +40,39 @@ const Index = () => {
       {/* Team Section */}
       <section className="pt-20 bg-[#f1e2ec] overflow-visible">
         <div className="max-w-6xl mx-auto px-6">
-          <h2 className="text-5xl md:text-7xl font-bold text-center mb-4 text-black">Meet the Team</h2>
-          <p className="text-center text-gray-600 mb-8 max-w-2xl mx-auto">
-            The passionate Digital Business Developers driving innovation at JobMatch
-          </p>
+          <ScrollReveal variant="slideUp">
+            <h2 className="text-5xl md:text-7xl font-bold text-center mb-4 text-black">Meet the Team</h2>
+          </ScrollReveal>
+          <ScrollReveal variant="slideUp" delay={0.1}>
+            <p className="text-center text-gray-600 mb-8 max-w-2xl mx-auto">
+              The passionate Digital Business Developers driving innovation at JobMatch
+            </p>
+          </ScrollReveal>
         </div>
-        <AnimatedTestimonials testimonials={testimonials} autoplay={true} />
+        <ScrollReveal variant="scale" delay={0.2}>
+          <AnimatedTestimonials testimonials={testimonials} autoplay={true} />
+        </ScrollReveal>
       </section>
 
-      <ProductsSection />
-      <InnovationSection />
-      <GovernanceSection />
-      <Features />
-      <WaitlistSection />
+      <ScrollReveal variant="slideUp">
+        <ProductsSection />
+      </ScrollReveal>
+      
+      <ScrollReveal variant="slideUp">
+        <InnovationSection />
+      </ScrollReveal>
+      
+      <ScrollReveal variant="slideUp">
+        <GovernanceSection />
+      </ScrollReveal>
+      
+      <ScrollReveal variant="slideUp">
+        <Features />
+      </ScrollReveal>
+      
+      <ScrollReveal variant="fade">
+        <WaitlistSection />
+      </ScrollReveal>
     </div>
   );
 };

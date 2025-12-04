@@ -2,6 +2,7 @@ import { IphoneMockup } from "@/components/ui/iphone-mockup";
 import { SwipableJobCards } from "./SwipableJobCards";
 import { InteractiveNotifications } from "./InteractiveNotifications";
 import React, { useState } from "react";
+import { ScrollReveal } from "@/components/ui/scroll-reveal";
 
 const Features = () => {
   const [showStatusModal, setShowStatusModal] = useState(false);
@@ -9,20 +10,20 @@ const Features = () => {
   return (
     <section className="bg-[#f1e2ec] text-gray-900 py-20 sm:py-28 overflow-hidden">
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
-        <div className="text-center mb-16 sm:mb-24">
+        <ScrollReveal variant="slideUp" className="text-center mb-16 sm:mb-24">
           <p className="font-semibold text-sm text-green-600 tracking-widest uppercase">FEATURES</p>
           <h1 className="mt-4 text-4xl sm:text-5xl font-extrabold tracking-tight">Powerful Features</h1>
-        </div>
+        </ScrollReveal>
 
         <div className="flex flex-col gap-20 sm:gap-28">
           {/* Feature 1: Smart Job Matching */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
-            <div className="flex justify-center lg:justify-start">
+            <ScrollReveal variant="slideRight" className="flex justify-center lg:justify-start">
               <IphoneMockup>
                 <SwipableJobCards />
               </IphoneMockup>
-            </div>
-            <div className="text-center lg:text-left">
+            </ScrollReveal>
+            <ScrollReveal variant="slideLeft" className="text-center lg:text-left">
               <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight">Smart Apprenticeship Matching</h2>
               <p className="mt-4 text-lg text-stone-600">
                 Our AI analyzes your skills, interests, and preferences to show you the most relevant apprenticeship
@@ -35,12 +36,12 @@ const Features = () => {
               >
                 Get Started
               </a>
-            </div>
+            </ScrollReveal>
           </div>
 
           {/* Feature 2: Instant Applications */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
-            <div className="text-center lg:text-right order-2 lg:order-1">
+            <ScrollReveal variant="slideLeft" className="text-center lg:text-right order-2 lg:order-1">
               <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight">Instant Applications</h2>
               <p className="mt-4 text-lg text-stone-600">
                 When you match with an apprenticeship, your tailored resume is automatically sent to the employer. No
@@ -53,8 +54,8 @@ const Features = () => {
               >
                 Get Started
               </a>
-            </div>
-            <div className="flex justify-center lg:justify-end order-1 lg:order-2">
+            </ScrollReveal>
+            <ScrollReveal variant="slideRight" className="flex justify-center lg:justify-end order-1 lg:order-2">
               <IphoneMockup>
                 <div className="w-full h-full bg-white flex flex-col items-center justify-center pt-8 pb-4 px-6 text-center">
                   <div className="w-24 h-24 border-4 border-green-500 rounded-full flex items-center justify-center mb-6">
@@ -115,17 +116,17 @@ const Features = () => {
                   )}
                 </div>
               </IphoneMockup>
-            </div>
+            </ScrollReveal>
           </div>
 
           {/* Feature 3: Real-time Notifications */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
-            <div className="flex justify-center lg:justify-start">
+            <ScrollReveal variant="slideRight" className="flex justify-center lg:justify-start">
               <IphoneMockup>
                 <InteractiveNotifications />
               </IphoneMockup>
-            </div>
-            <div className="text-center lg:text-left">
+            </ScrollReveal>
+            <ScrollReveal variant="slideLeft" className="text-center lg:text-left">
               <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight">Real-time Notifications</h2>
               <p className="mt-4 text-lg text-stone-600">
                 Stay updated with instant notifications about new apprenticeship matches, application status updates,
@@ -138,7 +139,7 @@ const Features = () => {
               >
                 Get Started
               </a>
-            </div>
+            </ScrollReveal>
           </div>
         </div>
       </div>
