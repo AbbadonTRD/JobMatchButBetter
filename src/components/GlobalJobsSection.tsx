@@ -60,11 +60,11 @@ export default function GlobalJobsSection() {
           className="text-center mb-8 sm:mb-12 z-50 relative"
         >
           <h2 
-            className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-4 font-rational px-2"
+            className="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-4 font-rational px-2"
           >
             Connect with apprenticeships
             <br />
-            <span className="bg-white/10 px-2 sm:px-3 rounded-lg inline-block mt-2 text-xl sm:text-2xl md:text-3xl lg:text-4xl">across Switzerland</span>
+            <span className="bg-white/10 px-3 rounded-lg inline-block mt-2 text-2xl sm:text-3xl md:text-4xl">across Switzerland</span>
           </h2>
           <p 
             className="text-gray-400 text-base sm:text-lg max-w-2xl mx-auto font-rational px-4"
