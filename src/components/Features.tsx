@@ -21,7 +21,7 @@ const Features = () => {
 
   return (
     <section className="bg-[#f1e2ec] text-gray-900 py-20 sm:py-28 overflow-hidden">
-      <div className="max-w-7xl mx-auto px-6 lg:px-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <ScrollReveal variant="slideUp" className="text-center mb-16 sm:mb-24">
           <p className="font-semibold text-sm text-green-600 tracking-widest uppercase">FEATURES</p>
           <h1 className="mt-4 text-4xl sm:text-5xl font-extrabold tracking-tight">Powerful Features</h1>

@@ -54,9 +54,9 @@ const GovernanceSection: React.FC = () => {
   ];
 
   return (
-    <section className="py-20 px-6 font-rational">
+    <section className="py-20 px-4 sm:px-6 font-rational overflow-hidden">
       <div className="max-w-5xl mx-auto">
-        <div className="bg-[#21191a] rounded-[3rem] p-8 md:p-16 text-center">
+        <div className="bg-[#21191a] rounded-[2rem] sm:rounded-[3rem] p-6 sm:p-8 md:p-16 text-center">
           {/* Icon placeholder */}
           <div className="w-16 h-16 mx-auto mb-8 bg-white rounded-2xl flex items-center justify-center">
             <svg className="w-8 h-8 text-[#21191a]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -64,7 +64,7 @@ const GovernanceSection: React.FC = () => {
             </svg>
           </div>
 
-          <h2 className="text-4xl md:text-5xl font-bold text-white mb-6">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-6">
             Join Our Community
           </h2>
           

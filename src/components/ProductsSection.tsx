@@ -59,7 +59,7 @@ const ProductsSection: React.FC = () => {
   ];
 
   return (
-    <section className="py-20 px-6 font-rational">
+    <section className="py-20 px-4 sm:px-6 font-rational overflow-hidden">
       <MultiStepLoader loadingStates={loadingStates} loading={loading} duration={2000} loop={false} />
       
       {loading && (
@@ -73,9 +73,9 @@ const ProductsSection: React.FC = () => {
 
       <div className="max-w-7xl mx-auto">
         {/* Bento Box Container */}
-        <div className="bg-white rounded-[3rem] p-8 md:p-12 shadow-lg">
+        <div className="bg-white rounded-[2rem] sm:rounded-[3rem] p-6 sm:p-8 md:p-12 shadow-lg">
           {/* Header with colored text */}
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-center mb-12 leading-tight font-rational">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-center mb-8 sm:mb-12 leading-tight font-rational">
             We've built the{' '}
             <span className="text-cow-orange">smartest apprenticeship matching</span>
             {' '}platform – so you can{' '}
