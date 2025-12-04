@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { motion, useScroll, useTransform } from 'framer-motion';
 import { BackgroundBeams } from '@/components/ui/background-beams';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
@@ -111,9 +112,29 @@ const WaitlistSection: React.FC = () => {
     }
   };
 
+  const { scrollYProgress } = useScroll();
+  const decorY1 = useTransform(scrollYProgress, [0, 1], [0, -100]);
+  const decorY2 = useTransform(scrollYProgress, [0, 1], [0, 80]);
+
   return (
     <section id="waitlist" className="min-h-screen relative flex items-center justify-center px-6 py-20 overflow-hidden font-rational" style={{ backgroundColor: '#f4e2ed' }}>
       <BackgroundBeams />
+      
+      {/* Parallax decorative circles */}
+      <motion.div 
+        className="absolute top-1/4 right-10 w-[200px] h-[200px] rounded-full opacity-20 pointer-events-none"
+        style={{ 
+          background: 'radial-gradient(circle, hsl(321 44% 75%) 0%, transparent 70%)',
+          y: decorY1,
+        }}
+      />
+      <motion.div 
+        className="absolute bottom-1/4 left-10 w-[180px] h-[180px] rounded-full opacity-15 pointer-events-none"
+        style={{ 
+          background: 'radial-gradient(circle, hsl(270 60% 80%) 0%, transparent 70%)',
+          y: decorY2,
+        }}
+      />
       
       <div className="max-w-4xl mx-auto text-center relative z-10">
         <h2 className="text-5xl md:text-7xl font-black text-cow-dark mb-6 leading-tight">
