@@ -7,6 +7,18 @@ import { ScrollReveal } from "@/components/ui/scroll-reveal";
 const Features = () => {
   const [showStatusModal, setShowStatusModal] = useState(false);
 
+  const scrollToWaitlist = () => {
+    const element = document.getElementById('waitlist');
+    if (element) {
+      const navHeight = 80;
+      const elementPosition = element.getBoundingClientRect().top + window.scrollY;
+      window.scrollTo({
+        top: elementPosition - navHeight,
+        behavior: 'smooth',
+      });
+    }
+  };
+
   return (
     <section className="bg-[#f1e2ec] text-gray-900 py-20 sm:py-28 overflow-hidden">
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
@@ -29,13 +41,13 @@ const Features = () => {
                 Our AI analyzes your skills, interests, and preferences to show you the most relevant apprenticeship
                 opportunities with match percentages.
               </p>
-              <a
-                href="#"
+              <button
+                onClick={scrollToWaitlist}
                 className="mt-8 inline-block bg-black text-white font-bold px-8 py-3 rounded-md transition-all duration-300 hover:bg-stone-800 hover:scale-105 hover:-translate-y-0.5"
                 style={{ transitionTimingFunction: 'cubic-bezier(0.34, 1.56, 0.64, 1)' }}
               >
                 Get Started
-              </a>
+              </button>
             </ScrollReveal>
           </div>
 
@@ -47,13 +59,13 @@ const Features = () => {
                 When you match with an apprenticeship, your tailored resume is automatically sent to the employer. No
                 more manual applications or cover letters.
               </p>
-              <a
-                href="#"
+              <button
+                onClick={scrollToWaitlist}
                 className="mt-8 inline-block bg-black text-white font-bold px-8 py-3 rounded-md transition-all duration-300 hover:bg-stone-800 hover:scale-105 hover:-translate-y-0.5"
                 style={{ transitionTimingFunction: 'cubic-bezier(0.34, 1.56, 0.64, 1)' }}
               >
                 Get Started
-              </a>
+              </button>
             </ScrollReveal>
             <ScrollReveal variant="slideRight" className="flex justify-center lg:justify-end order-1 lg:order-2">
               <IphoneMockup>
@@ -132,13 +144,13 @@ const Features = () => {
                 Stay updated with instant notifications about new apprenticeship matches, application status updates,
                 and interview requests.
               </p>
-              <a
-                href="#"
+              <button
+                onClick={scrollToWaitlist}
                 className="mt-8 inline-block bg-black text-white font-bold px-8 py-3 rounded-md transition-all duration-300 hover:bg-stone-800 hover:scale-105 hover:-translate-y-0.5"
                 style={{ transitionTimingFunction: 'cubic-bezier(0.34, 1.56, 0.64, 1)' }}
               >
                 Get Started
-              </a>
+              </button>
             </ScrollReveal>
           </div>
         </div>
