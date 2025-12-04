@@ -124,7 +124,7 @@ const InstantApply: React.FC = () => {
                 </PointerHighlight> are here
               </h1>
               <p className="text-gray-400 text-lg relative z-10 font-rational">
-                Apply to any Lehrstelle, hassle-free
+                Apply to any apprenticeship, hassle-free
               </p>
             </div>
 

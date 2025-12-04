@@ -122,7 +122,7 @@ const WaitlistSection: React.FC = () => {
         
         <p className="text-lg md:text-xl text-cow-dark/80 max-w-2xl mx-auto mb-12">
           Be among the first to experience the future of apprenticeship matching. 
-          Swipe your way to your dream Lehrstelle and get notified when we launch.
+          Swipe your way to your dream role and get notified when we launch.
         </p>
         
         <form onSubmit={handleSubmit} className="max-w-md mx-auto">

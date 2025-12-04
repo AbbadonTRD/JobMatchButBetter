@@ -68,7 +68,7 @@ export default function GlobalJobsSection() {
           <p 
             className="text-gray-400 text-lg max-w-2xl mx-auto font-rational"
           >
-            Apply to Lehrstellen from companies throughout Switzerland. One tap, instant connection.
+            Apply to apprenticeships from companies throughout Switzerland. One tap, instant connection.
           </p>
         </motion.div>
         <div className="relative z-10">

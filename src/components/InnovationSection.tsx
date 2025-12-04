@@ -40,7 +40,7 @@ const InnovationSection: React.FC = () => {
         </h2>
         
         <p className="text-lg md:text-xl text-cow-dark/80 mb-8 max-w-2xl mx-auto leading-relaxed">
-          We're pioneering a new way to find apprenticeships—combining AI matching algorithms with an intuitive swipe interface. Whether you're looking for your first Lehrstelle or exploring career options, discover how our platform makes finding the perfect apprenticeship effortless and effective.
+          We're pioneering a new way to find apprenticeships—combining AI matching with an intuitive swipe interface. Whether you're looking for your first role or exploring career options, discover how we make finding the perfect apprenticeship effortless.
         </p>
 
         <Button 
