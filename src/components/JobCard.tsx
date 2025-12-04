@@ -89,14 +89,16 @@ const JobCard: React.FC<JobCardProps> = ({ job, isActive, onSwipe, swipeDirectio
         <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 flex space-x-8">
           <button
             onClick={() => onSwipe('left')}
-            className="w-16 h-16 bg-red-500 hover:bg-red-600 text-white rounded-full flex items-center justify-center text-2xl shadow-lg transition-colors"
+            className="w-16 h-16 bg-red-500 text-white rounded-full flex items-center justify-center text-2xl shadow-lg transition-all duration-300 hover:bg-red-600 hover:scale-110 hover:shadow-xl active:scale-95"
+            style={{ transitionTimingFunction: 'cubic-bezier(0.34, 1.56, 0.64, 1)' }}
             aria-label="Reject job"
           >
             ✕
           </button>
           <button
             onClick={() => onSwipe('right')}
-            className="w-16 h-16 bg-green-500 hover:bg-green-600 text-white rounded-full flex items-center justify-center text-2xl shadow-lg transition-colors"
+            className="w-16 h-16 bg-green-500 text-white rounded-full flex items-center justify-center text-2xl shadow-lg transition-all duration-300 hover:bg-green-600 hover:scale-110 hover:shadow-xl active:scale-95"
+            style={{ transitionTimingFunction: 'cubic-bezier(0.34, 1.56, 0.64, 1)' }}
             aria-label="Accept job"
           >
             ♥

@@ -132,14 +132,15 @@ const WaitlistSection: React.FC = () => {
               placeholder="your.email@example.com"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="flex-1 h-12 bg-white/10 border-cow-dark/30 text-cow-dark placeholder:text-cow-dark/60 focus:border-cow-blue focus:ring-cow-blue"
+              className="flex-1 h-12 bg-white/10 border-cow-dark/30 text-cow-dark placeholder:text-cow-dark/60 transition-all duration-300 focus:border-cow-blue focus:ring-cow-blue focus:scale-[1.02] focus:shadow-lg"
+              style={{ transitionTimingFunction: 'cubic-bezier(0.22, 1, 0.36, 1)' }}
               disabled={isSubmitting}
             />
             <Button
               type="submit"
               disabled={isSubmitting}
-              className="h-12 px-8 font-bold text-lg"
-              style={{ backgroundColor: '#d49ce9', color: '#42076d' }}
+              className="h-12 px-8 font-bold text-lg transition-all duration-300 hover:scale-105 hover:-translate-y-0.5 hover:shadow-lg active:scale-100"
+              style={{ backgroundColor: '#d49ce9', color: '#42076d', transitionTimingFunction: 'cubic-bezier(0.34, 1.56, 0.64, 1)' }}
             >
               {isSubmitting ? 'Joining...' : 'Join Waitlist'}
             </Button>

@@ -79,7 +79,10 @@ const HowItWorks: React.FC = () => {
 
               {/* Visual */}
               <div className="flex-1 flex justify-center">
-                <div className={`w-64 h-64 ${getGradientClass(step.color)} rounded-3xl flex items-center justify-center text-8xl text-white shadow-2xl transform hover:scale-105 transition-transform`}>
+                <div 
+                  className={`w-64 h-64 ${getGradientClass(step.color)} rounded-3xl flex items-center justify-center text-8xl text-white shadow-2xl transition-all duration-500 hover:scale-105 hover:shadow-3xl hover:-translate-y-1`}
+                  style={{ transitionTimingFunction: 'cubic-bezier(0.34, 1.56, 0.64, 1)' }}
+                >
                   {step.icon}
                 </div>
               </div>
@@ -94,7 +97,10 @@ const HowItWorks: React.FC = () => {
             <p className="text-xl mb-6 opacity-90">
               Experience the future of job searching with our interactive demo below.
             </p>
-            <button className="px-8 py-4 bg-white text-purple-dark rounded-xl font-semibold text-lg hover:shadow-xl transition-all transform hover:scale-105">
+            <button 
+              className="px-8 py-4 bg-white text-purple-dark rounded-xl font-semibold text-lg transition-all duration-300 hover:shadow-xl hover:scale-105 hover:-translate-y-0.5 active:scale-100"
+              style={{ transitionTimingFunction: 'cubic-bezier(0.34, 1.56, 0.64, 1)' }}
+            >
               Start Demo
             </button>
           </div>
