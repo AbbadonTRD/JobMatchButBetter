@@ -36,12 +36,12 @@ const Index = () => {
     <div className="min-h-screen bg-cow-pink font-rational">
       <Hero />
 
-      {/* Success Stories Section */}
-      <section className="pt-20 bg-[#f1e2ec] overflow-hidden">
+      {/* Team Section */}
+      <section className="pt-20 bg-[#f1e2ec] overflow-visible">
         <div className="max-w-6xl mx-auto px-6">
-          <h2 className="text-5xl md:text-7xl font-bold text-center mb-4 text-black">The Team Behind</h2>
+          <h2 className="text-5xl md:text-7xl font-bold text-center mb-4 text-black">Meet the Team</h2>
           <p className="text-center text-gray-600 mb-8 max-w-2xl mx-auto">
-            Meet the passionate team of Digital Business Developers driving innovation at JobMatch
+            The passionate Digital Business Developers driving innovation at JobMatch
           </p>
         </div>
         <AnimatedTestimonials testimonials={testimonials} autoplay={true} />
