@@ -13,8 +13,9 @@ const Features = () => {
   const sectionRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
-    const hasSeenOverlay = localStorage.getItem(OVERLAY_STORAGE_KEY);
-    if (hasSeenOverlay) return;
+    // Temporarily disabled for testing - uncomment to only show once
+    // const hasSeenOverlay = localStorage.getItem(OVERLAY_STORAGE_KEY);
+    // if (hasSeenOverlay) return;
 
     const observer = new IntersectionObserver(
       (entries) => {
