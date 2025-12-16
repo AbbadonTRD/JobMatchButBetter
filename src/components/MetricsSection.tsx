@@ -19,7 +19,7 @@ const MetricsSection: React.FC = () => {
     <section className="py-20 sm:py-28 px-4 sm:px-6 bg-cow-pink">
       <div className="max-w-5xl mx-auto">
         <ScrollReveal variant="slideUp">
-          <div className="bg-[#fafafa] rounded-3xl overflow-hidden shadow-sm border border-gray-100/80">
+          <div className="bg-[#fafafa] rounded-3xl overflow-hidden shadow-sm border border-gray-100/80 transition-all duration-300 hover:shadow-lg hover:border-gray-200/80">
               <div className="px-6 sm:px-14 lg:px-20 py-16 sm:py-20 lg:py-24">
                 <p className="text-xs font-semibold tracking-[0.2em] uppercase text-gray-400 mb-4 text-center">How it works</p>
                 
