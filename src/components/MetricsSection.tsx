@@ -3,6 +3,17 @@ import protocolWorkflow from '@/assets/protocol-workflow.png';
 import { ScrollReveal } from '@/components/ui/scroll-reveal';
 
 const MetricsSection: React.FC = () => {
+  const scrollToWaitlist = () => {
+    const element = document.getElementById('waitlist');
+    if (element) {
+      const navHeight = 80;
+      const elementPosition = element.getBoundingClientRect().top + window.scrollY;
+      window.scrollTo({
+        top: elementPosition - navHeight,
+        behavior: 'smooth',
+      });
+    }
+  };
 
   return (
     <section className="py-20 sm:py-28 px-4 sm:px-6 bg-cow-pink">
@@ -28,6 +39,16 @@ const MetricsSection: React.FC = () => {
                     alt="How JobMatch works" 
                     className="w-full"
                   />
+                </div>
+
+                {/* CTA Button */}
+                <div className="mt-12 text-center">
+                  <button
+                    onClick={scrollToWaitlist}
+                    className="bg-gray-900 text-white font-medium px-8 py-3 rounded-lg transition-all duration-200 hover:bg-gray-800 hover:scale-[1.02]"
+                  >
+                    Get Started
+                  </button>
                 </div>
               </div>
           </div>
