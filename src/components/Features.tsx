@@ -1,11 +1,49 @@
 import { IphoneMockup } from "@/components/ui/iphone-mockup";
 import { SwipableJobCards } from "./SwipableJobCards";
 import { InteractiveNotifications } from "./InteractiveNotifications";
-import React, { useState } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { ScrollReveal } from "@/components/ui/scroll-reveal";
+import { motion, AnimatePresence } from "framer-motion";
+
+const OVERLAY_STORAGE_KEY = 'features-interactive-overlay-seen';
 
 const Features = () => {
   const [showStatusModal, setShowStatusModal] = useState(false);
+  const [showInteractiveOverlay, setShowInteractiveOverlay] = useState(false);
+  const sectionRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const hasSeenOverlay = localStorage.getItem(OVERLAY_STORAGE_KEY);
+    if (hasSeenOverlay) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setShowInteractiveOverlay(true);
+            localStorage.setItem(OVERLAY_STORAGE_KEY, 'true');
+            observer.disconnect();
+          }
+        });
+      },
+      { threshold: 0.3 }
+    );
+
+    if (sectionRef.current) {
+      observer.observe(sectionRef.current);
+    }
+
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (showInteractiveOverlay) {
+      const timer = setTimeout(() => {
+        setShowInteractiveOverlay(false);
+      }, 3000);
+      return () => clearTimeout(timer);
+    }
+  }, [showInteractiveOverlay]);
 
   const scrollToWaitlist = () => {
     const element = document.getElementById('waitlist');
@@ -20,7 +58,40 @@ const Features = () => {
   };
 
   return (
-    <section className="bg-[#f1e2ec] text-gray-900 py-20 sm:py-28 overflow-hidden">
+    <>
+      {/* Interactive Overlay */}
+      <AnimatePresence>
+        {showInteractiveOverlay && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm"
+            onClick={() => setShowInteractiveOverlay(false)}
+          >
+            <motion.div
+              initial={{ opacity: 0, scale: 0.9, y: 20 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.95, y: 10 }}
+              transition={{ duration: 0.4, ease: [0.34, 1.56, 0.64, 1] }}
+              className="text-center px-8 py-10 rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 max-w-sm mx-4"
+            >
+              <motion.div
+                animate={{ y: [0, -8, 0] }}
+                transition={{ duration: 1.2, repeat: Infinity, ease: "easeInOut" }}
+                className="text-5xl mb-4"
+              >
+                👆
+              </motion.div>
+              <h3 className="text-2xl font-bold text-white mb-2">This section is interactive!</h3>
+              <p className="text-white/80 text-base">Try swiping the cards</p>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      <section ref={sectionRef} className="bg-[#f1e2ec] text-gray-900 py-20 sm:py-28 overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <ScrollReveal variant="slideUp" className="text-center mb-16 sm:mb-24">
           <p className="font-semibold text-sm text-green-600 tracking-widest uppercase">FEATURES</p>
@@ -156,6 +227,7 @@ const Features = () => {
         </div>
       </div>
     </section>
+    </>
   );
 };
 
