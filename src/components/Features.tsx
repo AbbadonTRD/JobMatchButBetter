@@ -71,27 +71,32 @@ const Features = () => {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm"
+            transition={{ duration: 0.4, ease: "easeOut" }}
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-[2px]"
             onClick={() => setShowInteractiveOverlay(false)}
           >
-            <motion.div
-              initial={{ opacity: 0, scale: 0.9, y: 20 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.95, y: 10 }}
-              transition={{ duration: 0.4, ease: [0.34, 1.56, 0.64, 1] }}
-              className="text-center px-8 py-10 rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 max-w-sm mx-4"
-            >
-              <motion.div
-                animate={{ y: [0, -8, 0] }}
-                transition={{ duration: 1.2, repeat: Infinity, ease: "easeInOut" }}
-                className="text-5xl mb-4"
-              >
-                👆
-              </motion.div>
-              <h3 className="text-2xl font-bold text-white mb-2">This section is interactive!</h3>
-              <p className="text-white/80 text-base">Try swiping the cards</p>
-            </motion.div>
+            <div className="flex flex-col items-center gap-4">
+              {/* Animated swipe line */}
+              <div className="relative w-32 h-1 overflow-hidden">
+                <motion.div
+                  initial={{ x: -128, opacity: 0 }}
+                  animate={{ 
+                    x: [-128, 128],
+                    opacity: [0, 1, 1, 0]
+                  }}
+                  transition={{ 
+                    duration: 1.2, 
+                    repeat: 2,
+                    ease: "easeOut"
+                  }}
+                  className="absolute inset-y-0 w-16 bg-gradient-to-r from-transparent via-white to-transparent rounded-full"
+                />
+              </div>
+              {/* Subtle text hint */}
+              <span className="text-sm uppercase tracking-[0.25em] text-white/60 font-light">
+                Interactive
+              </span>
+            </div>
           </motion.div>
         )}
       </AnimatePresence>
