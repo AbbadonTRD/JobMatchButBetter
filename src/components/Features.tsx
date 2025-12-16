@@ -27,7 +27,11 @@ const Features = () => {
           }
         });
       },
-      { threshold: 0.3 }
+      {
+        // Use a very low threshold because this section is tall; otherwise it may never reach 30% visibility.
+        threshold: 0.01,
+        rootMargin: "0px 0px -30% 0px",
+      }
     );
 
     if (sectionRef.current) {
