@@ -5,6 +5,7 @@ import ProductsSection from "@/components/ProductsSection";
 import InnovationSection from "@/components/InnovationSection";
 import GovernanceSection from "@/components/GovernanceSection";
 import Features from "@/components/Features";
+import MetricsSection from "@/components/MetricsSection";
 import WaitlistSection from "@/components/WaitlistSection";
 import { ScrollReveal } from "@/components/ui/scroll-reveal";
 import teamIlia from "@/assets/team-ilia.png";
@@ -73,6 +74,8 @@ const Index = () => {
           <Features />
         </div>
       </ScrollReveal>
+
+      <MetricsSection />
       
       <ScrollReveal variant="fade">
         <WaitlistSection />
