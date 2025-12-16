@@ -10,6 +10,8 @@ const MetricsSection: React.FC = () => {
         <ScrollReveal variant="slideUp">
           <div className="bg-[#fafafa] rounded-3xl overflow-hidden shadow-sm border border-gray-100/80">
               <div className="px-6 sm:px-14 lg:px-20 py-16 sm:py-20 lg:py-24">
+                <p className="text-xs font-semibold tracking-[0.2em] uppercase text-gray-400 mb-4 text-center">How it works</p>
+                
                 {/* Clean typography */}
                 <h3 className="text-3xl sm:text-4xl md:text-5xl font-semibold mb-6 text-gray-900 text-center leading-[1.15] tracking-tight max-w-2xl mx-auto">
                   The smartest way to find your perfect match
