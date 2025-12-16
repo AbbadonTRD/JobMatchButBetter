@@ -2,6 +2,7 @@ import { IphoneMockup } from "@/components/ui/iphone-mockup";
 import { SwipableJobCards } from "./SwipableJobCards";
 import { InteractiveNotifications } from "./InteractiveNotifications";
 import React, { useState, useEffect, useRef } from "react";
+import { createPortal } from "react-dom";
 import { ScrollReveal } from "@/components/ui/scroll-reveal";
 import { motion, AnimatePresence } from "framer-motion";
 
@@ -65,18 +66,33 @@ const Features = () => {
   return (
     <>
       {/* Interactive Overlay */}
-      <AnimatePresence mode="sync">
-        {showInteractiveOverlay && (
-          <motion.div
-            initial={{ opacity: 1 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.3, ease: "easeOut" }}
-            className="fixed top-0 left-0 w-screen h-screen z-[100] bg-black/40"
-            onClick={() => setShowInteractiveOverlay(false)}
-          />
-        )}
-      </AnimatePresence>
+      {createPortal(
+        <AnimatePresence>
+          {showInteractiveOverlay && (
+            <motion.div
+              initial={{ opacity: 1 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.25, ease: "easeOut" }}
+              className="fixed inset-0 z-[1000] grid place-items-center bg-black/45"
+              onClick={() => setShowInteractiveOverlay(false)}
+            >
+              <motion.div
+                initial={{ opacity: 0, y: 6 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: 4 }}
+                transition={{ duration: 0.25, ease: "easeOut" }}
+                className="px-5 py-3 rounded-full bg-black/35"
+              >
+                <span className="text-sm sm:text-base font-medium tracking-wide text-white/90">
+                  Swipe the cards to explore
+                </span>
+              </motion.div>
+            </motion.div>
+          )}
+        </AnimatePresence>,
+        document.body
+      )}
 
       <section ref={sectionRef} className="bg-[#f1e2ec] text-gray-900 py-20 sm:py-28 overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
