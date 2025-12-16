@@ -71,32 +71,19 @@ const Features = () => {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.4, ease: "easeOut" }}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-[2px]"
+            transition={{ duration: 0.5, ease: "easeOut" }}
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/35"
             onClick={() => setShowInteractiveOverlay(false)}
           >
-            <div className="flex flex-col items-center gap-4">
-              {/* Animated swipe line */}
-              <div className="relative w-32 h-1 overflow-hidden">
-                <motion.div
-                  initial={{ x: -128, opacity: 0 }}
-                  animate={{ 
-                    x: [-128, 128],
-                    opacity: [0, 1, 1, 0]
-                  }}
-                  transition={{ 
-                    duration: 1.2, 
-                    repeat: 2,
-                    ease: "easeOut"
-                  }}
-                  className="absolute inset-y-0 w-16 bg-gradient-to-r from-transparent via-white to-transparent rounded-full"
-                />
-              </div>
-              {/* Subtle text hint */}
-              <span className="text-sm uppercase tracking-[0.25em] text-white/60 font-light">
-                Interactive
-              </span>
-            </div>
+            <motion.span 
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.4, delay: 0.1, ease: "easeOut" }}
+              className="text-base uppercase tracking-[0.3em] text-white/80 font-light"
+            >
+              Tap to explore
+            </motion.span>
           </motion.div>
         )}
       </AnimatePresence>
