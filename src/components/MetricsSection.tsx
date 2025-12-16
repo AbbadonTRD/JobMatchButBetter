@@ -41,15 +41,6 @@ const MetricsSection: React.FC = () => {
                   />
                 </div>
 
-                {/* CTA Button */}
-                <div className="mt-12 text-center">
-                  <button
-                    onClick={scrollToWaitlist}
-                    className="bg-gray-900 text-white font-medium px-8 py-3 rounded-lg transition-all duration-200 hover:bg-gray-800 hover:scale-[1.02]"
-                  >
-                    Get Started
-                  </button>
-                </div>
               </div>
           </div>
         </ScrollReveal>
