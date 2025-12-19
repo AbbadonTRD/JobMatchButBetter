@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState, useCallback, useRef } from 'react';
 import { motion } from 'framer-motion';
 
 interface GanttTask {
@@ -87,7 +87,78 @@ const getWeekHeaders = () => {
 
 const weekHeaders = getWeekHeaders();
 
+interface ColumnWidths {
+  name: number;
+  responsible: number;
+  progress: number;
+  start: number;
+  end: number;
+  day: number;
+}
+
 const GanttExcelView: React.FC = () => {
+  const [columnWidths, setColumnWidths] = useState<ColumnWidths>({
+    name: 280,
+    responsible: 70,
+    progress: 60,
+    start: 70,
+    end: 70,
+    day: 18,
+  });
+  
+  const [rowHeight, setRowHeight] = useState(24);
+  const resizingRef = useRef<{ column: keyof ColumnWidths | 'row'; startX: number; startY: number; startWidth: number; startHeight: number } | null>(null);
+
+  const handleMouseDown = useCallback((e: React.MouseEvent, column: keyof ColumnWidths) => {
+    e.preventDefault();
+    resizingRef.current = {
+      column,
+      startX: e.clientX,
+      startY: e.clientY,
+      startWidth: columnWidths[column],
+      startHeight: rowHeight,
+    };
+    document.addEventListener('mousemove', handleMouseMove);
+    document.addEventListener('mouseup', handleMouseUp);
+  }, [columnWidths, rowHeight]);
+
+  const handleRowResizeMouseDown = useCallback((e: React.MouseEvent) => {
+    e.preventDefault();
+    resizingRef.current = {
+      column: 'row',
+      startX: e.clientX,
+      startY: e.clientY,
+      startWidth: 0,
+      startHeight: rowHeight,
+    };
+    document.addEventListener('mousemove', handleMouseMove);
+    document.addEventListener('mouseup', handleMouseUp);
+  }, [rowHeight]);
+
+  const handleMouseMove = useCallback((e: MouseEvent) => {
+    if (!resizingRef.current) return;
+    
+    if (resizingRef.current.column === 'row') {
+      const deltaY = e.clientY - resizingRef.current.startY;
+      const newHeight = Math.max(20, Math.min(60, resizingRef.current.startHeight + deltaY));
+      setRowHeight(newHeight);
+    } else {
+      const deltaX = e.clientX - resizingRef.current.startX;
+      const column = resizingRef.current.column;
+      const minWidths: ColumnWidths = { name: 150, responsible: 50, progress: 40, start: 50, end: 50, day: 12 };
+      const maxWidths: ColumnWidths = { name: 500, responsible: 150, progress: 100, start: 120, end: 120, day: 40 };
+      
+      const newWidth = Math.max(minWidths[column], Math.min(maxWidths[column], resizingRef.current.startWidth + deltaX));
+      setColumnWidths(prev => ({ ...prev, [column]: newWidth }));
+    }
+  }, []);
+
+  const handleMouseUp = useCallback(() => {
+    resizingRef.current = null;
+    document.removeEventListener('mousemove', handleMouseMove);
+    document.removeEventListener('mouseup', handleMouseUp);
+  }, [handleMouseMove]);
+
   const getResponsibleColor = (responsible: string) => {
     switch (responsible) {
       case 'Tiago': return 'bg-blue-500';
@@ -96,6 +167,24 @@ const GanttExcelView: React.FC = () => {
       default: return 'bg-gray-400';
     }
   };
+
+  // Calculate cumulative positions for sticky columns
+  const stickyPositions = {
+    name: 0,
+    responsible: columnWidths.name,
+    progress: columnWidths.name + columnWidths.responsible,
+    start: columnWidths.name + columnWidths.responsible + columnWidths.progress,
+    end: columnWidths.name + columnWidths.responsible + columnWidths.progress + columnWidths.start,
+  };
+
+  const ResizeHandle = ({ column, isRow = false }: { column?: keyof ColumnWidths; isRow?: boolean }) => (
+    <div
+      className={`absolute ${isRow ? 'bottom-0 left-0 right-0 h-1 cursor-row-resize' : 'top-0 right-0 bottom-0 w-1 cursor-col-resize'} bg-transparent hover:bg-blue-400/50 transition-colors z-30 group`}
+      onMouseDown={(e) => isRow ? handleRowResizeMouseDown(e) : column && handleMouseDown(e, column)}
+    >
+      <div className={`absolute ${isRow ? 'left-1/2 -translate-x-1/2 bottom-0 w-8 h-1' : 'top-1/2 -translate-y-1/2 right-0 w-1 h-8'} bg-blue-400 opacity-0 group-hover:opacity-100 rounded transition-opacity`} />
+    </div>
+  );
 
   return (
     <motion.div
@@ -128,38 +217,92 @@ const GanttExcelView: React.FC = () => {
         </span>
       </div>
 
+      {/* Resize Instructions */}
+      <div className="bg-blue-50 text-blue-700 text-xs p-2 text-center border-b border-blue-200">
+        💡 Ziehen Sie die Spaltenränder, um die Breite anzupassen | Ziehen Sie die Zeilenränder für die Höhe
+      </div>
+
       {/* Scrollable Table */}
       <div className="overflow-x-auto">
-        <table className="w-max min-w-full border-collapse text-xs">
+        <table className="w-max min-w-full border-collapse text-xs" style={{ tableLayout: 'fixed' }}>
           {/* Week Headers */}
           <thead>
             <tr className="bg-[#4472C4] text-white">
-              <th className="sticky left-0 z-20 bg-[#4472C4] border border-blue-300 px-2 py-1 min-w-[280px] text-left">Arbeitspaket / Meilensteine</th>
-              <th className="sticky left-[280px] z-20 bg-[#4472C4] border border-blue-300 px-2 py-1 min-w-[70px]">Zuständig</th>
-              <th className="sticky left-[350px] z-20 bg-[#4472C4] border border-blue-300 px-2 py-1 min-w-[60px]">Fortschritt</th>
-              <th className="sticky left-[410px] z-20 bg-[#4472C4] border border-blue-300 px-2 py-1 min-w-[70px]">Start</th>
-              <th className="sticky left-[480px] z-20 bg-[#4472C4] border border-blue-300 px-2 py-1 min-w-[70px]">Enddatum</th>
+              <th 
+                className="sticky left-0 z-20 bg-[#4472C4] border border-blue-300 px-2 py-1 text-left relative"
+                style={{ width: columnWidths.name, minWidth: columnWidths.name, left: stickyPositions.name }}
+              >
+                Arbeitspaket / Meilensteine
+                <ResizeHandle column="name" />
+              </th>
+              <th 
+                className="sticky z-20 bg-[#4472C4] border border-blue-300 px-2 py-1 relative"
+                style={{ width: columnWidths.responsible, minWidth: columnWidths.responsible, left: stickyPositions.responsible }}
+              >
+                Zuständig
+                <ResizeHandle column="responsible" />
+              </th>
+              <th 
+                className="sticky z-20 bg-[#4472C4] border border-blue-300 px-2 py-1 relative"
+                style={{ width: columnWidths.progress, minWidth: columnWidths.progress, left: stickyPositions.progress }}
+              >
+                Fortschritt
+                <ResizeHandle column="progress" />
+              </th>
+              <th 
+                className="sticky z-20 bg-[#4472C4] border border-blue-300 px-2 py-1 relative"
+                style={{ width: columnWidths.start, minWidth: columnWidths.start, left: stickyPositions.start }}
+              >
+                Start
+                <ResizeHandle column="start" />
+              </th>
+              <th 
+                className="sticky z-20 bg-[#4472C4] border border-blue-300 px-2 py-1 relative"
+                style={{ width: columnWidths.end, minWidth: columnWidths.end, left: stickyPositions.end }}
+              >
+                Enddatum
+                <ResizeHandle column="end" />
+              </th>
               {weekHeaders.map((week, idx) => (
                 <th 
                   key={idx} 
                   colSpan={week.colSpan} 
                   className="border border-blue-300 px-1 py-1 text-center whitespace-nowrap"
+                  style={{ minWidth: columnWidths.day * week.colSpan }}
                 >
                   {week.label}
                 </th>
               ))}
             </tr>
             {/* Day Numbers */}
-            <tr className="bg-[#5B9BD5] text-white">
-              <th className="sticky left-0 z-20 bg-[#5B9BD5] border border-blue-300 px-2 py-1"></th>
-              <th className="sticky left-[280px] z-20 bg-[#5B9BD5] border border-blue-300 px-2 py-1"></th>
-              <th className="sticky left-[350px] z-20 bg-[#5B9BD5] border border-blue-300 px-2 py-1"></th>
-              <th className="sticky left-[410px] z-20 bg-[#5B9BD5] border border-blue-300 px-2 py-1"></th>
-              <th className="sticky left-[480px] z-20 bg-[#5B9BD5] border border-blue-300 px-2 py-1"></th>
+            <tr className="bg-[#5B9BD5] text-white relative">
+              <th 
+                className="sticky z-20 bg-[#5B9BD5] border border-blue-300 px-2 py-1 relative"
+                style={{ width: columnWidths.name, minWidth: columnWidths.name, left: stickyPositions.name }}
+              >
+                <ResizeHandle isRow />
+              </th>
+              <th 
+                className="sticky z-20 bg-[#5B9BD5] border border-blue-300 px-2 py-1"
+                style={{ width: columnWidths.responsible, minWidth: columnWidths.responsible, left: stickyPositions.responsible }}
+              ></th>
+              <th 
+                className="sticky z-20 bg-[#5B9BD5] border border-blue-300 px-2 py-1"
+                style={{ width: columnWidths.progress, minWidth: columnWidths.progress, left: stickyPositions.progress }}
+              ></th>
+              <th 
+                className="sticky z-20 bg-[#5B9BD5] border border-blue-300 px-2 py-1"
+                style={{ width: columnWidths.start, minWidth: columnWidths.start, left: stickyPositions.start }}
+              ></th>
+              <th 
+                className="sticky z-20 bg-[#5B9BD5] border border-blue-300 px-2 py-1"
+                style={{ width: columnWidths.end, minWidth: columnWidths.end, left: stickyPositions.end }}
+              ></th>
               {dateColumns.map((col, idx) => (
                 <th 
                   key={idx} 
-                  className="border border-blue-300 px-0.5 py-0.5 text-center min-w-[18px] text-[10px]"
+                  className="border border-blue-300 px-0.5 py-0.5 text-center text-[10px]"
+                  style={{ width: columnWidths.day, minWidth: columnWidths.day }}
                 >
                   {col.dayNum}
                 </th>
@@ -171,28 +314,44 @@ const GanttExcelView: React.FC = () => {
               <tr 
                 key={task.id} 
                 className={`${rowIdx % 2 === 0 ? 'bg-gray-50' : 'bg-white'} hover:bg-blue-50 transition-colors`}
+                style={{ height: rowHeight }}
               >
-                <td className={`sticky left-0 z-10 ${rowIdx % 2 === 0 ? 'bg-gray-50' : 'bg-white'} border border-gray-200 px-2 py-1.5 font-medium ${task.isMilestone ? 'text-amber-700 font-semibold' : 'text-gray-800'}`}>
+                <td 
+                  className={`sticky z-10 ${rowIdx % 2 === 0 ? 'bg-gray-50' : 'bg-white'} border border-gray-200 px-2 py-1.5 font-medium ${task.isMilestone ? 'text-amber-700 font-semibold' : 'text-gray-800'}`}
+                  style={{ width: columnWidths.name, minWidth: columnWidths.name, left: stickyPositions.name }}
+                >
                   {task.isMilestone && <span className="text-amber-500 mr-1">◆</span>}
-                  {task.name}
+                  <span className="truncate block">{task.name}</span>
                 </td>
-                <td className={`sticky left-[280px] z-10 ${rowIdx % 2 === 0 ? 'bg-gray-50' : 'bg-white'} border border-gray-200 px-2 py-1.5 text-center`}>
+                <td 
+                  className={`sticky z-10 ${rowIdx % 2 === 0 ? 'bg-gray-50' : 'bg-white'} border border-gray-200 px-2 py-1.5 text-center`}
+                  style={{ width: columnWidths.responsible, minWidth: columnWidths.responsible, left: stickyPositions.responsible }}
+                >
                   {task.responsible && (
                     <span className={`inline-block px-2 py-0.5 rounded text-white text-[10px] ${getResponsibleColor(task.responsible)}`}>
                       {task.responsible}
                     </span>
                   )}
                 </td>
-                <td className={`sticky left-[350px] z-10 ${rowIdx % 2 === 0 ? 'bg-gray-50' : 'bg-white'} border border-gray-200 px-2 py-1.5 text-center font-medium ${
-                  task.progress === '100%' ? 'text-green-600' : 
-                  task.progress === '0%' ? 'text-gray-400' : 'text-blue-600'
-                }`}>
+                <td 
+                  className={`sticky z-10 ${rowIdx % 2 === 0 ? 'bg-gray-50' : 'bg-white'} border border-gray-200 px-2 py-1.5 text-center font-medium ${
+                    task.progress === '100%' ? 'text-green-600' : 
+                    task.progress === '0%' ? 'text-gray-400' : 'text-blue-600'
+                  }`}
+                  style={{ width: columnWidths.progress, minWidth: columnWidths.progress, left: stickyPositions.progress }}
+                >
                   {task.progress}
                 </td>
-                <td className={`sticky left-[410px] z-10 ${rowIdx % 2 === 0 ? 'bg-gray-50' : 'bg-white'} border border-gray-200 px-2 py-1.5 text-center text-gray-600`}>
+                <td 
+                  className={`sticky z-10 ${rowIdx % 2 === 0 ? 'bg-gray-50' : 'bg-white'} border border-gray-200 px-2 py-1.5 text-center text-gray-600`}
+                  style={{ width: columnWidths.start, minWidth: columnWidths.start, left: stickyPositions.start }}
+                >
                   {task.start}
                 </td>
-                <td className={`sticky left-[480px] z-10 ${rowIdx % 2 === 0 ? 'bg-gray-50' : 'bg-white'} border border-gray-200 px-2 py-1.5 text-center text-gray-600`}>
+                <td 
+                  className={`sticky z-10 ${rowIdx % 2 === 0 ? 'bg-gray-50' : 'bg-white'} border border-gray-200 px-2 py-1.5 text-center text-gray-600`}
+                  style={{ width: columnWidths.end, minWidth: columnWidths.end, left: stickyPositions.end }}
+                >
                   {task.end}
                 </td>
                 {dateColumns.map((_, colIdx) => {
@@ -203,7 +362,8 @@ const GanttExcelView: React.FC = () => {
                   return (
                     <td 
                       key={colIdx} 
-                      className="border border-gray-200 p-0 h-6 min-w-[18px]"
+                      className="border border-gray-200 p-0"
+                      style={{ width: columnWidths.day, minWidth: columnWidths.day, height: rowHeight }}
                     >
                       {isInRange && (
                         task.isMilestone ? (
@@ -212,11 +372,12 @@ const GanttExcelView: React.FC = () => {
                           </div>
                         ) : (
                           <div 
-                            className={`h-4 my-0.5 ${getResponsibleColor(task.responsible)} ${
+                            className={`${getResponsibleColor(task.responsible)} ${
                               isStart ? 'ml-0.5 rounded-l' : ''
                             } ${
                               isEnd ? 'mr-0.5 rounded-r' : ''
                             }`}
+                            style={{ height: Math.max(12, rowHeight - 8), marginTop: 4, marginBottom: 4 }}
                           />
                         )
                       )}
