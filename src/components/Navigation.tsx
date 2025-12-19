@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ChevronDown, Menu, X, ExternalLink } from 'lucide-react';
+import { ChevronDown, Menu, X, ExternalLink, ArrowUpRight } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
 
 const Navigation: React.FC = () => {
@@ -42,14 +42,11 @@ const Navigation: React.FC = () => {
       ]
     },
     { 
-      label: 'Learn', 
-      id: 'learn',
-      hasDropdown: true,
-      items: [
-        { label: 'How It Works', id: 'products' },
-        { label: 'Features', id: 'features' },
-        { label: 'Projektstruktur', id: 'project-structure', isLink: true },
-      ]
+      label: 'Docs', 
+      id: 'docs',
+      hasDropdown: false,
+      isDirectLink: true,
+      linkTo: '/project-structure'
     },
   ];
 
@@ -81,21 +78,31 @@ const Navigation: React.FC = () => {
 
           {/* Desktop Navigation Links */}
           <div className="hidden md:flex items-center gap-1">
-            {navLinks.map((link) => (
+            {navLinks.map((link: any) => (
               <div 
                 key={link.id}
                 className="relative"
-                onMouseEnter={() => setOpenDropdown(link.id)}
+                onMouseEnter={() => link.hasDropdown && setOpenDropdown(link.id)}
                 onMouseLeave={() => setOpenDropdown(null)}
               >
-                <button 
-                  className="flex items-center gap-1 text-sm font-medium text-white/80 hover:text-white px-3 py-1.5 rounded-full hover:bg-white/10 transition-colors"
-                >
-                  {link.label}
-                  {link.hasDropdown && (
-                    <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${openDropdown === link.id ? 'rotate-180' : ''}`} />
-                  )}
-                </button>
+                {link.isDirectLink ? (
+                  <Link 
+                    to={link.linkTo}
+                    className="flex items-center gap-1 text-sm font-medium text-white/80 hover:text-white px-3 py-1.5 rounded-full hover:bg-white/10 transition-colors"
+                  >
+                    {link.label}
+                    <ArrowUpRight className="w-3.5 h-3.5" />
+                  </Link>
+                ) : (
+                  <button 
+                    className="flex items-center gap-1 text-sm font-medium text-white/80 hover:text-white px-3 py-1.5 rounded-full hover:bg-white/10 transition-colors"
+                  >
+                    {link.label}
+                    {link.hasDropdown && (
+                      <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${openDropdown === link.id ? 'rotate-180' : ''}`} />
+                    )}
+                  </button>
+                )}
 
                 {/* Dropdown */}
                 <AnimatePresence>
@@ -175,59 +182,78 @@ const Navigation: React.FC = () => {
             className="fixed top-[72px] left-3 right-3 z-40 md:hidden bg-[#e8e0df] rounded-2xl shadow-xl overflow-hidden"
           >
             <nav className="flex flex-col py-4">
-              {navLinks.map((link, index) => (
+              {navLinks.map((link: any, index) => (
                 <div key={link.id}>
-                  <motion.button
-                    initial={{ opacity: 0, y: -10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.05 + index * 0.03, duration: 0.2 }}
-                    onClick={() => link.hasDropdown 
-                      ? setOpenDropdown(openDropdown === link.id ? null : link.id)
-                      : scrollToSection(link.id)
-                    }
-                    className="w-full flex items-center justify-between text-[#21191a] text-xl font-semibold py-4 px-6 text-left transition-colors hover:bg-black/5"
-                  >
-                    {link.label}
-                    {link.hasDropdown && (
-                      <ChevronDown className={`w-5 h-5 transition-transform duration-200 ${openDropdown === link.id ? 'rotate-180' : ''}`} />
-                    )}
-                  </motion.button>
-                  
-                  {/* Mobile Dropdown Items */}
-                  <AnimatePresence>
-                    {link.hasDropdown && openDropdown === link.id && (
-                      <motion.div
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: 'auto', opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.2 }}
-                        className="overflow-hidden mx-4 mb-2"
+                  {link.isDirectLink ? (
+                    <motion.div
+                      initial={{ opacity: 0, y: -10 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ delay: 0.05 + index * 0.03, duration: 0.2 }}
+                    >
+                      <Link
+                        to={link.linkTo}
+                        onClick={() => setIsMobileMenuOpen(false)}
+                        className="w-full flex items-center justify-between text-[#21191a] text-xl font-semibold py-4 px-6 text-left transition-colors hover:bg-black/5"
                       >
-                        <div className="bg-[#21191a] rounded-2xl py-4">
-                          {link.items?.map((item: any) => (
-                            <button
-                              key={item.id}
-                              onClick={() => {
-                                if (item.isLink) {
-                                  navigate(`/${item.id}`);
-                                  setIsMobileMenuOpen(false);
-                                  setOpenDropdown(null);
-                                } else {
-                                  scrollToSection(item.id);
-                                }
-                              }}
-                              className="w-full flex items-center justify-between text-left px-6 py-3 text-lg font-semibold text-white hover:bg-white/10 transition-colors"
-                            >
-                              {item.label}
-                              {item.isLink && (
-                                <ExternalLink className="w-5 h-5 text-white/60" />
-                              )}
-                            </button>
-                          ))}
-                        </div>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
+                        {link.label}
+                        <ArrowUpRight className="w-5 h-5" />
+                      </Link>
+                    </motion.div>
+                  ) : (
+                    <>
+                      <motion.button
+                        initial={{ opacity: 0, y: -10 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ delay: 0.05 + index * 0.03, duration: 0.2 }}
+                        onClick={() => link.hasDropdown 
+                          ? setOpenDropdown(openDropdown === link.id ? null : link.id)
+                          : scrollToSection(link.id)
+                        }
+                        className="w-full flex items-center justify-between text-[#21191a] text-xl font-semibold py-4 px-6 text-left transition-colors hover:bg-black/5"
+                      >
+                        {link.label}
+                        {link.hasDropdown && (
+                          <ChevronDown className={`w-5 h-5 transition-transform duration-200 ${openDropdown === link.id ? 'rotate-180' : ''}`} />
+                        )}
+                      </motion.button>
+                      
+                      {/* Mobile Dropdown Items */}
+                      <AnimatePresence>
+                        {link.hasDropdown && openDropdown === link.id && (
+                          <motion.div
+                            initial={{ height: 0, opacity: 0 }}
+                            animate={{ height: 'auto', opacity: 1 }}
+                            exit={{ height: 0, opacity: 0 }}
+                            transition={{ duration: 0.2 }}
+                            className="overflow-hidden mx-4 mb-2"
+                          >
+                            <div className="bg-[#21191a] rounded-2xl py-4">
+                              {link.items?.map((item: any) => (
+                                <button
+                                  key={item.id}
+                                  onClick={() => {
+                                    if (item.isLink) {
+                                      navigate(`/${item.id}`);
+                                      setIsMobileMenuOpen(false);
+                                      setOpenDropdown(null);
+                                    } else {
+                                      scrollToSection(item.id);
+                                    }
+                                  }}
+                                  className="w-full flex items-center justify-between text-left px-6 py-3 text-lg font-semibold text-white hover:bg-white/10 transition-colors"
+                                >
+                                  {item.label}
+                                  {item.isLink && (
+                                    <ExternalLink className="w-5 h-5 text-white/60" />
+                                  )}
+                                </button>
+                              ))}
+                            </div>
+                          </motion.div>
+                        )}
+                      </AnimatePresence>
+                    </>
+                  )}
                 </div>
               ))}
             </nav>
