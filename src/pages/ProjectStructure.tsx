@@ -4,9 +4,13 @@ import { ChevronDown, ChevronRight, Clock, User, LayoutGrid, BarChart3, FolderOp
 import Navigation from '@/components/Navigation';
 import GanttExcelView from '@/components/GanttExcelView';
 import DocumentsView from '@/components/DocumentsView';
+import { AnimatedTestimonials } from '@/components/ui/animated-testimonials';
 import { useLanguage } from '@/contexts/LanguageContext';
 import projektstrukturplan from '@/assets/projektstrukturplan.png';
 import netzplan from '@/assets/netzplan.png';
+import teamIlia from '@/assets/team-ilia.png';
+import teamTiago from '@/assets/team-tiago.png';
+import teamNiam from '@/assets/team-niam.png';
 
 interface TaskNode {
   id: string;
@@ -321,31 +325,31 @@ const ProjectStructure: React.FC = () => {
                 </div>
 
                 {/* Team */}
-                <div className="mt-8 bg-white rounded-2xl p-6 border border-border">
-                  <h3 className="text-lg font-semibold text-foreground mb-4">{t('structure.team')}</h3>
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                    {[
-                      { name: 'Tiago', role: 'Research & Integration', color: 'bg-[#84d6fb]' },
-                      { name: 'Ilia', role: 'Design & Testing', color: 'bg-[#c6eb87]' },
-                      { name: 'Niam', role: 'Development', color: 'bg-[#f5b8d0]' },
-                    ].map((member) => (
-                      <motion.div
-                        key={member.name}
-                        whileHover={{ scale: 1.02 }}
-                        className="bg-background rounded-xl p-4 border border-border"
-                      >
-                        <div className="flex items-center gap-3">
-                          <div className={`w-10 h-10 rounded-full ${member.color} flex items-center justify-center text-foreground font-bold`}>
-                            {member.name[0]}
-                          </div>
-                          <div>
-                            <div className="font-medium text-foreground">{member.name}</div>
-                            <div className="text-xs text-muted-foreground">{member.role}</div>
-                          </div>
-                        </div>
-                      </motion.div>
-                    ))}
-                  </div>
+                <div className="mt-8">
+                  <h3 className="text-2xl font-bold text-foreground mb-6 text-center">{t('structure.team')}</h3>
+                  <AnimatedTestimonials 
+                    testimonials={[
+                      {
+                        quote: "I dont really know what were building im just here for the Muettermilchglace",
+                        name: "Ilia Drovossekov",
+                        designation: "Digital Business Developer at Santis Training AG",
+                        src: teamIlia,
+                      },
+                      {
+                        quote: "We Came up with the Idea to get Apprenticeships the easy way. I made my Apprentice Pregnant",
+                        name: "Tiago Cevallos de Carvalho",
+                        designation: "Digital Business Developer at Swisscom (Schweiz) AG.",
+                        src: teamTiago,
+                      },
+                      {
+                        quote: "I want to stay anonymous pls dont ask me anything",
+                        name: "Niam Würth",
+                        designation: "Digital Business Developer at Yousty AG.",
+                        src: teamNiam,
+                      },
+                    ]} 
+                    autoplay={true} 
+                  />
                 </div>
               </motion.div>
             )}
