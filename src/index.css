@@ -11,6 +11,10 @@
     /* Brand Colors - CoW DAO Theme */
     --background: 321 44% 92%;
     --foreground: 220 13% 18%;
+
+    /* Footer */
+    --footer-bg: 0 0% 0%;
+    --footer-foreground: 325 37% 92%; /* ~ #f1e2ec */
     
     /* Primary Brand Colors */
     --primary: 220 13% 18%;
