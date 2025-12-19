@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ChevronDown, Menu, X, LayoutGrid } from 'lucide-react';
+import { ChevronDown, Menu, X, ExternalLink } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
 
 const Navigation: React.FC = () => {
@@ -58,10 +58,6 @@ const Navigation: React.FC = () => {
       {/* Floating navbar container */}
       <div className="fixed top-0 left-0 right-0 z-50 p-3 sm:p-4">
         <nav className="max-w-7xl mx-auto bg-[#21191a] rounded-full px-4 sm:px-6 py-2.5 flex items-center shadow-lg">
-          {/* Grid Icon */}
-          <button className="w-9 h-9 rounded-lg bg-white/10 flex items-center justify-center mr-3 hover:bg-white/20 transition-colors">
-            <LayoutGrid className="w-4 h-4 text-white/70" />
-          </button>
 
           {/* Logo */}
           <button 
@@ -168,74 +164,74 @@ const Navigation: React.FC = () => {
         </nav>
       </div>
 
-      {/* Mobile Menu Overlay */}
+      {/* Mobile Menu Dropdown */}
       <AnimatePresence>
         {isMobileMenuOpen && (
-          <>
-            {/* Backdrop */}
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.2 }}
-              className="fixed inset-0 bg-black/50 z-40 md:hidden"
-              onClick={() => setIsMobileMenuOpen(false)}
-            />
-
-            {/* Mobile Menu */}
-            <motion.div
-              initial={{ x: '100%' }}
-              animate={{ x: 0 }}
-              exit={{ x: '100%' }}
-              transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-              className="fixed top-0 right-0 bottom-0 w-[280px] bg-cow-dark z-40 md:hidden pt-20 px-4"
-            >
-              <nav className="flex flex-col gap-1">
-                {navLinks.map((link, index) => (
-                  <div key={link.id}>
-                    <motion.button
-                      initial={{ opacity: 0, x: 20 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      transition={{ delay: 0.1 + index * 0.05, duration: 0.3 }}
-                      onClick={() => link.hasDropdown 
-                        ? setOpenDropdown(openDropdown === link.id ? null : link.id)
-                        : scrollToSection(link.id)
-                      }
-                      className="w-full flex items-center justify-between text-white text-base font-medium py-3 px-4 rounded-lg text-left transition-colors hover:bg-white/10"
-                    >
-                      {link.label}
-                      {link.hasDropdown && (
-                        <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${openDropdown === link.id ? 'rotate-180' : ''}`} />
-                      )}
-                    </motion.button>
-                    
-                    {/* Mobile Dropdown Items */}
-                    <AnimatePresence>
-                      {link.hasDropdown && openDropdown === link.id && (
-                        <motion.div
-                          initial={{ height: 0, opacity: 0 }}
-                          animate={{ height: 'auto', opacity: 1 }}
-                          exit={{ height: 0, opacity: 0 }}
-                          transition={{ duration: 0.2 }}
-                          className="overflow-hidden"
-                        >
-                          {link.items?.map((item) => (
+          <motion.div
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -10 }}
+            transition={{ duration: 0.2 }}
+            className="fixed top-[72px] left-3 right-3 z-40 md:hidden bg-[#e8e0df] rounded-2xl shadow-xl overflow-hidden"
+          >
+            <nav className="flex flex-col py-4">
+              {navLinks.map((link, index) => (
+                <div key={link.id}>
+                  <motion.button
+                    initial={{ opacity: 0, y: -10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.05 + index * 0.03, duration: 0.2 }}
+                    onClick={() => link.hasDropdown 
+                      ? setOpenDropdown(openDropdown === link.id ? null : link.id)
+                      : scrollToSection(link.id)
+                    }
+                    className="w-full flex items-center justify-between text-[#21191a] text-xl font-semibold py-4 px-6 text-left transition-colors hover:bg-black/5"
+                  >
+                    {link.label}
+                    {link.hasDropdown && (
+                      <ChevronDown className={`w-5 h-5 transition-transform duration-200 ${openDropdown === link.id ? 'rotate-180' : ''}`} />
+                    )}
+                  </motion.button>
+                  
+                  {/* Mobile Dropdown Items */}
+                  <AnimatePresence>
+                    {link.hasDropdown && openDropdown === link.id && (
+                      <motion.div
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: 'auto', opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        transition={{ duration: 0.2 }}
+                        className="overflow-hidden mx-4 mb-2"
+                      >
+                        <div className="bg-[#21191a] rounded-2xl py-4">
+                          {link.items?.map((item: any) => (
                             <button
                               key={item.id}
-                              onClick={() => scrollToSection(item.id)}
-                              className="w-full text-left pl-8 pr-4 py-2 text-sm text-white/60 hover:text-white transition-colors"
+                              onClick={() => {
+                                if (item.isLink) {
+                                  navigate(`/${item.id}`);
+                                  setIsMobileMenuOpen(false);
+                                  setOpenDropdown(null);
+                                } else {
+                                  scrollToSection(item.id);
+                                }
+                              }}
+                              className="w-full flex items-center justify-between text-left px-6 py-3 text-lg font-semibold text-white hover:bg-white/10 transition-colors"
                             >
                               {item.label}
+                              {item.isLink && (
+                                <ExternalLink className="w-5 h-5 text-white/60" />
+                              )}
                             </button>
                           ))}
-                        </motion.div>
-                      )}
-                    </AnimatePresence>
-                  </div>
-                ))}
-              </nav>
-            </motion.div>
-          </>
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
+              ))}
+            </nav>
+          </motion.div>
         )}
       </AnimatePresence>
     </>
