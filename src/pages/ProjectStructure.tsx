@@ -4,6 +4,7 @@ import { ChevronDown, ChevronRight, Clock, User, LayoutGrid, BarChart3, FolderOp
 import Navigation from '@/components/Navigation';
 import GanttExcelView from '@/components/GanttExcelView';
 import DocumentsView from '@/components/DocumentsView';
+import { useLanguage } from '@/contexts/LanguageContext';
 import projektstrukturplan from '@/assets/projektstrukturplan.png';
 import netzplan from '@/assets/netzplan.png';
 
@@ -108,6 +109,7 @@ const projectData: TaskNode = {
 const TreeNode: React.FC<{ node: TaskNode; level: number }> = ({ node, level }) => {
   const [isExpanded, setIsExpanded] = useState(level < 2);
   const hasChildren = node.children && node.children.length > 0;
+  const { t } = useLanguage();
 
   return (
     <motion.div
@@ -148,7 +150,7 @@ const TreeNode: React.FC<{ node: TaskNode; level: number }> = ({ node, level }) 
                 {node.duration && (
                   <span className="flex items-center gap-1">
                     <Clock className="w-3 h-3" />
-                    {node.duration} Tage
+                    {node.duration} {t('structure.days')}
                   </span>
                 )}
                 {node.responsible && (
@@ -163,7 +165,7 @@ const TreeNode: React.FC<{ node: TaskNode; level: number }> = ({ node, level }) 
           
           {hasChildren && (
             <span className="text-xs bg-white/50 px-2 py-1 rounded-full text-muted-foreground">
-              {node.children?.length} Aufgaben
+              {node.children?.length} {t('structure.tasks')}
             </span>
           )}
         </div>
@@ -193,12 +195,13 @@ type TabType = 'structure' | 'netzplan' | 'gantt' | 'documents';
 const ProjectStructure: React.FC = () => {
   const [activeTab, setActiveTab] = useState<TabType>('structure');
   const [imageModal, setImageModal] = useState<string | null>(null);
+  const { t } = useLanguage();
 
   const tabs = [
-    { id: 'structure' as TabType, label: 'Projektstrukturplan', icon: LayoutGrid },
-    { id: 'netzplan' as TabType, label: 'Netzplan', icon: GitBranch },
-    { id: 'gantt' as TabType, label: 'Gantt-Diagramm', icon: BarChart3 },
-    { id: 'documents' as TabType, label: 'Dokumente', icon: FolderOpen },
+    { id: 'structure' as TabType, labelKey: 'tabs.structure', icon: LayoutGrid },
+    { id: 'netzplan' as TabType, labelKey: 'tabs.netzplan', icon: GitBranch },
+    { id: 'gantt' as TabType, labelKey: 'tabs.gantt', icon: BarChart3 },
+    { id: 'documents' as TabType, labelKey: 'tabs.documents', icon: FolderOpen },
   ];
 
   return (
@@ -224,10 +227,10 @@ const ProjectStructure: React.FC = () => {
           {/* Page Header */}
           <div className="text-center mb-10">
             <h1 className="text-4xl sm:text-5xl font-bold text-foreground mb-3">
-              Projektübersicht
+              {t('projectStructure.title')}
             </h1>
             <p className="text-lg text-muted-foreground">
-              JobMatch-App • Alle Projektunterlagen
+              {t('projectStructure.subtitle')}
             </p>
           </div>
 
@@ -249,7 +252,7 @@ const ProjectStructure: React.FC = () => {
                     `}
                   >
                     <Icon className="w-4 h-4" />
-                    <span className="hidden sm:inline">{tab.label}</span>
+                    <span className="hidden sm:inline">{t(tab.labelKey)}</span>
                   </button>
                 );
               })}
@@ -269,8 +272,8 @@ const ProjectStructure: React.FC = () => {
                 {/* Projektstrukturplan Image */}
                 <div className="bg-white rounded-2xl border border-border overflow-hidden mb-6">
                   <div className="p-4 border-b border-border bg-background">
-                    <h3 className="font-semibold text-foreground">Projektstrukturplan</h3>
-                    <p className="text-sm text-muted-foreground">Klicken zum Vergrößern</p>
+                    <h3 className="font-semibold text-foreground">{t('structure.title')}</h3>
+                    <p className="text-sm text-muted-foreground">{t('structure.clickToEnlarge')}</p>
                   </div>
                   <div 
                     className="p-4 cursor-pointer hover:bg-gray-50 transition-colors"
@@ -291,23 +294,23 @@ const ProjectStructure: React.FC = () => {
 
                 {/* Legend */}
                 <div className="bg-white rounded-2xl p-4 mb-6 border border-border">
-                  <h3 className="text-sm font-semibold text-foreground mb-3">Legende (Kategorien)</h3>
+                  <h3 className="text-sm font-semibold text-foreground mb-3">{t('structure.legend')}</h3>
                   <div className="flex flex-wrap gap-4 text-sm">
                     <div className="flex items-center gap-2">
                       <div className="w-4 h-4 rounded bg-blue-100 border-2 border-blue-400" />
-                      <span className="text-muted-foreground">Datenbank</span>
+                      <span className="text-muted-foreground">{t('structure.database')}</span>
                     </div>
                     <div className="flex items-center gap-2">
                       <div className="w-4 h-4 rounded bg-green-100 border-2 border-green-400" />
-                      <span className="text-muted-foreground">Backend</span>
+                      <span className="text-muted-foreground">{t('structure.backend')}</span>
                     </div>
                     <div className="flex items-center gap-2">
                       <div className="w-4 h-4 rounded bg-orange-100 border-2 border-orange-400" />
-                      <span className="text-muted-foreground">Datensammlung</span>
+                      <span className="text-muted-foreground">{t('structure.dataCollection')}</span>
                     </div>
                     <div className="flex items-center gap-2">
                       <div className="w-4 h-4 rounded bg-purple-100 border-2 border-purple-400" />
-                      <span className="text-muted-foreground">UI/Design</span>
+                      <span className="text-muted-foreground">{t('structure.uiDesign')}</span>
                     </div>
                   </div>
                 </div>
@@ -319,7 +322,7 @@ const ProjectStructure: React.FC = () => {
 
                 {/* Team */}
                 <div className="mt-8 bg-white rounded-2xl p-6 border border-border">
-                  <h3 className="text-lg font-semibold text-foreground mb-4">Team</h3>
+                  <h3 className="text-lg font-semibold text-foreground mb-4">{t('structure.team')}</h3>
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                     {[
                       { name: 'Tiago', role: 'Research & Integration', color: 'bg-[#84d6fb]' },
@@ -357,8 +360,8 @@ const ProjectStructure: React.FC = () => {
               >
                 <div className="bg-white rounded-2xl border border-border overflow-hidden">
                   <div className="p-4 border-b border-border bg-background">
-                    <h3 className="font-semibold text-foreground">Netzplan</h3>
-                    <p className="text-sm text-muted-foreground">Klicken zum Vergrößern</p>
+                    <h3 className="font-semibold text-foreground">{t('netzplan.title')}</h3>
+                    <p className="text-sm text-muted-foreground">{t('netzplan.clickToEnlarge')}</p>
                   </div>
                   <div 
                     className="p-4 cursor-pointer hover:bg-gray-50 transition-colors"
