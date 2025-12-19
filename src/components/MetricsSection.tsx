@@ -1,4 +1,7 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
+import { FileText } from 'lucide-react';
+import { Button } from '@/components/ui/button';
 import protocolWorkflow from '@/assets/protocol-workflow.png';
 import { ScrollReveal } from '@/components/ui/scroll-reveal';
 import { useLanguage } from '@/contexts/LanguageContext';
@@ -28,6 +31,15 @@ const MetricsSection: React.FC = () => {
                     alt="How JobMatch works" 
                     className="w-full"
                   />
+                </div>
+
+                <div className="flex justify-center mt-8">
+                  <Link to="/project-structure">
+                    <Button variant="outline" className="gap-2 border-gray-200 hover:bg-gray-100 text-gray-700">
+                      <FileText className="w-4 h-4" />
+                      View Our Documentation
+                    </Button>
+                  </Link>
                 </div>
 
               </div>
