@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { MultiStepLoader } from '@/components/ui/multi-step-loader';
 import { IconSquareRoundedX } from '@tabler/icons-react';
@@ -8,6 +9,7 @@ import { useLanguage } from '@/contexts/LanguageContext';
 const ProductsSection: React.FC = () => {
   const [loading, setLoading] = useState(false);
   const { t } = useLanguage();
+  const navigate = useNavigate();
 
   const loadingStates = [
     { text: t('loading.settingUp') },
@@ -44,7 +46,7 @@ const ProductsSection: React.FC = () => {
       titleKey: "products.instantApply",
       descriptionKey: "products.instantApplyDesc",
       buttonLabelKey: "products.seeHow",
-      action: scrollToFeatures,
+      action: () => navigate('/instant-apply'),
       bgColor: "#84d6fb",
       textColor: "#102e75",
       buttonBg: "#102e75",
