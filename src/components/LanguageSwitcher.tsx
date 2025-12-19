@@ -6,23 +6,31 @@ const LanguageSwitcher: React.FC = () => {
   const { language, setLanguage } = useLanguage();
 
   return (
-    <div className="flex items-center gap-1 bg-muted/50 rounded-full p-1">
+    <div className="flex items-center gap-0.5 bg-white/10 rounded-full p-0.5">
       <button
-        onClick={() => setLanguage('de')}
-        className={`px-2 py-1 text-xs font-medium rounded-full transition-colors ${
+        type="button"
+        onClick={(e) => {
+          e.stopPropagation();
+          setLanguage('de');
+        }}
+        className={`px-3 py-1.5 text-xs font-medium rounded-full transition-colors cursor-pointer select-none ${
           language === 'de'
-            ? 'bg-primary text-primary-foreground'
-            : 'text-muted-foreground hover:text-foreground'
+            ? 'bg-white text-black'
+            : 'text-white/70 hover:text-white'
         }`}
       >
         DE
       </button>
       <button
-        onClick={() => setLanguage('en')}
-        className={`px-2 py-1 text-xs font-medium rounded-full transition-colors ${
+        type="button"
+        onClick={(e) => {
+          e.stopPropagation();
+          setLanguage('en');
+        }}
+        className={`px-3 py-1.5 text-xs font-medium rounded-full transition-colors cursor-pointer select-none ${
           language === 'en'
-            ? 'bg-primary text-primary-foreground'
-            : 'text-muted-foreground hover:text-foreground'
+            ? 'bg-white text-black'
+            : 'text-white/70 hover:text-white'
         }`}
       >
         EN
