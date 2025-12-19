@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ChevronDown, ChevronRight, Clock, User, LayoutGrid, BarChart3, FolderOpen } from 'lucide-react';
+import { ChevronDown, ChevronRight, Clock, User, LayoutGrid, BarChart3, FolderOpen, ZoomIn, X } from 'lucide-react';
 import Navigation from '@/components/Navigation';
 import GanttExcelView from '@/components/GanttExcelView';
 import DocumentsView from '@/components/DocumentsView';
+import projektstrukturplan from '@/assets/projektstrukturplan.png';
 
 interface TaskNode {
   id: string;
@@ -190,6 +191,7 @@ type TabType = 'structure' | 'gantt' | 'documents';
 
 const ProjectStructure: React.FC = () => {
   const [activeTab, setActiveTab] = useState<TabType>('structure');
+  const [imageModal, setImageModal] = useState<string | null>(null);
 
   const tabs = [
     { id: 'structure' as TabType, label: 'Projektstrukturplan', icon: LayoutGrid },
@@ -262,6 +264,29 @@ const ProjectStructure: React.FC = () => {
                 exit={{ opacity: 0, y: -20 }}
                 transition={{ duration: 0.2 }}
               >
+                {/* Projektstrukturplan Image */}
+                <div className="bg-white rounded-2xl border border-border overflow-hidden mb-6">
+                  <div className="p-4 border-b border-border bg-background">
+                    <h3 className="font-semibold text-foreground">Projektstrukturplan</h3>
+                    <p className="text-sm text-muted-foreground">Klicken zum Vergrößern</p>
+                  </div>
+                  <div 
+                    className="p-4 cursor-pointer hover:bg-gray-50 transition-colors"
+                    onClick={() => setImageModal(projektstrukturplan)}
+                  >
+                    <div className="relative group">
+                      <img 
+                        src={projektstrukturplan} 
+                        alt="Projektstrukturplan" 
+                        className="w-full max-w-4xl mx-auto rounded-lg shadow-md"
+                      />
+                      <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors rounded-lg flex items-center justify-center">
+                        <ZoomIn className="w-12 h-12 text-white opacity-0 group-hover:opacity-100 transition-opacity drop-shadow-lg" />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
                 {/* Legend */}
                 <div className="bg-white rounded-2xl p-4 mb-6 border border-border">
                   <h3 className="text-sm font-semibold text-foreground mb-3">Legende (Kategorien)</h3>
@@ -346,6 +371,26 @@ const ProjectStructure: React.FC = () => {
           </AnimatePresence>
         </div>
       </div>
+      {/* Image Modal */}
+      {imageModal && (
+        <div 
+          className="fixed inset-0 bg-black/80 z-50 flex items-center justify-center p-4"
+          onClick={() => setImageModal(null)}
+        >
+          <button 
+            className="absolute top-4 right-4 text-white hover:text-gray-300 transition-colors"
+            onClick={() => setImageModal(null)}
+          >
+            <X className="w-8 h-8" />
+          </button>
+          <img 
+            src={imageModal} 
+            alt="Projektstrukturplan" 
+            className="max-w-full max-h-[90vh] object-contain rounded-lg"
+            onClick={(e) => e.stopPropagation()}
+          />
+        </div>
+      )}
     </div>
   );
 };
