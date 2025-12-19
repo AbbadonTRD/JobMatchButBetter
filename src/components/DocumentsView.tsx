@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { FileText, Download, Image, FileSpreadsheet, File, ExternalLink, X, ZoomIn } from 'lucide-react';
+import { useLanguage } from '@/contexts/LanguageContext';
 import projektstrukturplan from '@/assets/projektstrukturplan.png';
 
 interface Document {
@@ -8,7 +9,7 @@ interface Document {
   name: string;
   type: 'pdf' | 'xlsx' | 'png' | 'vsdx';
   path: string;
-  description: string;
+  descriptionKey: string;
 }
 
 const documents: Document[] = [
@@ -17,35 +18,35 @@ const documents: Document[] = [
     name: 'Projektstrukturplan.png',
     type: 'png',
     path: projektstrukturplan,
-    description: 'Visuelle Darstellung der Projektstruktur',
+    descriptionKey: 'documents.structurePlanDesc',
   },
   {
     id: '2',
     name: 'Projketstatusbericht.pdf',
     type: 'pdf',
     path: '/documents/Projketstatusbericht.pdf',
-    description: 'Aktueller Projektstatusbericht',
+    descriptionKey: 'documents.statusReportDesc',
   },
   {
     id: '3',
     name: 'Gant.xlsx',
     type: 'xlsx',
     path: '/documents/Gant.xlsx',
-    description: 'Gantt-Diagramm als Excel-Datei',
+    descriptionKey: 'documents.ganttChartDesc',
   },
   {
     id: '4',
     name: 'Vorgangsliste_Arbeitspakete.xlsx',
     type: 'xlsx',
     path: '/documents/Vorgangsliste_Arbeitspakete.xlsx',
-    description: 'Liste aller Arbeitspakete',
+    descriptionKey: 'documents.taskListDesc',
   },
   {
     id: '5',
     name: 'Piana_Netzplan_1.vsdx',
     type: 'vsdx',
     path: '/documents/Piana_Netzplan_1.vsdx',
-    description: 'Netzplan als Visio-Datei',
+    descriptionKey: 'documents.networkPlanDesc',
   },
 ];
 
@@ -67,6 +68,7 @@ const getFileIcon = (type: string) => {
 const DocumentsView: React.FC = () => {
   const [imageModal, setImageModal] = useState<string | null>(null);
   const [pdfModal, setPdfModal] = useState<string | null>(null);
+  const { t } = useLanguage();
 
   return (
     <motion.div
@@ -77,8 +79,8 @@ const DocumentsView: React.FC = () => {
       {/* Document List */}
       <div className="bg-white rounded-2xl border border-border overflow-hidden">
         <div className="p-4 border-b border-border bg-background">
-          <h3 className="font-semibold text-foreground">Alle Projektdokumente</h3>
-          <p className="text-sm text-muted-foreground">Klicken zum Herunterladen oder Anzeigen</p>
+          <h3 className="font-semibold text-foreground">{t('documents.title')}</h3>
+          <p className="text-sm text-muted-foreground">{t('documents.subtitle')}</p>
         </div>
         <div className="divide-y">
           {documents.map((doc, idx) => (
@@ -93,7 +95,7 @@ const DocumentsView: React.FC = () => {
                 {getFileIcon(doc.type)}
                 <div className="flex-1">
                   <h4 className="font-medium text-foreground">{doc.name}</h4>
-                  <p className="text-sm text-muted-foreground">{doc.description}</p>
+                  <p className="text-sm text-muted-foreground">{t(doc.descriptionKey)}</p>
                 </div>
                 <div className="flex items-center gap-2">
                   {doc.type === 'pdf' && (
@@ -102,7 +104,7 @@ const DocumentsView: React.FC = () => {
                       className="px-3 py-1.5 text-sm bg-blue-100 text-blue-700 rounded-lg hover:bg-blue-200 transition-colors flex items-center gap-1"
                     >
                       <ExternalLink className="w-4 h-4" />
-                      Anzeigen
+                      {t('documents.view')}
                     </button>
                   )}
                   {doc.type === 'png' && (
@@ -111,7 +113,7 @@ const DocumentsView: React.FC = () => {
                       className="px-3 py-1.5 text-sm bg-blue-100 text-blue-700 rounded-lg hover:bg-blue-200 transition-colors flex items-center gap-1"
                     >
                       <ZoomIn className="w-4 h-4" />
-                      Vergrößern
+                      {t('documents.enlarge')}
                     </button>
                   )}
                   <a
@@ -121,7 +123,7 @@ const DocumentsView: React.FC = () => {
                     className="px-3 py-1.5 text-sm bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 transition-colors flex items-center gap-1"
                   >
                     <Download className="w-4 h-4" />
-                    Download
+                    {t('documents.download')}
                   </a>
                 </div>
               </div>

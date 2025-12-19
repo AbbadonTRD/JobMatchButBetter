@@ -1,5 +1,6 @@
 import React, { useState, useCallback, useRef } from 'react';
 import { motion } from 'framer-motion';
+import { useLanguage } from '@/contexts/LanguageContext';
 
 interface GanttTask {
   id: string;
@@ -97,6 +98,7 @@ interface ColumnWidths {
 }
 
 const GanttExcelView: React.FC = () => {
+  const { t } = useLanguage();
   const [columnWidths, setColumnWidths] = useState<ColumnWidths>({
     name: 280,
     responsible: 70,
@@ -199,9 +201,9 @@ const GanttExcelView: React.FC = () => {
           download 
           className="text-sm text-white/90 hover:text-white hover:underline flex items-center gap-1"
         >
-          ↓ Excel herunterladen
+          ↓ {t('gantt.downloadExcel')}
         </a>
-        <span>Gantt-Diagramm</span>
+        <span>{t('gantt.title')}</span>
         <div className="w-[140px]"></div>
       </div>
       
@@ -221,7 +223,7 @@ const GanttExcelView: React.FC = () => {
         </span>
         <span className="flex items-center gap-2">
           <span className="text-yellow-400">◆</span>
-          Meilenstein
+          {t('gantt.milestone')}
         </span>
       </div>
 
@@ -235,35 +237,35 @@ const GanttExcelView: React.FC = () => {
                 className="sticky left-0 z-20 bg-[#4472C4] border border-blue-300 px-2 py-1 text-left relative"
                 style={{ width: columnWidths.name, minWidth: columnWidths.name, left: stickyPositions.name }}
               >
-                Arbeitspaket / Meilensteine
+                {t('gantt.workPackage')}
                 <ResizeHandle column="name" />
               </th>
               <th 
                 className="sticky z-20 bg-[#4472C4] border border-blue-300 px-2 py-1 relative"
                 style={{ width: columnWidths.responsible, minWidth: columnWidths.responsible, left: stickyPositions.responsible }}
               >
-                Zuständig
+                {t('gantt.responsible')}
                 <ResizeHandle column="responsible" />
               </th>
               <th 
                 className="sticky z-20 bg-[#4472C4] border border-blue-300 px-2 py-1 relative"
                 style={{ width: columnWidths.progress, minWidth: columnWidths.progress, left: stickyPositions.progress }}
               >
-                Fortschritt
+                {t('gantt.progress')}
                 <ResizeHandle column="progress" />
               </th>
               <th 
                 className="sticky z-20 bg-[#4472C4] border border-blue-300 px-2 py-1 relative"
                 style={{ width: columnWidths.start, minWidth: columnWidths.start, left: stickyPositions.start }}
               >
-                Start
+                {t('gantt.start')}
                 <ResizeHandle column="start" />
               </th>
               <th 
                 className="sticky z-20 bg-[#4472C4] border border-blue-300 px-2 py-1 relative"
                 style={{ width: columnWidths.end, minWidth: columnWidths.end, left: stickyPositions.end }}
               >
-                Enddatum
+                {t('gantt.endDate')}
                 <ResizeHandle column="end" />
               </th>
               {weekHeaders.map((week, idx) => (
@@ -396,7 +398,7 @@ const GanttExcelView: React.FC = () => {
       
       {/* Resize Hint */}
       <div className="p-2 bg-gray-50 border-t text-center">
-        <span className="text-xs text-gray-500">Spalten- und Zeilenränder ziehen zum Anpassen</span>
+        <span className="text-xs text-gray-500">{t('gantt.resizeHint')}</span>
       </div>
     </motion.div>
   );
