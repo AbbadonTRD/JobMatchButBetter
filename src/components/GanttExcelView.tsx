@@ -1,242 +1,322 @@
-import React from 'react';
-import { motion } from 'framer-motion';
+import React, { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { Download, Calendar, User, CheckCircle2, Circle, Clock, ChevronDown, ChevronUp } from 'lucide-react';
 
 interface GanttTask {
   id: string;
   name: string;
   responsible: string;
-  progress: string;
+  progress: number;
   start: string;
   end: string;
   startCol: number;
   endCol: number;
   isMilestone?: boolean;
+  category?: string;
 }
 
-// Data extracted from the Excel file
 const ganttTasks: GanttTask[] = [
-  { id: '1', name: 'Verschiedene Datenbanksysteme recherchieren', responsible: 'Tiago', progress: '100%', start: '11/1/25', end: '11/3/25', startCol: 5, endCol: 7 },
-  { id: '2', name: 'Antrag erstellen und der Geschäftsleitung pitchen', responsible: 'Ilia', progress: '90%', start: '11/1/25', end: '11/7/25', startCol: 5, endCol: 11 },
-  { id: 'M1', name: 'Antrag durch GL genehmigt', responsible: '', progress: '', start: '11/8/25', end: '11/8/25', startCol: 12, endCol: 12, isMilestone: true },
-  { id: '3', name: 'Datenbank lokal aufsetzen und konfigurieren', responsible: 'Niam', progress: '85%', start: '11/10/25', end: '11/14/25', startCol: 14, endCol: 18 },
-  { id: '4', name: 'Fragebogen erstellen', responsible: 'Ilia', progress: '100%', start: '11/15/25', end: '11/18/25', startCol: 19, endCol: 22 },
-  { id: '5', name: 'Fragebogen versenden und Rücklauf abwarten', responsible: 'Tiago', progress: '100%', start: '11/17/25', end: '11/23/25', startCol: 21, endCol: 27 },
-  { id: '6', name: 'Daten auswerten und eintragen', responsible: 'Niam', progress: '60%', start: '11/22/25', end: '11/25/25', startCol: 26, endCol: 29 },
-  { id: '7', name: 'Grundlogik programmieren', responsible: 'Niam', progress: '30%', start: '11/24/25', end: '12/5/25', startCol: 28, endCol: 39 },
-  { id: '8', name: 'Prototyp erstellen', responsible: 'Niam', progress: '0%', start: '12/6/25', end: '12/15/25', startCol: 40, endCol: 49 },
-  { id: 'M2', name: 'Prototyp erstellt', responsible: '', progress: '', start: '12/15/25', end: '12/15/25', startCol: 49, endCol: 49, isMilestone: true },
-  { id: '9', name: 'Prototyp testen', responsible: 'Tiago', progress: '0%', start: '12/16/25', end: '12/20/25', startCol: 50, endCol: 54 },
-  { id: '10', name: 'Feedback erstellen und geben', responsible: 'Ilia', progress: '0%', start: '12/18/25', end: '12/19/25', startCol: 52, endCol: 53 },
-  { id: '11', name: 'Testing Feedback umsetzen', responsible: 'Niam', progress: '0%', start: '12/20/25', end: '12/25/25', startCol: 54, endCol: 59 },
-  { id: '12', name: 'Code reviewen', responsible: 'Tiago', progress: '0%', start: '12/26/25', end: '12/28/25', startCol: 60, endCol: 62 },
-  { id: 'M3', name: 'Matching-Logik abgeschlossen', responsible: '', progress: '', start: '12/28/25', end: '12/28/25', startCol: 62, endCol: 62, isMilestone: true },
-  { id: '13', name: 'Ideensammlung für Designideen', responsible: 'Ilia', progress: '0%', start: '12/29/25', end: '12/31/25', startCol: 63, endCol: 65 },
-  { id: '14', name: 'Grobkonzept erstellen', responsible: 'Ilia', progress: '0%', start: '1/1/26', end: '1/5/26', startCol: 66, endCol: 70 },
-  { id: '15', name: 'User-Testing durchführen', responsible: 'Ilia', progress: '0%', start: '1/3/26', end: '1/8/26', startCol: 68, endCol: 73 },
-  { id: '16', name: 'Mit Backend-Team absprechen', responsible: 'Tiago', progress: '0%', start: '1/6/26', end: '1/8/26', startCol: 71, endCol: 73 },
-  { id: '17', name: 'Integrationen mit Backend herstellen', responsible: 'Tiago', progress: '0%', start: '1/9/26', end: '1/20/26', startCol: 74, endCol: 85 },
-  { id: '18', name: 'UI umsetzen', responsible: 'Niam', progress: '0%', start: '1/9/26', end: '1/20/26', startCol: 74, endCol: 85 },
-  { id: 'M4', name: 'Projektende', responsible: '', progress: '', start: '1/20/26', end: '1/20/26', startCol: 85, endCol: 85, isMilestone: true },
+  { id: '1', name: 'Verschiedene Datenbanksysteme recherchieren', responsible: 'Tiago', progress: 100, start: '1. Nov', end: '3. Nov', startCol: 5, endCol: 7, category: 'Datenbank' },
+  { id: '2', name: 'Antrag erstellen und der Geschäftsleitung pitchen', responsible: 'Ilia', progress: 90, start: '1. Nov', end: '7. Nov', startCol: 5, endCol: 11, category: 'Datenbank' },
+  { id: 'M1', name: 'Antrag durch GL genehmigt', responsible: '', progress: 100, start: '8. Nov', end: '8. Nov', startCol: 12, endCol: 12, isMilestone: true },
+  { id: '3', name: 'Datenbank lokal aufsetzen und konfigurieren', responsible: 'Niam', progress: 85, start: '10. Nov', end: '14. Nov', startCol: 14, endCol: 18, category: 'Datenbank' },
+  { id: '4', name: 'Fragebogen erstellen', responsible: 'Ilia', progress: 100, start: '15. Nov', end: '18. Nov', startCol: 19, endCol: 22, category: 'Datensammlung' },
+  { id: '5', name: 'Fragebogen versenden und Rücklauf abwarten', responsible: 'Tiago', progress: 100, start: '17. Nov', end: '23. Nov', startCol: 21, endCol: 27, category: 'Datensammlung' },
+  { id: '6', name: 'Daten auswerten und eintragen', responsible: 'Niam', progress: 60, start: '22. Nov', end: '25. Nov', startCol: 26, endCol: 29, category: 'Datensammlung' },
+  { id: '7', name: 'Grundlogik programmieren', responsible: 'Niam', progress: 30, start: '24. Nov', end: '5. Dez', startCol: 28, endCol: 39, category: 'Backend' },
+  { id: '8', name: 'Prototyp erstellen', responsible: 'Niam', progress: 0, start: '6. Dez', end: '15. Dez', startCol: 40, endCol: 49, category: 'Backend' },
+  { id: 'M2', name: 'Prototyp erstellt', responsible: '', progress: 0, start: '15. Dez', end: '15. Dez', startCol: 49, endCol: 49, isMilestone: true },
+  { id: '9', name: 'Prototyp testen', responsible: 'Tiago', progress: 0, start: '16. Dez', end: '20. Dez', startCol: 50, endCol: 54, category: 'Testing' },
+  { id: '10', name: 'Feedback erstellen und geben', responsible: 'Ilia', progress: 0, start: '18. Dez', end: '19. Dez', startCol: 52, endCol: 53, category: 'Testing' },
+  { id: '11', name: 'Testing Feedback umsetzen', responsible: 'Niam', progress: 0, start: '20. Dez', end: '25. Dez', startCol: 54, endCol: 59, category: 'Backend' },
+  { id: '12', name: 'Code reviewen', responsible: 'Tiago', progress: 0, start: '26. Dez', end: '28. Dez', startCol: 60, endCol: 62, category: 'Testing' },
+  { id: 'M3', name: 'Matching-Logik abgeschlossen', responsible: '', progress: 0, start: '28. Dez', end: '28. Dez', startCol: 62, endCol: 62, isMilestone: true },
+  { id: '13', name: 'Ideensammlung für Designideen', responsible: 'Ilia', progress: 0, start: '29. Dez', end: '31. Dez', startCol: 63, endCol: 65, category: 'UI/Design' },
+  { id: '14', name: 'Grobkonzept erstellen', responsible: 'Ilia', progress: 0, start: '1. Jan', end: '5. Jan', startCol: 66, endCol: 70, category: 'UI/Design' },
+  { id: '15', name: 'User-Testing durchführen', responsible: 'Ilia', progress: 0, start: '3. Jan', end: '8. Jan', startCol: 68, endCol: 73, category: 'UI/Design' },
+  { id: '16', name: 'Mit Backend-Team absprechen', responsible: 'Tiago', progress: 0, start: '6. Jan', end: '8. Jan', startCol: 71, endCol: 73, category: 'UI/Design' },
+  { id: '17', name: 'Integrationen mit Backend herstellen', responsible: 'Tiago', progress: 0, start: '9. Jan', end: '20. Jan', startCol: 74, endCol: 85, category: 'UI/Design' },
+  { id: '18', name: 'UI umsetzen', responsible: 'Niam', progress: 0, start: '9. Jan', end: '20. Jan', startCol: 74, endCol: 85, category: 'UI/Design' },
+  { id: 'M4', name: 'Projektende', responsible: '', progress: 0, start: '20. Jan', end: '20. Jan', startCol: 85, endCol: 85, isMilestone: true },
 ];
 
-// Generate date columns (Oct 27, 2025 to Feb 15, 2026)
-const generateDateColumns = () => {
-  const columns: { date: Date; dayNum: number; weekStart?: string }[] = [];
-  const startDate = new Date(2025, 9, 27); // Oct 27, 2025
-  const endDate = new Date(2026, 1, 15); // Feb 15, 2026
-  
-  let currentDate = new Date(startDate);
-  while (currentDate <= endDate) {
-    const isMonday = currentDate.getDay() === 1;
-    columns.push({
-      date: new Date(currentDate),
-      dayNum: currentDate.getDate(),
-      weekStart: isMonday ? `${currentDate.getMonth() + 1}/${currentDate.getDate()}/${String(currentDate.getFullYear()).slice(-2)}` : undefined,
-    });
-    currentDate.setDate(currentDate.getDate() + 1);
-  }
-  return columns;
+const teamMembers = {
+  Tiago: { color: 'bg-[#84d6fb]', textColor: 'text-[#1a5f7a]', border: 'border-[#84d6fb]' },
+  Ilia: { color: 'bg-[#c6eb87]', textColor: 'text-[#3d5a1e]', border: 'border-[#c6eb87]' },
+  Niam: { color: 'bg-[#f5b8d0]', textColor: 'text-[#8b3a5c]', border: 'border-[#f5b8d0]' },
 };
-
-const dateColumns = generateDateColumns();
-
-// Group columns by week for header
-const getWeekHeaders = () => {
-  const weeks: { label: string; colSpan: number }[] = [];
-  let currentWeek = '';
-  let currentSpan = 0;
-  
-  dateColumns.forEach((col, idx) => {
-    if (col.weekStart) {
-      if (currentWeek) {
-        weeks.push({ label: currentWeek, colSpan: currentSpan });
-      }
-      currentWeek = col.weekStart;
-      currentSpan = 1;
-    } else {
-      currentSpan++;
-    }
-    
-    if (idx === dateColumns.length - 1) {
-      weeks.push({ label: currentWeek, colSpan: currentSpan });
-    }
-  });
-  
-  return weeks;
-};
-
-const weekHeaders = getWeekHeaders();
 
 const GanttExcelView: React.FC = () => {
-  const getResponsibleColor = (responsible: string) => {
-    switch (responsible) {
-      case 'Tiago': return 'bg-blue-500';
-      case 'Ilia': return 'bg-purple-500';
-      case 'Niam': return 'bg-green-500';
-      default: return 'bg-gray-400';
-    }
+  const [expandedTask, setExpandedTask] = useState<string | null>(null);
+  const [filter, setFilter] = useState<string>('all');
+
+  const filteredTasks = filter === 'all' 
+    ? ganttTasks 
+    : ganttTasks.filter(t => t.responsible === filter || t.isMilestone);
+
+  const getProgressColor = (progress: number) => {
+    if (progress === 100) return 'bg-green-500';
+    if (progress >= 75) return 'bg-emerald-400';
+    if (progress >= 50) return 'bg-amber-400';
+    if (progress > 0) return 'bg-orange-400';
+    return 'bg-gray-200';
+  };
+
+  const getTeamStyle = (responsible: string) => {
+    return teamMembers[responsible as keyof typeof teamMembers] || { color: 'bg-gray-300', textColor: 'text-gray-600', border: 'border-gray-300' };
   };
 
   return (
     <motion.div
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
-      className="bg-white rounded-2xl border border-border overflow-hidden"
+      className="space-y-4"
     >
-      {/* Title */}
-      <div className="bg-[#4472C4] text-white p-3 text-center font-bold text-lg flex items-center justify-between">
-        <span></span>
-        <span>Gantt-Diagramm</span>
-        <a 
-          href="/documents/Gant.xlsx" 
-          download 
-          className="text-sm text-white/90 hover:text-white hover:underline flex items-center gap-1"
-        >
-          📥 Excel herunterladen
-        </a>
-      </div>
-      
-      {/* Team Legend */}
-      <div className="bg-[#4472C4] text-white p-2 flex items-center justify-center gap-6 text-sm border-t border-blue-400">
-        <span className="flex items-center gap-2">
-          <span className="w-3 h-3 rounded-full bg-blue-300"></span>
-          Tiago
-        </span>
-        <span className="flex items-center gap-2">
-          <span className="w-3 h-3 rounded-full bg-purple-400"></span>
-          Ilia
-        </span>
-        <span className="flex items-center gap-2">
-          <span className="w-3 h-3 rounded-full bg-green-400"></span>
-          Niam
-        </span>
-        <span className="flex items-center gap-2">
-          <span className="text-yellow-400">◆</span>
-          Meilenstein
-        </span>
+      {/* Header Card */}
+      <div className="bg-white rounded-2xl border border-border p-4">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div>
+            <h2 className="text-xl font-bold text-foreground">Gantt-Diagramm</h2>
+            <p className="text-sm text-muted-foreground">Projektplanung Nov 2025 – Jan 2026</p>
+          </div>
+          <div className="flex items-center gap-3">
+            <a 
+              href="/documents/Gant.xlsx" 
+              download 
+              className="inline-flex items-center gap-2 px-4 py-2 bg-[#21191a] text-white rounded-full text-sm font-medium hover:bg-[#21191a]/90 transition-colors"
+            >
+              <Download className="w-4 h-4" />
+              Excel herunterladen
+            </a>
+          </div>
+        </div>
+
+        {/* Team Filter */}
+        <div className="mt-4 flex flex-wrap items-center gap-2">
+          <span className="text-sm text-muted-foreground mr-2">Filter:</span>
+          <button
+            onClick={() => setFilter('all')}
+            className={`px-3 py-1.5 rounded-full text-sm font-medium transition-all ${
+              filter === 'all' 
+                ? 'bg-[#21191a] text-white' 
+                : 'bg-gray-100 text-muted-foreground hover:bg-gray-200'
+            }`}
+          >
+            Alle
+          </button>
+          {Object.entries(teamMembers).map(([name, style]) => (
+            <button
+              key={name}
+              onClick={() => setFilter(name)}
+              className={`px-3 py-1.5 rounded-full text-sm font-medium transition-all flex items-center gap-2 ${
+                filter === name 
+                  ? `${style.color} ${style.textColor}` 
+                  : 'bg-gray-100 text-muted-foreground hover:bg-gray-200'
+              }`}
+            >
+              <span className={`w-2 h-2 rounded-full ${style.color}`}></span>
+              {name}
+            </button>
+          ))}
+        </div>
       </div>
 
-      {/* Scrollable Table */}
-      <div className="overflow-x-auto">
-        <table className="w-max min-w-full border-collapse text-xs">
-          {/* Week Headers */}
-          <thead>
-            <tr className="bg-[#4472C4] text-white">
-              <th className="sticky left-0 z-20 bg-[#4472C4] border border-blue-300 px-2 py-1 min-w-[280px] text-left">Arbeitspaket / Meilensteine</th>
-              <th className="sticky left-[280px] z-20 bg-[#4472C4] border border-blue-300 px-2 py-1 min-w-[70px]">Zuständig</th>
-              <th className="sticky left-[350px] z-20 bg-[#4472C4] border border-blue-300 px-2 py-1 min-w-[60px]">Fortschritt</th>
-              <th className="sticky left-[410px] z-20 bg-[#4472C4] border border-blue-300 px-2 py-1 min-w-[70px]">Start</th>
-              <th className="sticky left-[480px] z-20 bg-[#4472C4] border border-blue-300 px-2 py-1 min-w-[70px]">Enddatum</th>
-              {weekHeaders.map((week, idx) => (
-                <th 
-                  key={idx} 
-                  colSpan={week.colSpan} 
-                  className="border border-blue-300 px-1 py-1 text-center whitespace-nowrap"
+      {/* Tasks List */}
+      <div className="bg-white rounded-2xl border border-border overflow-hidden">
+        <div className="divide-y divide-border">
+          {filteredTasks.map((task, idx) => {
+            const isExpanded = expandedTask === task.id;
+            const teamStyle = getTeamStyle(task.responsible);
+            
+            if (task.isMilestone) {
+              return (
+                <motion.div
+                  key={task.id}
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: idx * 0.02 }}
+                  className="px-4 py-3 bg-amber-50/50"
                 >
-                  {week.label}
-                </th>
-              ))}
-            </tr>
-            {/* Day Numbers */}
-            <tr className="bg-[#5B9BD5] text-white">
-              <th className="sticky left-0 z-20 bg-[#5B9BD5] border border-blue-300 px-2 py-1"></th>
-              <th className="sticky left-[280px] z-20 bg-[#5B9BD5] border border-blue-300 px-2 py-1"></th>
-              <th className="sticky left-[350px] z-20 bg-[#5B9BD5] border border-blue-300 px-2 py-1"></th>
-              <th className="sticky left-[410px] z-20 bg-[#5B9BD5] border border-blue-300 px-2 py-1"></th>
-              <th className="sticky left-[480px] z-20 bg-[#5B9BD5] border border-blue-300 px-2 py-1"></th>
-              {dateColumns.map((col, idx) => (
-                <th 
-                  key={idx} 
-                  className="border border-blue-300 px-0.5 py-0.5 text-center min-w-[18px] text-[10px]"
-                >
-                  {col.dayNum}
-                </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {ganttTasks.map((task, rowIdx) => (
-              <tr 
-                key={task.id} 
-                className={`${rowIdx % 2 === 0 ? 'bg-gray-50' : 'bg-white'} hover:bg-blue-50 transition-colors`}
+                  <div className="flex items-center gap-3">
+                    <div className="w-8 h-8 rounded-full bg-amber-100 flex items-center justify-center">
+                      <span className="text-amber-600 text-lg">◆</span>
+                    </div>
+                    <div className="flex-1">
+                      <div className="font-semibold text-amber-800">{task.name}</div>
+                      <div className="text-xs text-amber-600">{task.start}</div>
+                    </div>
+                    {task.progress === 100 && (
+                      <CheckCircle2 className="w-5 h-5 text-green-500" />
+                    )}
+                  </div>
+                </motion.div>
+              );
+            }
+
+            return (
+              <motion.div
+                key={task.id}
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: idx * 0.02 }}
+                className="group"
               >
-                <td className={`sticky left-0 z-10 ${rowIdx % 2 === 0 ? 'bg-gray-50' : 'bg-white'} border border-gray-200 px-2 py-1.5 font-medium ${task.isMilestone ? 'text-amber-700 font-semibold' : 'text-gray-800'}`}>
-                  {task.isMilestone && <span className="text-amber-500 mr-1">◆</span>}
-                  {task.name}
-                </td>
-                <td className={`sticky left-[280px] z-10 ${rowIdx % 2 === 0 ? 'bg-gray-50' : 'bg-white'} border border-gray-200 px-2 py-1.5 text-center`}>
-                  {task.responsible && (
-                    <span className={`inline-block px-2 py-0.5 rounded text-white text-[10px] ${getResponsibleColor(task.responsible)}`}>
+                <div 
+                  className="px-4 py-3 cursor-pointer hover:bg-gray-50/50 transition-colors"
+                  onClick={() => setExpandedTask(isExpanded ? null : task.id)}
+                >
+                  <div className="flex items-center gap-3">
+                    {/* Progress Indicator */}
+                    <div className="relative w-10 h-10 flex-shrink-0">
+                      <svg className="w-10 h-10 -rotate-90">
+                        <circle
+                          cx="20"
+                          cy="20"
+                          r="16"
+                          stroke="currentColor"
+                          strokeWidth="4"
+                          fill="none"
+                          className="text-gray-100"
+                        />
+                        <circle
+                          cx="20"
+                          cy="20"
+                          r="16"
+                          stroke="currentColor"
+                          strokeWidth="4"
+                          fill="none"
+                          strokeDasharray={`${task.progress} 100`}
+                          strokeLinecap="round"
+                          className={task.progress === 100 ? 'text-green-500' : task.progress > 0 ? 'text-amber-500' : 'text-gray-200'}
+                        />
+                      </svg>
+                      <span className="absolute inset-0 flex items-center justify-center text-[10px] font-bold text-foreground">
+                        {task.progress}%
+                      </span>
+                    </div>
+
+                    {/* Task Info */}
+                    <div className="flex-1 min-w-0">
+                      <div className="flex items-center gap-2">
+                        <span className="font-medium text-foreground truncate">{task.name}</span>
+                        {task.category && (
+                          <span className="hidden sm:inline-block px-2 py-0.5 rounded-full text-[10px] bg-gray-100 text-muted-foreground">
+                            {task.category}
+                          </span>
+                        )}
+                      </div>
+                      <div className="flex items-center gap-3 mt-1 text-xs text-muted-foreground">
+                        <span className="flex items-center gap-1">
+                          <Calendar className="w-3 h-3" />
+                          {task.start} – {task.end}
+                        </span>
+                      </div>
+                    </div>
+
+                    {/* Team Member */}
+                    <div className={`px-3 py-1.5 rounded-full text-xs font-medium ${teamStyle.color} ${teamStyle.textColor}`}>
                       {task.responsible}
-                    </span>
-                  )}
-                </td>
-                <td className={`sticky left-[350px] z-10 ${rowIdx % 2 === 0 ? 'bg-gray-50' : 'bg-white'} border border-gray-200 px-2 py-1.5 text-center font-medium ${
-                  task.progress === '100%' ? 'text-green-600' : 
-                  task.progress === '0%' ? 'text-gray-400' : 'text-blue-600'
-                }`}>
-                  {task.progress}
-                </td>
-                <td className={`sticky left-[410px] z-10 ${rowIdx % 2 === 0 ? 'bg-gray-50' : 'bg-white'} border border-gray-200 px-2 py-1.5 text-center text-gray-600`}>
-                  {task.start}
-                </td>
-                <td className={`sticky left-[480px] z-10 ${rowIdx % 2 === 0 ? 'bg-gray-50' : 'bg-white'} border border-gray-200 px-2 py-1.5 text-center text-gray-600`}>
-                  {task.end}
-                </td>
-                {dateColumns.map((_, colIdx) => {
-                  const isInRange = colIdx >= task.startCol && colIdx <= task.endCol;
-                  const isStart = colIdx === task.startCol;
-                  const isEnd = colIdx === task.endCol;
-                  
-                  return (
-                    <td 
-                      key={colIdx} 
-                      className="border border-gray-200 p-0 h-6 min-w-[18px]"
+                    </div>
+
+                    {/* Expand Icon */}
+                    <motion.div
+                      animate={{ rotate: isExpanded ? 180 : 0 }}
+                      transition={{ duration: 0.2 }}
+                      className="text-muted-foreground"
                     >
-                      {isInRange && (
-                        task.isMilestone ? (
-                          <div className="w-full h-full flex items-center justify-center">
-                            <span className="text-amber-500 text-sm">◆</span>
+                      <ChevronDown className="w-5 h-5" />
+                    </motion.div>
+                  </div>
+
+                  {/* Progress Bar */}
+                  <div className="mt-3 h-2 bg-gray-100 rounded-full overflow-hidden">
+                    <motion.div
+                      initial={{ width: 0 }}
+                      animate={{ width: `${task.progress}%` }}
+                      transition={{ duration: 0.5, delay: idx * 0.02 }}
+                      className={`h-full rounded-full ${getProgressColor(task.progress)}`}
+                    />
+                  </div>
+                </div>
+
+                {/* Expanded Details */}
+                <AnimatePresence>
+                  {isExpanded && (
+                    <motion.div
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: 'auto', opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      transition={{ duration: 0.2 }}
+                      className="overflow-hidden"
+                    >
+                      <div className="px-4 pb-4 pt-2 bg-gray-50/50 border-t border-border">
+                        <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 text-sm">
+                          <div>
+                            <div className="text-muted-foreground text-xs mb-1">Zuständig</div>
+                            <div className="flex items-center gap-2">
+                              <div className={`w-6 h-6 rounded-full ${teamStyle.color} flex items-center justify-center text-xs font-bold ${teamStyle.textColor}`}>
+                                {task.responsible[0]}
+                              </div>
+                              <span className="font-medium">{task.responsible}</span>
+                            </div>
                           </div>
-                        ) : (
-                          <div 
-                            className={`h-4 my-0.5 ${getResponsibleColor(task.responsible)} ${
-                              isStart ? 'ml-0.5 rounded-l' : ''
-                            } ${
-                              isEnd ? 'mr-0.5 rounded-r' : ''
-                            }`}
-                          />
-                        )
-                      )}
-                    </td>
-                  );
-                })}
-              </tr>
-            ))}
-          </tbody>
-        </table>
+                          <div>
+                            <div className="text-muted-foreground text-xs mb-1">Startdatum</div>
+                            <div className="font-medium flex items-center gap-1">
+                              <Clock className="w-3.5 h-3.5 text-muted-foreground" />
+                              {task.start}
+                            </div>
+                          </div>
+                          <div>
+                            <div className="text-muted-foreground text-xs mb-1">Enddatum</div>
+                            <div className="font-medium flex items-center gap-1">
+                              <Clock className="w-3.5 h-3.5 text-muted-foreground" />
+                              {task.end}
+                            </div>
+                          </div>
+                          <div>
+                            <div className="text-muted-foreground text-xs mb-1">Status</div>
+                            <div className="font-medium flex items-center gap-1">
+                              {task.progress === 100 ? (
+                                <><CheckCircle2 className="w-3.5 h-3.5 text-green-500" /> Abgeschlossen</>
+                              ) : task.progress > 0 ? (
+                                <><Circle className="w-3.5 h-3.5 text-amber-500" /> In Bearbeitung</>
+                              ) : (
+                                <><Circle className="w-3.5 h-3.5 text-gray-400" /> Ausstehend</>
+                              )}
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </motion.div>
+            );
+          })}
+        </div>
       </div>
-      
+
+      {/* Stats Summary */}
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+        {[
+          { label: 'Abgeschlossen', value: ganttTasks.filter(t => t.progress === 100 && !t.isMilestone).length, color: 'bg-green-100 text-green-700' },
+          { label: 'In Bearbeitung', value: ganttTasks.filter(t => t.progress > 0 && t.progress < 100).length, color: 'bg-amber-100 text-amber-700' },
+          { label: 'Ausstehend', value: ganttTasks.filter(t => t.progress === 0 && !t.isMilestone).length, color: 'bg-gray-100 text-gray-700' },
+          { label: 'Meilensteine', value: ganttTasks.filter(t => t.isMilestone).length, color: 'bg-amber-50 text-amber-700' },
+        ].map((stat) => (
+          <motion.div
+            key={stat.label}
+            whileHover={{ scale: 1.02 }}
+            className="bg-white rounded-xl border border-border p-4"
+          >
+            <div className={`inline-flex px-2 py-1 rounded-lg text-xs font-medium ${stat.color} mb-2`}>
+              {stat.label}
+            </div>
+            <div className="text-2xl font-bold text-foreground">{stat.value}</div>
+          </motion.div>
+        ))}
+      </div>
     </motion.div>
   );
 };
