@@ -1,6 +1,14 @@
-import React from "react";
+import React, { lazy, Suspense, useMemo } from "react";
 import { motion } from "framer-motion";
-import WorldMap from "@/components/ui/world-map";
+
+// Lazy load the world map component
+const WorldMap = lazy(() => import("@/components/ui/world-map"));
+
+const MapLoader = () => (
+  <div className="w-full aspect-[2/1] flex items-center justify-center">
+    <div className="w-10 h-10 border-2 border-sky-400/30 border-t-sky-400 rounded-full animate-spin" />
+  </div>
+);
 
 export default function GlobalJobsSection() {
   const mapDots = [
@@ -38,6 +46,9 @@ export default function GlobalJobsSection() {
     },
   ];
 
+  // Memoize mapDots to prevent re-creation on each render
+  const memoizedDots = useMemo(() => mapDots, []);
+
   return (
     <div 
       className="flex flex-row items-center justify-center py-12 sm:py-20 min-h-[70vh] sm:min-h-screen relative w-full overflow-hidden"
@@ -73,7 +84,9 @@ export default function GlobalJobsSection() {
           </p>
         </motion.div>
         <div className="relative z-10">
-          <WorldMap dots={mapDots} lineColor="#38bdf8" />
+          <Suspense fallback={<MapLoader />}>
+            <WorldMap dots={memoizedDots} lineColor="#38bdf8" />
+          </Suspense>
         </div>
       </div>
     </div>

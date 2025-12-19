@@ -1,19 +1,27 @@
-import React from "react";
+import React, { lazy, Suspense } from "react";
 import Navigation from "@/components/Navigation";
 import Hero from "@/components/Hero";
-import { AnimatedTestimonials } from "@/components/ui/animated-testimonials";
-import ProductsSection from "@/components/ProductsSection";
-import InnovationSection from "@/components/InnovationSection";
-import GovernanceSection from "@/components/GovernanceSection";
-import Features from "@/components/Features";
-import MetricsSection from "@/components/MetricsSection";
-import WaitlistSection from "@/components/WaitlistSection";
-import Footer from "@/components/Footer";
 import { ScrollReveal } from "@/components/ui/scroll-reveal";
 import { useLanguage } from "@/contexts/LanguageContext";
 import teamIlia from "@/assets/team-ilia.png";
 import teamTiago from "@/assets/team-tiago.png";
 import teamNiam from "@/assets/team-niam.png";
+
+// Lazy load below-the-fold components
+const AnimatedTestimonials = lazy(() => import("@/components/ui/animated-testimonials").then(m => ({ default: m.AnimatedTestimonials })));
+const ProductsSection = lazy(() => import("@/components/ProductsSection"));
+const InnovationSection = lazy(() => import("@/components/InnovationSection"));
+const GovernanceSection = lazy(() => import("@/components/GovernanceSection"));
+const Features = lazy(() => import("@/components/Features"));
+const MetricsSection = lazy(() => import("@/components/MetricsSection"));
+const WaitlistSection = lazy(() => import("@/components/WaitlistSection"));
+const Footer = lazy(() => import("@/components/Footer"));
+
+const SectionLoader = () => (
+  <div className="min-h-[200px] flex items-center justify-center">
+    <div className="w-8 h-8 border-2 border-black/20 border-t-black rounded-full animate-spin" />
+  </div>
+);
 
 const Index = () => {
   const { t } = useLanguage();
@@ -57,37 +65,41 @@ const Index = () => {
           </ScrollReveal>
         </div>
         <ScrollReveal variant="scale" delay={0.2}>
-          <AnimatedTestimonials testimonials={testimonials} autoplay={true} />
+          <Suspense fallback={<SectionLoader />}>
+            <AnimatedTestimonials testimonials={testimonials} autoplay={true} />
+          </Suspense>
         </ScrollReveal>
       </section>
 
-      <ScrollReveal variant="slideUp">
-        <div id="products">
-          <ProductsSection />
-        </div>
-      </ScrollReveal>
-      
-      <ScrollReveal variant="slideUp">
-        <InnovationSection />
-      </ScrollReveal>
-      
-      <ScrollReveal variant="slideUp">
-        <GovernanceSection />
-      </ScrollReveal>
-      
-      <ScrollReveal variant="slideUp">
-        <div id="features">
-          <Features />
-        </div>
-      </ScrollReveal>
+      <Suspense fallback={<SectionLoader />}>
+        <ScrollReveal variant="slideUp">
+          <div id="products">
+            <ProductsSection />
+          </div>
+        </ScrollReveal>
+        
+        <ScrollReveal variant="slideUp">
+          <InnovationSection />
+        </ScrollReveal>
+        
+        <ScrollReveal variant="slideUp">
+          <GovernanceSection />
+        </ScrollReveal>
+        
+        <ScrollReveal variant="slideUp">
+          <div id="features">
+            <Features />
+          </div>
+        </ScrollReveal>
 
-      <MetricsSection />
-      
-      <ScrollReveal variant="fade">
-        <WaitlistSection />
-      </ScrollReveal>
+        <MetricsSection />
+        
+        <ScrollReveal variant="fade">
+          <WaitlistSection />
+        </ScrollReveal>
 
-      <Footer />
+        <Footer />
+      </Suspense>
     </div>
   );
 };

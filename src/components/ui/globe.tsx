@@ -165,10 +165,11 @@ export function WebGLRendererConfig() {
     size
   } = useThree();
   useEffect(() => {
-    gl.setPixelRatio(window.devicePixelRatio);
+    // Limit pixel ratio for better performance
+    gl.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     gl.setSize(size.width, size.height);
     gl.setClearColor(0xffaaff, 0);
-  }, []);
+  }, [gl, size]);
   return null;
 }
 export function World(props: WorldProps) {
