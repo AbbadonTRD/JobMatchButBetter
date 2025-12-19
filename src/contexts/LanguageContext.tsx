@@ -11,12 +11,8 @@ interface LanguageContextType {
 const translations: Record<Language, Record<string, string>> = {
   en: {
     // Navigation
-    'nav.home': 'Home',
-    'nav.features': 'Features',
-    'nav.howItWorks': 'How It Works',
-    'nav.projectStructure': 'Project Structure',
-    'nav.waitlist': 'Join Waitlist',
     'nav.tryDemo': 'Try Demo',
+    'nav.joinWaitlist': 'Join Waitlist',
     
     // Hero
     'hero.title': 'Swipe Into Your Dream Apprenticeship',
@@ -25,6 +21,97 @@ const translations: Record<Language, Record<string, string>> = {
     // Team Section
     'team.title': 'Meet the Team',
     'team.subtitle': 'The passionate Digital Business Developers driving innovation at JobMatch',
+    
+    // Products Section
+    'products.header1': "We've built the",
+    'products.header2': 'smartest apprenticeship matching',
+    'products.header3': 'platform – so you can',
+    'products.header4': 'find your dream role faster',
+    'products.header5': 'with',
+    'products.header6': 'less effort',
+    'products.smartMatching': 'Smart Matching',
+    'products.smartMatchingDesc': 'AI-powered apprenticeship recommendations based on your skills and interests',
+    'products.startSwiping': 'Start swiping',
+    'products.instantApply': 'Instant Apply',
+    'products.instantApplyDesc': 'Swipe right to apply instantly—no cover letters required',
+    'products.seeHow': 'See how it works',
+    'products.realTimeUpdates': 'Real-Time Updates',
+    'products.realTimeUpdatesDesc': 'Get notified instantly when companies view your profile',
+    'products.getNotified': 'Get notified',
+    'products.profileBoost': 'Profile Boost',
+    'products.profileBoostDesc': 'Stand out with AI-optimized profiles and highlight your strengths',
+    'products.boostProfile': 'Boost your profile',
+    
+    // Loading states
+    'loading.settingUp': 'Setting up notifications...',
+    'loading.connecting': 'Connecting to your profile...',
+    'loading.syncing': 'Syncing with partner companies...',
+    'loading.enabling': 'Enabling real-time alerts...',
+    'loading.done': "You're all set!",
+    
+    // Innovation Section
+    'innovation.title': 'Apprenticeship search, reimagined',
+    'innovation.description': "We're pioneering a new way to find apprenticeships—combining AI matching with an intuitive swipe interface. Whether you're looking for your first role or exploring career options, discover how we make finding the perfect apprenticeship effortless.",
+    'innovation.learnMore': 'Learn more',
+    
+    // Governance Section
+    'governance.title': 'Join Our Community',
+    'governance.description': 'Connect with thousands of apprentices and training companies in our vibrant community. Share your experiences on Slack, discuss career tips in our Forum, and participate in community events to expand your professional network.',
+    'governance.slack': 'Slack',
+    'governance.careerTips': 'Career Tips',
+    'governance.events': 'Events',
+    
+    // Features Section
+    'features.label': 'FEATURES',
+    'features.title': 'Powerful Features',
+    'features.swipeToExplore': 'Swipe the cards to explore',
+    'features.smartMatching': 'Smart Apprenticeship Matching',
+    'features.smartMatchingDesc': 'Our AI analyzes your skills, interests, and preferences to show you the most relevant apprenticeship opportunities with match percentages.',
+    'features.getStarted': 'Get Started',
+    'features.instantApply': 'Instant Applications',
+    'features.instantApplyDesc': 'When you match with an apprenticeship, your tailored resume is automatically sent to the employer. No more manual applications or cover letters.',
+    'features.applicationSent': 'Application Sent!',
+    'features.resumeSent': 'Your resume has been sent to',
+    'features.viewStatus': 'View Status',
+    'features.applicationStatus': 'Application Status',
+    'features.underReview': 'Your application for Yousty. is currently under review.',
+    'features.submitted': 'Submitted:',
+    'features.justNow': 'Just now',
+    'features.viewed': 'Viewed:',
+    'features.pending': 'Pending',
+    'features.interview': 'Interview:',
+    'features.notYet': 'Not yet',
+    'features.close': 'Close',
+    'features.realTime': 'Real-time Notifications',
+    'features.realTimeDesc': 'Stay updated with instant notifications about new apprenticeship matches, application status updates, and interview requests.',
+    
+    // Metrics Section
+    'metrics.howItWorks': 'How it works',
+    'metrics.title': 'The smartest way to find your perfect match',
+    'metrics.description': 'Advanced AI meets intuitive design to connect apprentices with opportunities',
+    
+    // Waitlist Section
+    'waitlist.title': 'Join the Waitlist',
+    'waitlist.description': 'Be among the first to experience the future of apprenticeship matching. Swipe your way to your dream role and get notified when we launch.',
+    'waitlist.placeholder': 'your.email@example.com',
+    'waitlist.button': 'Join Waitlist',
+    'waitlist.joining': 'Joining...',
+    'waitlist.noSpam': 'No spam, ever. We respect your inbox.',
+    
+    // Footer
+    'footer.description': 'JobMatch is an open collective of developers, innovators, and career enthusiasts on a mission to help you find your perfect apprenticeship.',
+    'footer.about': 'About',
+    'footer.team': 'Team',
+    'footer.careers': 'Careers',
+    'footer.legal': 'Legal',
+    'footer.products': 'Products',
+    'footer.jobMatching': 'Job Matching',
+    'footer.aiRecommendations': 'AI Recommendations',
+    'footer.instantApply': 'Instant Apply',
+    'footer.help': 'Help',
+    'footer.docs': 'Docs',
+    'footer.faq': 'FAQ',
+    'footer.contact': 'Contact',
     
     // Project Structure Page
     'projectStructure.title': 'Project Overview',
@@ -78,12 +165,8 @@ const translations: Record<Language, Record<string, string>> = {
   },
   de: {
     // Navigation
-    'nav.home': 'Startseite',
-    'nav.features': 'Funktionen',
-    'nav.howItWorks': 'So funktioniert\'s',
-    'nav.projectStructure': 'Projektstruktur',
-    'nav.waitlist': 'Warteliste',
     'nav.tryDemo': 'Demo testen',
+    'nav.joinWaitlist': 'Warteliste',
     
     // Hero
     'hero.title': 'Swipe dich zu deiner Traumlehrstelle',
@@ -92,6 +175,97 @@ const translations: Record<Language, Record<string, string>> = {
     // Team Section
     'team.title': 'Unser Team',
     'team.subtitle': 'Die leidenschaftlichen Digital Business Developer, die Innovation bei JobMatch vorantreiben',
+    
+    // Products Section
+    'products.header1': 'Wir haben die',
+    'products.header2': 'intelligenteste Lehrstellenvermittlung',
+    'products.header3': 'entwickelt – damit du',
+    'products.header4': 'schneller deine Traumstelle findest',
+    'products.header5': 'mit',
+    'products.header6': 'weniger Aufwand',
+    'products.smartMatching': 'Intelligentes Matching',
+    'products.smartMatchingDesc': 'KI-gestützte Lehrstellenempfehlungen basierend auf deinen Fähigkeiten und Interessen',
+    'products.startSwiping': 'Jetzt swipen',
+    'products.instantApply': 'Sofort Bewerben',
+    'products.instantApplyDesc': 'Swipe nach rechts und bewirb dich sofort—kein Anschreiben nötig',
+    'products.seeHow': 'So funktioniert\'s',
+    'products.realTimeUpdates': 'Echtzeit-Updates',
+    'products.realTimeUpdatesDesc': 'Werde sofort benachrichtigt, wenn Unternehmen dein Profil ansehen',
+    'products.getNotified': 'Benachrichtigt werden',
+    'products.profileBoost': 'Profil-Boost',
+    'products.profileBoostDesc': 'Hebe dich mit KI-optimierten Profilen ab und zeige deine Stärken',
+    'products.boostProfile': 'Profil verbessern',
+    
+    // Loading states
+    'loading.settingUp': 'Benachrichtigungen werden eingerichtet...',
+    'loading.connecting': 'Verbindung zu deinem Profil...',
+    'loading.syncing': 'Synchronisierung mit Partnerunternehmen...',
+    'loading.enabling': 'Echtzeit-Benachrichtigungen aktivieren...',
+    'loading.done': 'Alles bereit!',
+    
+    // Innovation Section
+    'innovation.title': 'Lehrstellensuche, neu gedacht',
+    'innovation.description': 'Wir sind Pioniere einer neuen Art, Lehrstellen zu finden—KI-Matching kombiniert mit einer intuitiven Swipe-Oberfläche. Ob du deine erste Stelle suchst oder Karriereoptionen erkundest, entdecke, wie wir die perfekte Lehrstelle mühelos findbar machen.',
+    'innovation.learnMore': 'Mehr erfahren',
+    
+    // Governance Section
+    'governance.title': 'Tritt unserer Community bei',
+    'governance.description': 'Verbinde dich mit tausenden Lehrlingen und Ausbildungsbetrieben in unserer lebendigen Community. Teile deine Erfahrungen auf Slack, diskutiere Karrieretipps in unserem Forum und nimm an Community-Events teil, um dein berufliches Netzwerk zu erweitern.',
+    'governance.slack': 'Slack',
+    'governance.careerTips': 'Karrieretipps',
+    'governance.events': 'Events',
+    
+    // Features Section
+    'features.label': 'FUNKTIONEN',
+    'features.title': 'Leistungsstarke Funktionen',
+    'features.swipeToExplore': 'Swipe die Karten zum Erkunden',
+    'features.smartMatching': 'Intelligentes Lehrstellen-Matching',
+    'features.smartMatchingDesc': 'Unsere KI analysiert deine Fähigkeiten, Interessen und Präferenzen, um dir die relevantesten Lehrstellenangebote mit Match-Prozentsätzen zu zeigen.',
+    'features.getStarted': 'Jetzt starten',
+    'features.instantApply': 'Sofortige Bewerbungen',
+    'features.instantApplyDesc': 'Wenn du mit einer Lehrstelle matchst, wird dein angepasster Lebenslauf automatisch an den Arbeitgeber gesendet. Keine manuellen Bewerbungen oder Anschreiben mehr.',
+    'features.applicationSent': 'Bewerbung gesendet!',
+    'features.resumeSent': 'Dein Lebenslauf wurde gesendet an',
+    'features.viewStatus': 'Status anzeigen',
+    'features.applicationStatus': 'Bewerbungsstatus',
+    'features.underReview': 'Deine Bewerbung bei Yousty. wird derzeit geprüft.',
+    'features.submitted': 'Eingereicht:',
+    'features.justNow': 'Gerade eben',
+    'features.viewed': 'Angesehen:',
+    'features.pending': 'Ausstehend',
+    'features.interview': 'Interview:',
+    'features.notYet': 'Noch nicht',
+    'features.close': 'Schließen',
+    'features.realTime': 'Echtzeit-Benachrichtigungen',
+    'features.realTimeDesc': 'Bleibe mit sofortigen Benachrichtigungen über neue Lehrstellen-Matches, Bewerbungsstatus-Updates und Interview-Anfragen auf dem Laufenden.',
+    
+    // Metrics Section
+    'metrics.howItWorks': 'So funktioniert\'s',
+    'metrics.title': 'Der smarteste Weg zu deinem perfekten Match',
+    'metrics.description': 'Fortschrittliche KI trifft auf intuitives Design, um Lehrlinge mit Möglichkeiten zu verbinden',
+    
+    // Waitlist Section
+    'waitlist.title': 'Tritt der Warteliste bei',
+    'waitlist.description': 'Sei unter den Ersten, die die Zukunft der Lehrstellenvermittlung erleben. Swipe dich zu deiner Traumstelle und werde benachrichtigt, wenn wir starten.',
+    'waitlist.placeholder': 'deine.email@beispiel.com',
+    'waitlist.button': 'Zur Warteliste',
+    'waitlist.joining': 'Wird hinzugefügt...',
+    'waitlist.noSpam': 'Kein Spam, niemals. Wir respektieren dein Postfach.',
+    
+    // Footer
+    'footer.description': 'JobMatch ist ein offenes Kollektiv aus Entwicklern, Innovatoren und Karriere-Enthusiasten mit der Mission, dir zu helfen, deine perfekte Lehrstelle zu finden.',
+    'footer.about': 'Über uns',
+    'footer.team': 'Team',
+    'footer.careers': 'Karriere',
+    'footer.legal': 'Rechtliches',
+    'footer.products': 'Produkte',
+    'footer.jobMatching': 'Job-Matching',
+    'footer.aiRecommendations': 'KI-Empfehlungen',
+    'footer.instantApply': 'Sofort Bewerben',
+    'footer.help': 'Hilfe',
+    'footer.docs': 'Dokumentation',
+    'footer.faq': 'FAQ',
+    'footer.contact': 'Kontakt',
     
     // Project Structure Page
     'projectStructure.title': 'Projektübersicht',
