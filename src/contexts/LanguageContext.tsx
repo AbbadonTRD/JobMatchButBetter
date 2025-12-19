@@ -51,7 +51,7 @@ const translations: Record<Language, Record<string, string>> = {
     
     // Innovation Section
     'innovation.title': 'Apprenticeship search, reimagined',
-    'innovation.description': "We're pioneering a new way to find apprenticeships—combining AI matching with an intuitive swipe interface. Whether you're looking for your first role or exploring career options, discover how we make finding the perfect apprenticeship effortless.",
+    'innovation.description': "Discover the full concept behind JobMatch—from project goals and target audience analysis to our innovative matching algorithm and implementation roadmap. Click 'Learn more' to view our complete project proposal document.",
     'innovation.learnMore': 'Learn more',
     
     // Governance Section
@@ -206,7 +206,7 @@ const translations: Record<Language, Record<string, string>> = {
     
     // Innovation Section
     'innovation.title': 'Lehrstellensuche, neu gedacht',
-    'innovation.description': 'Wir sind Pioniere einer neuen Art, Lehrstellen zu finden—KI-Matching kombiniert mit einer intuitiven Swipe-Oberfläche. Ob du deine erste Stelle suchst oder Karriereoptionen erkundest, entdecke, wie wir die perfekte Lehrstelle mühelos findbar machen.',
+    'innovation.description': "Entdecke das vollständige Konzept hinter JobMatch—von Projektzielen und Zielgruppenanalyse bis hin zu unserem innovativen Matching-Algorithmus und Implementierungsplan. Klicke auf 'Mehr erfahren', um unseren kompletten Projektantrag einzusehen.",
     'innovation.learnMore': 'Mehr erfahren',
     
     // Governance Section
