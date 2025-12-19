@@ -62,7 +62,7 @@ const Navigation: React.FC = () => {
           {/* Logo */}
           <button 
             onClick={() => {
-              window.scrollTo({ top: 0, behavior: 'smooth' });
+              navigate('/');
               setIsMobileMenuOpen(false);
             }}
             className="flex items-center gap-2 cursor-pointer group mr-6"
