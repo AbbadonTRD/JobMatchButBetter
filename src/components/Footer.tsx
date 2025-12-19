@@ -27,17 +27,17 @@ const Footer: React.FC = () => {
   return (
     <footer className="relative">
       {/* Black footer background */}
-      <div className="bg-footer pt-32 sm:pt-20">
-        {/* Pink bento box overlapping on top (cave-in effect) - larger on mobile */}
-        <div className="absolute top-0 left-0 right-0 z-10 px-4 sm:px-5">
-          <div className="max-w-6xl mx-auto h-28 sm:h-16 bg-cow-pink rounded-b-[40px] sm:rounded-b-[36px]" />
+      <div className="bg-footer pt-40 sm:pt-20">
+        {/* Pink bento box overlapping on top (cave-in effect) - much larger on mobile */}
+        <div className="absolute top-0 left-0 right-0 z-10 px-3 sm:px-5">
+          <div className="max-w-6xl mx-auto h-36 sm:h-16 bg-cow-pink rounded-b-[48px] sm:rounded-b-[36px]" />
         </div>
 
         {/* Main Footer Content */}
-        <div className="relative z-0 text-footer-foreground pt-6 sm:pt-6 pb-4 px-5 sm:px-6">
+        <div className="relative z-0 text-footer-foreground pt-8 sm:pt-6 pb-6 px-6 sm:px-6">
           <div className="max-w-5xl mx-auto">
             {/* Mobile: stacked layout, Desktop: grid */}
-            <div className="flex flex-col lg:grid lg:grid-cols-12 gap-8 lg:gap-7 mb-7">
+            <div className="flex flex-col lg:grid lg:grid-cols-12 gap-10 lg:gap-7 mb-7">
               {/* Company Info - larger on mobile */}
               <div className="lg:col-span-4">
                 {/* Logo with icon */}
