@@ -1,10 +1,11 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ChevronDown, ChevronRight, Clock, User, LayoutGrid, BarChart3, FolderOpen, ZoomIn, X } from 'lucide-react';
+import { ChevronDown, ChevronRight, Clock, User, LayoutGrid, BarChart3, FolderOpen, ZoomIn, X, GitBranch } from 'lucide-react';
 import Navigation from '@/components/Navigation';
 import GanttExcelView from '@/components/GanttExcelView';
 import DocumentsView from '@/components/DocumentsView';
 import projektstrukturplan from '@/assets/projektstrukturplan.png';
+import netzplan from '@/assets/netzplan.png';
 
 interface TaskNode {
   id: string;
@@ -187,7 +188,7 @@ const TreeNode: React.FC<{ node: TaskNode; level: number }> = ({ node, level }) 
   );
 };
 
-type TabType = 'structure' | 'gantt' | 'documents';
+type TabType = 'structure' | 'netzplan' | 'gantt' | 'documents';
 
 const ProjectStructure: React.FC = () => {
   const [activeTab, setActiveTab] = useState<TabType>('structure');
@@ -195,6 +196,7 @@ const ProjectStructure: React.FC = () => {
 
   const tabs = [
     { id: 'structure' as TabType, label: 'Projektstrukturplan', icon: LayoutGrid },
+    { id: 'netzplan' as TabType, label: 'Netzplan', icon: GitBranch },
     { id: 'gantt' as TabType, label: 'Gantt-Diagramm', icon: BarChart3 },
     { id: 'documents' as TabType, label: 'Dokumente', icon: FolderOpen },
   ];
@@ -340,6 +342,38 @@ const ProjectStructure: React.FC = () => {
                         </div>
                       </motion.div>
                     ))}
+                  </div>
+                </div>
+              </motion.div>
+            )}
+
+            {activeTab === 'netzplan' && (
+              <motion.div
+                key="netzplan"
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -20 }}
+                transition={{ duration: 0.2 }}
+              >
+                <div className="bg-white rounded-2xl border border-border overflow-hidden">
+                  <div className="p-4 border-b border-border bg-background">
+                    <h3 className="font-semibold text-foreground">Netzplan</h3>
+                    <p className="text-sm text-muted-foreground">Klicken zum Vergrößern</p>
+                  </div>
+                  <div 
+                    className="p-4 cursor-pointer hover:bg-gray-50 transition-colors"
+                    onClick={() => setImageModal(netzplan)}
+                  >
+                    <div className="relative group">
+                      <img 
+                        src={netzplan} 
+                        alt="Netzplan" 
+                        className="w-full max-w-4xl mx-auto rounded-lg shadow-md"
+                      />
+                      <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors rounded-lg flex items-center justify-center">
+                        <ZoomIn className="w-12 h-12 text-white opacity-0 group-hover:opacity-100 transition-opacity drop-shadow-lg" />
+                      </div>
+                    </div>
                   </div>
                 </div>
               </motion.div>
