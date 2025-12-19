@@ -16,6 +16,15 @@ const translations: Record<Language, Record<string, string>> = {
     'nav.howItWorks': 'How It Works',
     'nav.projectStructure': 'Project Structure',
     'nav.waitlist': 'Join Waitlist',
+    'nav.tryDemo': 'Try Demo',
+    
+    // Hero
+    'hero.title': 'Swipe Into Your Dream Apprenticeship',
+    'hero.subtitle': 'Match with apprenticeships that fit you perfectly. No more endless applications—just swipe, match, and start your career.',
+    
+    // Team Section
+    'team.title': 'Meet the Team',
+    'team.subtitle': 'The passionate Digital Business Developers driving innovation at JobMatch',
     
     // Project Structure Page
     'projectStructure.title': 'Project Overview',
@@ -74,6 +83,15 @@ const translations: Record<Language, Record<string, string>> = {
     'nav.howItWorks': 'So funktioniert\'s',
     'nav.projectStructure': 'Projektstruktur',
     'nav.waitlist': 'Warteliste',
+    'nav.tryDemo': 'Demo testen',
+    
+    // Hero
+    'hero.title': 'Swipe dich zu deiner Traumlehrstelle',
+    'hero.subtitle': 'Finde Lehrstellen, die perfekt zu dir passen. Keine endlosen Bewerbungen mehr—einfach swipen, matchen und deine Karriere starten.',
+    
+    // Team Section
+    'team.title': 'Unser Team',
+    'team.subtitle': 'Die leidenschaftlichen Digital Business Developer, die Innovation bei JobMatch vorantreiben',
     
     // Project Structure Page
     'projectStructure.title': 'Projektübersicht',

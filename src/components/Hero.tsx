@@ -1,8 +1,10 @@
 import React from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
+import { useLanguage } from '@/contexts/LanguageContext';
 
 const Hero: React.FC = () => {
   const { scrollY } = useScroll();
+  const { t } = useLanguage();
   
   // Parallax transforms for background elements
   const blob1Y = useTransform(scrollY, [0, 500], [0, 150]);
@@ -94,7 +96,7 @@ const Hero: React.FC = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
           >
-            Swipe Into Your Dream Apprenticeship
+            {t('hero.title')}
           </motion.h1>
           <motion.p 
             className="text-lg sm:text-xl md:text-2xl text-cow-dark/80 max-w-3xl mx-auto px-4 leading-relaxed"
@@ -102,7 +104,7 @@ const Hero: React.FC = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.4, ease: [0.22, 1, 0.36, 1] }}
           >
-            Match with apprenticeships that fit you perfectly. No more endless applications—just swipe, match, and start your career.
+            {t('hero.subtitle')}
           </motion.p>
         </motion.div>
       </motion.div>
