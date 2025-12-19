@@ -101,7 +101,7 @@ const GanttExcelView: React.FC = () => {
     <motion.div
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
-      className="bg-white rounded-xl shadow-sm overflow-hidden"
+      className="bg-white rounded-2xl border border-border overflow-hidden"
     >
       {/* Title */}
       <div className="bg-[#4472C4] text-white p-3 text-center font-bold text-lg">

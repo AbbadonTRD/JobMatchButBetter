@@ -75,10 +75,10 @@ const DocumentsView: React.FC = () => {
       className="space-y-6"
     >
       {/* Image Preview - Projektstrukturplan */}
-      <div className="bg-white rounded-xl shadow-sm overflow-hidden">
-        <div className="p-4 border-b bg-gray-50">
-          <h3 className="font-semibold text-gray-800">Projektstrukturplan</h3>
-          <p className="text-sm text-gray-500">Klicken zum Vergrößern</p>
+      <div className="bg-white rounded-2xl border border-border overflow-hidden">
+        <div className="p-4 border-b border-border bg-background">
+          <h3 className="font-semibold text-foreground">Projektstrukturplan</h3>
+          <p className="text-sm text-muted-foreground">Klicken zum Vergrößern</p>
         </div>
         <div 
           className="p-4 cursor-pointer hover:bg-gray-50 transition-colors"
@@ -98,10 +98,10 @@ const DocumentsView: React.FC = () => {
       </div>
 
       {/* Document List */}
-      <div className="bg-white rounded-xl shadow-sm overflow-hidden">
-        <div className="p-4 border-b bg-gray-50">
-          <h3 className="font-semibold text-gray-800">Alle Projektdokumente</h3>
-          <p className="text-sm text-gray-500">Klicken zum Herunterladen oder Anzeigen</p>
+      <div className="bg-white rounded-2xl border border-border overflow-hidden">
+        <div className="p-4 border-b border-border bg-background">
+          <h3 className="font-semibold text-foreground">Alle Projektdokumente</h3>
+          <p className="text-sm text-muted-foreground">Klicken zum Herunterladen oder Anzeigen</p>
         </div>
         <div className="divide-y">
           {documents.map((doc, idx) => (
@@ -110,13 +110,13 @@ const DocumentsView: React.FC = () => {
               initial={{ opacity: 0, x: -20 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ delay: idx * 0.05 }}
-              className="p-4 hover:bg-gray-50 transition-colors"
+              className="p-4 hover:bg-background transition-colors"
             >
               <div className="flex items-center gap-4">
                 {getFileIcon(doc.type)}
                 <div className="flex-1">
-                  <h4 className="font-medium text-gray-800">{doc.name}</h4>
-                  <p className="text-sm text-gray-500">{doc.description}</p>
+                  <h4 className="font-medium text-foreground">{doc.name}</h4>
+                  <p className="text-sm text-muted-foreground">{doc.description}</p>
                 </div>
                 <div className="flex items-center gap-2">
                   {doc.type === 'pdf' && (
