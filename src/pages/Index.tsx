@@ -8,6 +8,7 @@ import GovernanceSection from "@/components/GovernanceSection";
 import Features from "@/components/Features";
 import MetricsSection from "@/components/MetricsSection";
 import WaitlistSection from "@/components/WaitlistSection";
+import Footer from "@/components/Footer";
 import { ScrollReveal } from "@/components/ui/scroll-reveal";
 import teamIlia from "@/assets/team-ilia.png";
 import teamTiago from "@/assets/team-tiago.png";
@@ -82,6 +83,8 @@ const Index = () => {
       <ScrollReveal variant="fade">
         <WaitlistSection />
       </ScrollReveal>
+
+      <Footer />
     </div>
   );
 };
