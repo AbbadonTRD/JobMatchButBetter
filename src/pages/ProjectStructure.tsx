@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ChevronDown, ChevronRight, Clock, User, ArrowLeft, LayoutGrid, BarChart3, FolderOpen } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { ChevronDown, ChevronRight, Clock, User, LayoutGrid, BarChart3, FolderOpen } from 'lucide-react';
+import Navigation from '@/components/Navigation';
 import GanttExcelView from '@/components/GanttExcelView';
 import DocumentsView from '@/components/DocumentsView';
 
@@ -137,12 +137,12 @@ const TreeNode: React.FC<{ node: TaskNode; level: number }> = ({ node, level }) 
           {!hasChildren && <div className="w-5 h-5" />}
           
           <div className="flex-1">
-            <h3 className={`font-medium text-gray-800 ${level === 0 ? 'text-xl' : level === 1 ? 'text-base' : 'text-sm'}`}>
+            <h3 className={`font-medium text-foreground ${level === 0 ? 'text-xl' : level === 1 ? 'text-base' : 'text-sm'}`}>
               {node.name}
             </h3>
             
             {(node.duration || node.responsible) && (
-              <div className="flex items-center gap-4 mt-1 text-xs text-gray-600">
+              <div className="flex items-center gap-4 mt-1 text-xs text-muted-foreground">
                 {node.duration && (
                   <span className="flex items-center gap-1">
                     <Clock className="w-3 h-3" />
@@ -160,7 +160,7 @@ const TreeNode: React.FC<{ node: TaskNode; level: number }> = ({ node, level }) 
           </div>
           
           {hasChildren && (
-            <span className="text-xs bg-white/50 px-2 py-1 rounded-full text-gray-600">
+            <span className="text-xs bg-white/50 px-2 py-1 rounded-full text-muted-foreground">
               {node.children?.length} Aufgaben
             </span>
           )}
@@ -174,7 +174,7 @@ const TreeNode: React.FC<{ node: TaskNode; level: number }> = ({ node, level }) 
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.3 }}
-            className="ml-6 pl-4 border-l-2 border-gray-200"
+            className="ml-6 pl-4 border-l-2 border-border"
           >
             {node.children?.map((child) => (
               <TreeNode key={child.id} node={child} level={level + 1} />
@@ -198,149 +198,153 @@ const ProjectStructure: React.FC = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-cow-pink">
-      {/* Header */}
-      <div className="bg-[#21191a] text-white py-8 px-4 sm:px-6">
-        <div className="max-w-6xl mx-auto">
-          <Link 
-            to="/" 
-            className="inline-flex items-center gap-2 text-white/60 hover:text-white mb-5 transition-colors text-sm"
-          >
-            <ArrowLeft className="w-4 h-4" />
-            Zurück zur Startseite
-          </Link>
-          
-          <h1 className="text-3xl sm:text-4xl font-bold mb-1">Projektübersicht</h1>
-          <p className="text-white/60">JobMatch-App • Alle Projektunterlagen</p>
-        </div>
-      </div>
+    <div className="min-h-screen bg-background">
+      {/* Grid Background */}
+      <div 
+        className="fixed inset-0 pointer-events-none"
+        style={{
+          backgroundImage: `
+            linear-gradient(to right, rgba(0,0,0,0.03) 1px, transparent 1px),
+            linear-gradient(to bottom, rgba(0,0,0,0.03) 1px, transparent 1px)
+          `,
+          backgroundSize: '40px 40px'
+        }}
+      />
 
-      {/* Tab Navigation */}
-      <div className="bg-white border-b sticky top-0 z-30">
+      {/* Navigation */}
+      <Navigation />
+
+      {/* Main Content */}
+      <div className="relative pt-28 pb-12">
         <div className="max-w-6xl mx-auto px-4 sm:px-6">
-          <div className="flex gap-1">
-            {tabs.map((tab) => {
-              const Icon = tab.icon;
-              return (
-                <button
-                  key={tab.id}
-                  onClick={() => setActiveTab(tab.id)}
-                  className={`
-                    flex items-center gap-2 px-4 py-3 text-sm font-medium transition-colors relative
-                    ${activeTab === tab.id 
-                      ? 'text-blue-600' 
-                      : 'text-gray-600 hover:text-gray-800'
-                    }
-                  `}
-                >
-                  <Icon className="w-4 h-4" />
-                  <span className="hidden sm:inline">{tab.label}</span>
-                  {activeTab === tab.id && (
-                    <motion.div
-                      layoutId="activeTab"
-                      className="absolute bottom-0 left-0 right-0 h-0.5 bg-blue-600"
-                    />
-                  )}
-                </button>
-              );
-            })}
+          {/* Page Header */}
+          <div className="text-center mb-10">
+            <h1 className="text-4xl sm:text-5xl font-bold text-foreground mb-3">
+              Projektübersicht
+            </h1>
+            <p className="text-lg text-muted-foreground">
+              JobMatch-App • Alle Projektunterlagen
+            </p>
           </div>
+
+          {/* Tab Navigation */}
+          <div className="flex justify-center mb-8">
+            <div className="inline-flex bg-[#21191a] rounded-full p-1 gap-1">
+              {tabs.map((tab) => {
+                const Icon = tab.icon;
+                return (
+                  <button
+                    key={tab.id}
+                    onClick={() => setActiveTab(tab.id)}
+                    className={`
+                      flex items-center gap-2 px-4 py-2 text-sm font-medium rounded-full transition-all
+                      ${activeTab === tab.id 
+                        ? 'bg-white text-foreground' 
+                        : 'text-white/70 hover:text-white'
+                      }
+                    `}
+                  >
+                    <Icon className="w-4 h-4" />
+                    <span className="hidden sm:inline">{tab.label}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Content */}
+          <AnimatePresence mode="wait">
+            {activeTab === 'structure' && (
+              <motion.div
+                key="structure"
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -20 }}
+                transition={{ duration: 0.2 }}
+              >
+                {/* Legend */}
+                <div className="bg-white rounded-2xl p-4 mb-6 border border-border">
+                  <h3 className="text-sm font-semibold text-foreground mb-3">Legende (Kategorien)</h3>
+                  <div className="flex flex-wrap gap-4 text-sm">
+                    <div className="flex items-center gap-2">
+                      <div className="w-4 h-4 rounded bg-blue-100 border-2 border-blue-400" />
+                      <span className="text-muted-foreground">Datenbank</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <div className="w-4 h-4 rounded bg-green-100 border-2 border-green-400" />
+                      <span className="text-muted-foreground">Backend</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <div className="w-4 h-4 rounded bg-orange-100 border-2 border-orange-400" />
+                      <span className="text-muted-foreground">Datensammlung</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <div className="w-4 h-4 rounded bg-purple-100 border-2 border-purple-400" />
+                      <span className="text-muted-foreground">UI/Design</span>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Tree View */}
+                <div className="bg-white rounded-2xl p-6 border border-border">
+                  <TreeNode node={projectData} level={0} />
+                </div>
+
+                {/* Team */}
+                <div className="mt-8 bg-white rounded-2xl p-6 border border-border">
+                  <h3 className="text-lg font-semibold text-foreground mb-4">Team</h3>
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    {[
+                      { name: 'Tiago', role: 'Research & Integration', color: 'bg-[#84d6fb]' },
+                      { name: 'Ilia', role: 'Design & Testing', color: 'bg-[#c6eb87]' },
+                      { name: 'Niam', role: 'Development', color: 'bg-[#f5b8d0]' },
+                    ].map((member) => (
+                      <motion.div
+                        key={member.name}
+                        whileHover={{ scale: 1.02 }}
+                        className="bg-background rounded-xl p-4 border border-border"
+                      >
+                        <div className="flex items-center gap-3">
+                          <div className={`w-10 h-10 rounded-full ${member.color} flex items-center justify-center text-foreground font-bold`}>
+                            {member.name[0]}
+                          </div>
+                          <div>
+                            <div className="font-medium text-foreground">{member.name}</div>
+                            <div className="text-xs text-muted-foreground">{member.role}</div>
+                          </div>
+                        </div>
+                      </motion.div>
+                    ))}
+                  </div>
+                </div>
+              </motion.div>
+            )}
+
+            {activeTab === 'gantt' && (
+              <motion.div
+                key="gantt"
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -20 }}
+                transition={{ duration: 0.2 }}
+              >
+                <GanttExcelView />
+              </motion.div>
+            )}
+
+            {activeTab === 'documents' && (
+              <motion.div
+                key="documents"
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -20 }}
+                transition={{ duration: 0.2 }}
+              >
+                <DocumentsView />
+              </motion.div>
+            )}
+          </AnimatePresence>
         </div>
-      </div>
-
-      {/* Content */}
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 py-6">
-        <AnimatePresence mode="wait">
-          {activeTab === 'structure' && (
-            <motion.div
-              key="structure"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -20 }}
-              transition={{ duration: 0.2 }}
-            >
-              {/* Legend */}
-              <div className="bg-white rounded-xl p-4 mb-6 shadow-sm">
-                <h3 className="text-sm font-semibold text-gray-700 mb-3">Legende (Kategorien)</h3>
-                <div className="flex flex-wrap gap-4 text-sm">
-                  <div className="flex items-center gap-2">
-                    <div className="w-4 h-4 rounded bg-blue-100 border-2 border-blue-400" />
-                    <span>Datenbank</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <div className="w-4 h-4 rounded bg-green-100 border-2 border-green-400" />
-                    <span>Backend</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <div className="w-4 h-4 rounded bg-orange-100 border-2 border-orange-400" />
-                    <span>Datensammlung</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <div className="w-4 h-4 rounded bg-purple-100 border-2 border-purple-400" />
-                    <span>UI/Design</span>
-                  </div>
-                </div>
-              </div>
-
-              {/* Tree View */}
-              <div className="bg-white rounded-2xl p-6 shadow-sm">
-                <TreeNode node={projectData} level={0} />
-              </div>
-
-              {/* Team */}
-              <div className="mt-8 bg-white rounded-xl p-6 shadow-sm">
-                <h3 className="text-lg font-semibold text-gray-800 mb-4">Team</h3>
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                  {[
-                    { name: 'Tiago', role: 'Research & Integration', color: 'from-blue-400 to-blue-600' },
-                    { name: 'Ilia', role: 'Design & Testing', color: 'from-purple-400 to-purple-600' },
-                    { name: 'Niam', role: 'Development', color: 'from-green-400 to-green-600' },
-                  ].map((member) => (
-                    <motion.div
-                      key={member.name}
-                      whileHover={{ scale: 1.02 }}
-                      className="bg-gray-50 rounded-xl p-4 border border-gray-100"
-                    >
-                      <div className="flex items-center gap-3">
-                        <div className={`w-10 h-10 rounded-full bg-gradient-to-br ${member.color} flex items-center justify-center text-white font-bold`}>
-                          {member.name[0]}
-                        </div>
-                        <div>
-                          <div className="font-medium text-gray-800">{member.name}</div>
-                          <div className="text-xs text-gray-500">{member.role}</div>
-                        </div>
-                      </div>
-                    </motion.div>
-                  ))}
-                </div>
-              </div>
-            </motion.div>
-          )}
-
-          {activeTab === 'gantt' && (
-            <motion.div
-              key="gantt"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -20 }}
-              transition={{ duration: 0.2 }}
-            >
-              <GanttExcelView />
-            </motion.div>
-          )}
-
-          {activeTab === 'documents' && (
-            <motion.div
-              key="documents"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -20 }}
-              transition={{ duration: 0.2 }}
-            >
-              <DocumentsView />
-            </motion.div>
-          )}
-        </AnimatePresence>
       </div>
     </div>
   );
