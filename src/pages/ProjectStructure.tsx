@@ -200,14 +200,32 @@ const ProjectStructure: React.FC = () => {
   return (
     <div className="min-h-screen bg-gray-100">
       {/* Header */}
-      <div className="bg-[#21191a] text-white py-6 px-4 sm:px-6">
-        <div className="max-w-6xl mx-auto">
-          <Link to="/" className="inline-flex items-center gap-2 text-white/70 hover:text-white mb-4 transition-colors">
-            <ArrowLeft className="w-4 h-4" />
+      <div className="relative bg-gradient-to-br from-[#1a1a2e] via-[#16213e] to-[#0f3460] text-white py-10 px-4 sm:px-6 overflow-hidden">
+        {/* Background decoration */}
+        <div className="absolute inset-0 overflow-hidden">
+          <div className="absolute -top-24 -right-24 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl" />
+          <div className="absolute -bottom-24 -left-24 w-72 h-72 bg-purple-500/10 rounded-full blur-3xl" />
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-white/5 via-transparent to-transparent" />
+        </div>
+        
+        <div className="max-w-6xl mx-auto relative z-10">
+          <Link 
+            to="/" 
+            className="inline-flex items-center gap-2 text-white/60 hover:text-white mb-6 transition-all duration-300 group text-sm"
+          >
+            <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
             Zurück zur Startseite
           </Link>
-          <h1 className="text-3xl sm:text-4xl font-bold mb-2">Projektübersicht</h1>
-          <p className="text-white/70">JobMatch-App - Alle Projektunterlagen</p>
+          
+          <div className="flex items-center gap-4 mb-3">
+            <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-blue-400 to-purple-500 flex items-center justify-center shadow-lg shadow-blue-500/20">
+              <LayoutGrid className="w-6 h-6 text-white" />
+            </div>
+            <div>
+              <h1 className="text-3xl sm:text-4xl font-bold tracking-tight">Projektübersicht</h1>
+              <p className="text-white/60 text-sm mt-1">JobMatch-App • Alle Projektunterlagen</p>
+            </div>
+          </div>
         </div>
       </div>
 
