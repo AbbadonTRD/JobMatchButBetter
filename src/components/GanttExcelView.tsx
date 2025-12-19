@@ -193,8 +193,16 @@ const GanttExcelView: React.FC = () => {
       className="bg-white rounded-2xl border border-border overflow-hidden"
     >
       {/* Title */}
-      <div className="bg-[#4472C4] text-white p-3 text-center font-bold text-lg">
-        Gantt-Diagramm
+      <div className="bg-[#4472C4] text-white p-3 text-center font-bold text-lg flex items-center justify-between px-4">
+        <a 
+          href="/documents/Gant.xlsx" 
+          download 
+          className="text-sm text-white/90 hover:text-white hover:underline flex items-center gap-1"
+        >
+          ↓ Excel herunterladen
+        </a>
+        <span>Gantt-Diagramm</span>
+        <div className="w-[140px]"></div>
       </div>
       
       {/* Team Legend */}
@@ -215,11 +223,6 @@ const GanttExcelView: React.FC = () => {
           <span className="text-yellow-400">◆</span>
           Meilenstein
         </span>
-      </div>
-
-      {/* Resize Instructions */}
-      <div className="bg-blue-50 text-blue-700 text-xs p-2 text-center border-b border-blue-200">
-        💡 Ziehen Sie die Spaltenränder, um die Breite anzupassen | Ziehen Sie die Zeilenränder für die Höhe
       </div>
 
       {/* Scrollable Table */}
@@ -390,15 +393,9 @@ const GanttExcelView: React.FC = () => {
         </table>
       </div>
       
-      {/* Download Link */}
-      <div className="p-4 bg-gray-50 border-t flex justify-end">
-        <a 
-          href="/documents/Gant.xlsx" 
-          download 
-          className="text-sm text-blue-600 hover:text-blue-800 hover:underline flex items-center gap-1"
-        >
-          📥 Excel herunterladen
-        </a>
+      {/* Resize Hint */}
+      <div className="p-2 bg-gray-50 border-t text-center">
+        <span className="text-xs text-gray-500">Spalten- und Zeilenränder ziehen zum Anpassen</span>
       </div>
     </motion.div>
   );
