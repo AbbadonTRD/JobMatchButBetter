@@ -1,36 +1,29 @@
 import React from 'react';
 import { useLanguage } from '@/contexts/LanguageContext';
-import { Globe } from 'lucide-react';
 
 const LanguageSwitcher: React.FC = () => {
   const { language, setLanguage } = useLanguage();
 
   return (
-    <div className="flex items-center gap-0.5 bg-white/10 rounded-full p-0.5">
+    <div className="flex items-center bg-white/20 rounded-full overflow-hidden">
       <button
         type="button"
-        onClick={(e) => {
-          e.stopPropagation();
-          setLanguage('de');
-        }}
-        className={`px-3 py-1.5 text-xs font-medium rounded-full transition-colors cursor-pointer select-none ${
+        onClick={() => setLanguage('de')}
+        className={`px-3 py-1.5 text-xs font-semibold transition-all duration-200 ${
           language === 'de'
-            ? 'bg-white text-black'
-            : 'text-white/70 hover:text-white'
+            ? 'bg-white text-[#21191a]'
+            : 'bg-transparent text-white hover:bg-white/10'
         }`}
       >
         DE
       </button>
       <button
         type="button"
-        onClick={(e) => {
-          e.stopPropagation();
-          setLanguage('en');
-        }}
-        className={`px-3 py-1.5 text-xs font-medium rounded-full transition-colors cursor-pointer select-none ${
+        onClick={() => setLanguage('en')}
+        className={`px-3 py-1.5 text-xs font-semibold transition-all duration-200 ${
           language === 'en'
-            ? 'bg-white text-black'
-            : 'text-white/70 hover:text-white'
+            ? 'bg-white text-[#21191a]'
+            : 'bg-transparent text-white hover:bg-white/10'
         }`}
       >
         EN
