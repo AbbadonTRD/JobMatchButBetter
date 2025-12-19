@@ -304,10 +304,11 @@ const GanttExcelView: React.FC = () => {
               {dateColumns.map((col, idx) => (
                 <th 
                   key={idx} 
-                  className="border border-blue-300 px-0.5 py-0.5 text-center text-[10px]"
+                  className="border border-blue-300 px-0.5 py-0.5 text-center text-[10px] relative"
                   style={{ width: columnWidths.day, minWidth: columnWidths.day }}
                 >
                   {col.dayNum}
+                  <ResizeHandle column="day" />
                 </th>
               ))}
             </tr>
