@@ -26,90 +26,89 @@ const Footer: React.FC = () => {
 
   return (
     <footer className="relative bg-[#000000]">
-      {/* Cave-in transition - rounded pill tab from pink dipping into black */}
-      <div className="relative">
-        <div className="bg-cow-pink h-16 relative">
-          {/* Pink rounded pill that extends down into footer */}
-          <div className="absolute left-1/2 -translate-x-1/2 top-0 w-[280px] sm:w-[400px] h-24 bg-cow-pink rounded-b-full" />
-        </div>
+      {/* Cave-in transition (match reference): a wide pink rounded capsule that dips into black */}
+      <div className="relative bg-cow-pink h-24 sm:h-28">
+        <div className="pointer-events-none absolute left-1/2 -translate-x-1/2 bottom-0 w-[calc(100%-2.5rem)] sm:w-[calc(100%-4rem)] max-w-6xl h-24 sm:h-28 bg-cow-pink rounded-b-[56px] shadow-[0_24px_80px_rgba(0,0,0,0.45)]" />
       </div>
 
-      {/* Main Footer Content */}
-      <div className="bg-[#000000] text-white pt-8 pb-6 px-4 sm:px-6">
-        <div className="max-w-5xl mx-auto">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-10">
-            {/* Company Info */}
-            <div className="lg:col-span-4">
-              {/* Logo */}
-              <div className="flex items-center gap-2 mb-4">
-                <span className="text-base font-bold text-white/80">JobMatch</span>
-              </div>
+      <div className="relative -mt-10 sm:-mt-12 bg-[#000000]">
+        {/* Main Footer Content */}
+        <div className="text-white pt-8 sm:pt-10 pb-5 px-4 sm:px-6">
+          <div className="max-w-5xl mx-auto">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-10">
+              {/* Company Info */}
+              <div className="lg:col-span-4">
+                {/* Logo */}
+                <div className="flex items-center gap-2 mb-4">
+                  <span className="text-base font-bold text-white/80">JobMatch</span>
+                </div>
 
-              <p className="text-xs text-white/50 leading-relaxed mb-5 max-w-[280px]">
-                JobMatch helps you find your dream apprenticeship with AI-powered matching. Just swipe, match, and start your career.
-              </p>
+                <p className="text-xs text-white/50 leading-relaxed mb-5 max-w-[280px]">
+                  JobMatch helps you find your dream apprenticeship with AI-powered matching. Just swipe, match, and start your career.
+                </p>
 
-              {/* Social Icons */}
-              <div className="flex items-center gap-2">
-                {['X', 'Discord', 'GitHub', 'LinkedIn'].map((icon, i) => (
-                  <a
-                    key={i}
-                    href="#"
-                    className="w-7 h-7 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20 transition-colors text-xs"
-                  >
-                    <span className="text-white/70">
-                      {icon === 'X' && '𝕏'}
-                      {icon === 'Discord' && '💬'}
-                      {icon === 'GitHub' && '⌘'}
-                      {icon === 'LinkedIn' && 'in'}
-                    </span>
-                  </a>
-                ))}
-              </div>
-            </div>
-
-            {/* Links Grid */}
-            <div className="lg:col-span-8 grid grid-cols-3 gap-6">
-              {/* About Column */}
-              <div>
-                <h4 className="text-xs font-semibold text-white mb-3">About</h4>
-                <ul className="space-y-2">
-                  {footerLinks.about.map((link) => (
-                    <li key={link.label}>
-                      <a href={link.href} className="text-xs text-white/50 hover:text-white transition-colors">
-                        {link.label}
-                      </a>
-                    </li>
+                {/* Social Icons */}
+                <div className="flex items-center gap-2">
+                  {['X', 'Discord', 'GitHub', 'LinkedIn'].map((icon, i) => (
+                    <a
+                      key={i}
+                      href="#"
+                      className="w-7 h-7 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20 transition-colors text-xs"
+                    >
+                      <span className="text-white/70">
+                        {icon === 'X' && '𝕏'}
+                        {icon === 'Discord' && '💬'}
+                        {icon === 'GitHub' && '⌘'}
+                        {icon === 'LinkedIn' && 'in'}
+                      </span>
+                    </a>
                   ))}
-                </ul>
+                </div>
               </div>
 
-              {/* Products Column */}
-              <div>
-                <h4 className="text-xs font-semibold text-white mb-3">Products</h4>
-                <ul className="space-y-2">
-                  {footerLinks.products.map((link) => (
-                    <li key={link.label}>
-                      <a href={link.href} className="text-xs text-white/50 hover:text-white transition-colors">
-                        {link.label}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+              {/* Links Grid */}
+              <div className="lg:col-span-8 grid grid-cols-3 gap-6">
+                {/* About Column */}
+                <div>
+                  <h4 className="text-xs font-semibold text-white mb-3">About</h4>
+                  <ul className="space-y-2">
+                    {footerLinks.about.map((link) => (
+                      <li key={link.label}>
+                        <a href={link.href} className="text-xs text-white/50 hover:text-white transition-colors">
+                          {link.label}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
 
-              {/* Help Column */}
-              <div>
-                <h4 className="text-xs font-semibold text-white mb-3">Help</h4>
-                <ul className="space-y-2">
-                  {footerLinks.help.map((link) => (
-                    <li key={link.label}>
-                      <a href={link.href} className="text-xs text-white/50 hover:text-white transition-colors">
-                        {link.label}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
+                {/* Products Column */}
+                <div>
+                  <h4 className="text-xs font-semibold text-white mb-3">Products</h4>
+                  <ul className="space-y-2">
+                    {footerLinks.products.map((link) => (
+                      <li key={link.label}>
+                        <a href={link.href} className="text-xs text-white/50 hover:text-white transition-colors">
+                          {link.label}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                {/* Help Column */}
+                <div>
+                  <h4 className="text-xs font-semibold text-white mb-3">Help</h4>
+                  <ul className="space-y-2">
+                    {footerLinks.help.map((link) => (
+                      <li key={link.label}>
+                        <a href={link.href} className="text-xs text-white/50 hover:text-white transition-colors">
+                          {link.label}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               </div>
             </div>
           </div>
