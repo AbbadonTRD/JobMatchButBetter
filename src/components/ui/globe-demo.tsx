@@ -1,6 +1,14 @@
-import React from "react";
+import React, { lazy, Suspense, useState, useEffect } from "react";
 import { motion } from "framer-motion";
-import { World } from "@/components/ui/globe";
+
+// Lazy load the heavy 3D globe component
+const World = lazy(() => import("@/components/ui/globe").then(m => ({ default: m.World })));
+
+const GlobeLoader = () => (
+  <div className="w-full h-full flex items-center justify-center">
+    <div className="w-12 h-12 border-2 border-indigo-500/30 border-t-indigo-500 rounded-full animate-spin" />
+  </div>
+);
 
 export default function GlobeDemo() {
   const globeConfig = {
@@ -103,7 +111,9 @@ export default function GlobeDemo() {
         </motion.div>
         <div className="absolute w-full bottom-0 inset-x-0 h-40 bg-gradient-to-b pointer-events-none select-none from-transparent to-[#0d0e21] z-40" />
         <div className="absolute w-full -bottom-20 h-72 md:h-full z-10">
-          <World data={sampleArcs} globeConfig={globeConfig} />
+          <Suspense fallback={<GlobeLoader />}>
+            <World data={sampleArcs} globeConfig={globeConfig} />
+          </Suspense>
         </div>
       </div>
     </div>
