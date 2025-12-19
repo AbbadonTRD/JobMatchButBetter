@@ -104,16 +104,8 @@ const GanttExcelView: React.FC = () => {
       className="bg-white rounded-2xl border border-border overflow-hidden"
     >
       {/* Title */}
-      <div className="bg-[#4472C4] text-white p-3 text-center font-bold text-lg flex items-center justify-between">
-        <span></span>
-        <span>Gantt-Diagramm</span>
-        <a 
-          href="/documents/Gant.xlsx" 
-          download 
-          className="text-sm text-white/90 hover:text-white hover:underline flex items-center gap-1"
-        >
-          📥 Excel herunterladen
-        </a>
+      <div className="bg-[#4472C4] text-white p-3 text-center font-bold text-lg">
+        Gantt-Diagramm
       </div>
       
       {/* Team Legend */}
@@ -237,6 +229,16 @@ const GanttExcelView: React.FC = () => {
         </table>
       </div>
       
+      {/* Download Link */}
+      <div className="p-4 bg-gray-50 border-t flex justify-end">
+        <a 
+          href="/documents/Gant.xlsx" 
+          download 
+          className="text-sm text-blue-600 hover:text-blue-800 hover:underline flex items-center gap-1"
+        >
+          📥 Excel herunterladen
+        </a>
+      </div>
     </motion.div>
   );
 };
