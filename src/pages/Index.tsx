@@ -1,9 +1,6 @@
 import React, { lazy, Suspense } from "react";
-import { Link } from "react-router-dom";
 import Navigation from "@/components/Navigation";
 import Hero from "@/components/Hero";
-import { Button } from "@/components/ui/button";
-import { FileText } from "lucide-react";
 import { ScrollReveal } from "@/components/ui/scroll-reveal";
 import { useLanguage } from "@/contexts/LanguageContext";
 import teamIlia from "@/assets/team-ilia.png";
@@ -96,16 +93,6 @@ const Index = () => {
         </ScrollReveal>
 
         <MetricsSection />
-        
-        {/* Documentation Link */}
-        <div className="flex justify-center py-8 bg-cow-pink">
-          <Link to="/project-structure">
-            <Button variant="outline" className="gap-2 border-black/20 hover:bg-black/5 text-black">
-              <FileText className="w-4 h-4" />
-              View Our Documentation
-            </Button>
-          </Link>
-        </div>
         
         <ScrollReveal variant="fade">
           <WaitlistSection />
