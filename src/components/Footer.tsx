@@ -25,15 +25,16 @@ const Footer: React.FC = () => {
   const repeatedText = marqueeText.repeat(8);
 
   return (
-    <footer className="relative bg-footer text-footer-foreground">
-      {/* Cave-in transition (smaller, like reference) */}
-      <div className="relative bg-cow-pink h-20 sm:h-24">
-        <div className="pointer-events-none absolute left-1/2 -translate-x-1/2 bottom-0 w-[calc(100%-3rem)] sm:w-[calc(100%-5rem)] max-w-6xl h-20 sm:h-24 bg-cow-pink rounded-b-[44px]" />
-      </div>
+    <footer className="relative">
+      {/* Black footer background */}
+      <div className="bg-footer pt-16 sm:pt-20">
+        {/* Pink bento box overlapping on top (cave-in effect) */}
+        <div className="absolute top-0 left-0 right-0 z-10 px-3 sm:px-5">
+          <div className="max-w-6xl mx-auto h-14 sm:h-16 bg-cow-pink rounded-b-[28px] sm:rounded-b-[36px] -mt-0" />
+        </div>
 
-      <div className="relative -mt-8 sm:-mt-10 bg-footer">
-        {/* Main Footer Content (smaller) */}
-        <div className="pt-6 sm:pt-7 pb-4 px-4 sm:px-6">
+        {/* Main Footer Content */}
+        <div className="relative z-0 text-footer-foreground pt-4 sm:pt-6 pb-4 px-4 sm:px-6">
           <div className="max-w-5xl mx-auto">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 mb-7">
               {/* Company Info */}
