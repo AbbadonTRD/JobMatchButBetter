@@ -365,6 +365,29 @@ const ProjectStructure: React.FC = () => {
                 transition={{ duration: 0.2 }}
                 className="space-y-6"
               >
+                {/* Netzplan Image */}
+                <div className="bg-white rounded-2xl border border-border overflow-hidden">
+                  <div className="p-4 border-b border-border bg-background">
+                    <h3 className="font-semibold text-foreground">{t('netzplan.title')}</h3>
+                    <p className="text-sm text-muted-foreground">{t('netzplan.clickToEnlarge')}</p>
+                  </div>
+                  <div 
+                    className="p-4 cursor-pointer hover:bg-gray-50 transition-colors"
+                    onClick={() => setImageModal(netzplan)}
+                  >
+                    <div className="relative group">
+                      <img 
+                        src={netzplan} 
+                        alt="Netzplan" 
+                        className="w-full max-w-4xl mx-auto rounded-lg shadow-md"
+                      />
+                      <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors rounded-lg flex items-center justify-center">
+                        <ZoomIn className="w-12 h-12 text-white opacity-0 group-hover:opacity-100 transition-opacity drop-shadow-lg" />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
                 {/* Explanation Card */}
                 <div className="bg-white rounded-2xl border border-border overflow-hidden p-6">
                   <h3 className="font-semibold text-foreground text-lg mb-3">{t('netzplan.whatIs')}</h3>
@@ -390,29 +413,6 @@ const ProjectStructure: React.FC = () => {
                       </div>
                       <h4 className="font-medium text-foreground text-sm">{t('netzplan.milestones')}</h4>
                       <p className="text-xs text-muted-foreground mt-1">{t('netzplan.milestonesDesc')}</p>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Netzplan Image */}
-                <div className="bg-white rounded-2xl border border-border overflow-hidden">
-                  <div className="p-4 border-b border-border bg-background">
-                    <h3 className="font-semibold text-foreground">{t('netzplan.title')}</h3>
-                    <p className="text-sm text-muted-foreground">{t('netzplan.clickToEnlarge')}</p>
-                  </div>
-                  <div 
-                    className="p-4 cursor-pointer hover:bg-gray-50 transition-colors"
-                    onClick={() => setImageModal(netzplan)}
-                  >
-                    <div className="relative group">
-                      <img 
-                        src={netzplan} 
-                        alt="Netzplan" 
-                        className="w-full max-w-4xl mx-auto rounded-lg shadow-md"
-                      />
-                      <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors rounded-lg flex items-center justify-center">
-                        <ZoomIn className="w-12 h-12 text-white opacity-0 group-hover:opacity-100 transition-opacity drop-shadow-lg" />
-                      </div>
                     </div>
                   </div>
                 </div>
