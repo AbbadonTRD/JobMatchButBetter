@@ -54,7 +54,7 @@ const Navigation: React.FC = () => {
     <>
       {/* Floating navbar container */}
       <div className="fixed top-0 left-0 right-0 z-50 p-3 sm:p-4">
-        <nav className="max-w-7xl mx-auto bg-cow-dark rounded-full px-4 sm:px-6 py-2.5 flex items-center shadow-lg">
+        <nav className="max-w-7xl mx-auto bg-[#21191a] rounded-full px-4 sm:px-6 py-2.5 flex items-center shadow-lg">
           {/* Grid Icon */}
           <button className="w-9 h-9 rounded-lg bg-white/10 flex items-center justify-center mr-3 hover:bg-white/20 transition-colors">
             <LayoutGrid className="w-4 h-4 text-white/70" />
@@ -131,13 +131,13 @@ const Navigation: React.FC = () => {
           <div className="hidden md:flex items-center gap-2">
             <button 
               onClick={() => scrollToSection('features')}
-              className="px-4 py-1.5 text-sm font-medium text-cow-dark bg-cow-green rounded-full hover:opacity-90 transition-opacity"
+              className="px-4 py-1.5 text-sm font-medium bg-[#284c14] text-[#c6eb87] rounded-full transition-colors hover:bg-white hover:text-black"
             >
-              Get Started ↗
+              Try Demo ↗
             </button>
             <button 
               onClick={() => scrollToSection('waitlist')}
-              className="px-4 py-1.5 text-sm font-medium text-white bg-[#194D3A] rounded-full hover:opacity-90 transition-opacity"
+              className="px-4 py-1.5 text-sm font-medium bg-[#84d6fb] text-[#102e75] rounded-full transition-colors hover:bg-white hover:text-black"
             >
               Join Waitlist ↗
             </button>
