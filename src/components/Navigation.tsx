@@ -1,10 +1,12 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ChevronDown, Menu, X, LayoutGrid } from 'lucide-react';
+import { Link, useNavigate } from 'react-router-dom';
 
 const Navigation: React.FC = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
+  const navigate = useNavigate();
 
   const scrollToSection = (sectionId: string) => {
     const element = document.getElementById(sectionId);
@@ -46,6 +48,7 @@ const Navigation: React.FC = () => {
       items: [
         { label: 'How It Works', id: 'products' },
         { label: 'Features', id: 'features' },
+        { label: 'Projektstruktur', id: 'project-structure', isLink: true },
       ]
     },
   ];
@@ -108,10 +111,17 @@ const Navigation: React.FC = () => {
                       transition={{ duration: 0.15 }}
                       className="absolute top-full left-0 mt-2 w-44 bg-cow-dark border border-white/10 rounded-xl shadow-xl overflow-hidden"
                     >
-                      {link.items?.map((item) => (
+                      {link.items?.map((item: any) => (
                         <button
                           key={item.id}
-                          onClick={() => scrollToSection(item.id)}
+                          onClick={() => {
+                            if (item.isLink) {
+                              navigate(`/${item.id}`);
+                              setOpenDropdown(null);
+                            } else {
+                              scrollToSection(item.id);
+                            }
+                          }}
                           className="w-full text-left px-4 py-2.5 text-sm text-white/80 hover:text-white hover:bg-white/10 transition-colors"
                         >
                           {item.label}
