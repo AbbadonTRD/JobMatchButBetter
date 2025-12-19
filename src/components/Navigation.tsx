@@ -160,18 +160,21 @@ const Navigation: React.FC = () => {
             </button>
           </div>
 
-          {/* Mobile Hamburger Button */}
-          <button
-            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="md:hidden w-9 h-9 flex items-center justify-center rounded-full transition-colors hover:bg-white/10"
-            aria-label="Toggle menu"
-          >
-            {isMobileMenuOpen ? (
-              <X className="w-5 h-5 text-white" />
-            ) : (
-              <Menu className="w-5 h-5 text-white" />
-            )}
-          </button>
+          {/* Mobile Language Switcher & Hamburger Button */}
+          <div className="md:hidden flex items-center gap-2">
+            <LanguageSwitcher />
+            <button
+              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+              className="w-9 h-9 flex items-center justify-center rounded-full transition-colors hover:bg-white/10"
+              aria-label="Toggle menu"
+            >
+              {isMobileMenuOpen ? (
+                <X className="w-5 h-5 text-white" />
+              ) : (
+                <Menu className="w-5 h-5 text-white" />
+              )}
+            </button>
+          </div>
         </nav>
       </div>
 
@@ -186,10 +189,6 @@ const Navigation: React.FC = () => {
             className="fixed top-[72px] left-3 right-3 z-40 md:hidden bg-[#e8e0df] rounded-2xl shadow-xl overflow-hidden"
           >
             <nav className="flex flex-col py-4">
-              {/* Language Switcher for Mobile */}
-              <div className="px-6 pb-4 border-b border-black/10 mb-2">
-                <LanguageSwitcher />
-              </div>
               {navLinks.map((link: any, index) => (
                 <div key={link.id}>
                   {link.isDirectLink ? (
