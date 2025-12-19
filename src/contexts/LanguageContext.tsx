@@ -163,6 +163,14 @@ const translations: Record<Language, Record<string, string>> = {
     // Netzplan
     'netzplan.title': 'Network Plan',
     'netzplan.clickToEnlarge': 'Click to enlarge',
+    'netzplan.whatIs': 'What is a Network Plan?',
+    'netzplan.description': 'A network plan (Netzplan) visualizes the logical sequence and dependencies of all project tasks. It helps identify the critical path—the longest sequence of dependent tasks that determines the minimum project duration.',
+    'netzplan.dependencies': 'Dependencies',
+    'netzplan.dependenciesDesc': 'Shows which tasks must be completed before others can start',
+    'netzplan.criticalPath': 'Critical Path',
+    'netzplan.criticalPathDesc': 'Highlights tasks that directly impact the project deadline',
+    'netzplan.milestones': 'Milestones',
+    'netzplan.milestonesDesc': 'Key checkpoints marking important project phases',
   },
   de: {
     // Navigation
@@ -318,6 +326,14 @@ const translations: Record<Language, Record<string, string>> = {
     // Netzplan
     'netzplan.title': 'Netzplan',
     'netzplan.clickToEnlarge': 'Klicken zum Vergrößern',
+    'netzplan.whatIs': 'Was ist ein Netzplan?',
+    'netzplan.description': 'Ein Netzplan visualisiert die logische Abfolge und Abhängigkeiten aller Projektaufgaben. Er hilft dabei, den kritischen Pfad zu identifizieren—die längste Sequenz abhängiger Aufgaben, die die minimale Projektdauer bestimmt.',
+    'netzplan.dependencies': 'Abhängigkeiten',
+    'netzplan.dependenciesDesc': 'Zeigt welche Aufgaben abgeschlossen sein müssen, bevor andere starten können',
+    'netzplan.criticalPath': 'Kritischer Pfad',
+    'netzplan.criticalPathDesc': 'Hebt Aufgaben hervor, die direkt die Projektfrist beeinflussen',
+    'netzplan.milestones': 'Meilensteine',
+    'netzplan.milestonesDesc': 'Wichtige Kontrollpunkte, die bedeutende Projektphasen markieren',
   },
 };
 

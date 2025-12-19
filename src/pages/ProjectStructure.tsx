@@ -363,7 +363,38 @@ const ProjectStructure: React.FC = () => {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -20 }}
                 transition={{ duration: 0.2 }}
+                className="space-y-6"
               >
+                {/* Explanation Card */}
+                <div className="bg-white rounded-2xl border border-border overflow-hidden p-6">
+                  <h3 className="font-semibold text-foreground text-lg mb-3">{t('netzplan.whatIs')}</h3>
+                  <p className="text-muted-foreground mb-4">{t('netzplan.description')}</p>
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div className="bg-background rounded-xl p-4 border border-border">
+                      <div className="w-8 h-8 bg-blue-100 rounded-lg flex items-center justify-center mb-2">
+                        <GitBranch className="w-4 h-4 text-blue-600" />
+                      </div>
+                      <h4 className="font-medium text-foreground text-sm">{t('netzplan.dependencies')}</h4>
+                      <p className="text-xs text-muted-foreground mt-1">{t('netzplan.dependenciesDesc')}</p>
+                    </div>
+                    <div className="bg-background rounded-xl p-4 border border-border">
+                      <div className="w-8 h-8 bg-green-100 rounded-lg flex items-center justify-center mb-2">
+                        <Clock className="w-4 h-4 text-green-600" />
+                      </div>
+                      <h4 className="font-medium text-foreground text-sm">{t('netzplan.criticalPath')}</h4>
+                      <p className="text-xs text-muted-foreground mt-1">{t('netzplan.criticalPathDesc')}</p>
+                    </div>
+                    <div className="bg-background rounded-xl p-4 border border-border">
+                      <div className="w-8 h-8 bg-purple-100 rounded-lg flex items-center justify-center mb-2">
+                        <LayoutGrid className="w-4 h-4 text-purple-600" />
+                      </div>
+                      <h4 className="font-medium text-foreground text-sm">{t('netzplan.milestones')}</h4>
+                      <p className="text-xs text-muted-foreground mt-1">{t('netzplan.milestonesDesc')}</p>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Netzplan Image */}
                 <div className="bg-white rounded-2xl border border-border overflow-hidden">
                   <div className="p-4 border-b border-border bg-background">
                     <h3 className="font-semibold text-foreground">{t('netzplan.title')}</h3>
