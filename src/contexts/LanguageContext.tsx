@@ -23,13 +23,13 @@ const translations: Record<Language, Record<string, string>> = {
     'team.subtitle': 'The passionate Digital Business Developers driving innovation at JobMatch',
     
     // Testimonials
-    'testimonial.ilia.quote': "As a Digital Business Developer, I specialize in turning complex ideas into elegant solutions. My secret weapon? A well-timed coffee break and the occasional unconventional brainstorm.",
+    'testimonial.ilia.quote': "I turn caffeine into code. Sometimes it even works.",
     'testimonial.ilia.name': 'Ilia Drovossekov',
     'testimonial.ilia.designation': 'Digital Business Developer at Santis Training AG',
-    'testimonial.tiago.quote': "We created JobMatch because finding an apprenticeship shouldn't feel like searching for a needle in a haystack. Our mission: making career starts as smooth as a perfect espresso.",
+    'testimonial.tiago.quote': "Built JobMatch so nobody has to send 100 applications like I did. You're welcome.",
     'testimonial.tiago.name': 'Tiago Cevallos de Carvalho',
     'testimonial.tiago.designation': 'Digital Business Developer at Swisscom (Schweiz) AG',
-    'testimonial.niam.quote': "I believe the best user experiences are the ones that feel invisible. When technology just works, that's when the magic happens. Also, I'm great at pretending to understand complex algorithms.",
+    'testimonial.niam.quote': "I make things look pretty and pretend I understand the backend.",
     'testimonial.niam.name': 'Niam Würth',
     'testimonial.niam.designation': 'Digital Business Developer at Yousty AG',
     
@@ -197,13 +197,13 @@ const translations: Record<Language, Record<string, string>> = {
     'team.subtitle': 'Die leidenschaftlichen Digital Business Developer, die Innovation bei JobMatch vorantreiben',
     
     // Testimonials
-    'testimonial.ilia.quote': "Als Digital Business Developer verwandle ich komplexe Ideen in elegante Lösungen. Meine Geheimwaffe? Eine gut getimte Kaffeepause und das gelegentliche unkonventionelle Brainstorming.",
+    'testimonial.ilia.quote': "Ich verwandle Koffein in Code. Manchmal funktioniert es sogar.",
     'testimonial.ilia.name': 'Ilia Drovossekov',
     'testimonial.ilia.designation': 'Digital Business Developer bei Santis Training AG',
-    'testimonial.tiago.quote': "Wir haben JobMatch entwickelt, weil Lehrstellensuche sich nicht wie die Suche nach der Nadel im Heuhaufen anfühlen sollte. Unsere Mission: Karrierestarts so smooth wie ein perfekter Espresso.",
+    'testimonial.tiago.quote': "Habe JobMatch gebaut, damit niemand 100 Bewerbungen schreiben muss wie ich. Gern geschehen.",
     'testimonial.tiago.name': 'Tiago Cevallos de Carvalho',
     'testimonial.tiago.designation': 'Digital Business Developer bei Swisscom (Schweiz) AG',
-    'testimonial.niam.quote': "Ich glaube, die besten Nutzererlebnisse sind die, die sich unsichtbar anfühlen. Wenn Technologie einfach funktioniert, passiert die Magie. Ausserdem bin ich grossartig darin, so zu tun, als würde ich komplexe Algorithmen verstehen.",
+    'testimonial.niam.quote': "Ich mache Dinge hübsch und tue so, als würde ich das Backend verstehen.",
     'testimonial.niam.name': 'Niam Würth',
     'testimonial.niam.designation': 'Digital Business Developer bei Yousty AG',
     
