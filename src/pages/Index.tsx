@@ -28,21 +28,21 @@ const Index = () => {
   
   const testimonials = [
     {
-      quote: "I dont really know what were building im just here for the Muettermilchglace",
-      name: "Ilia Drovossekov",
-      designation: "Digital Business Developer at Santis Training AG",
+      quote: t('testimonial.ilia.quote'),
+      name: t('testimonial.ilia.name'),
+      designation: t('testimonial.ilia.designation'),
       src: teamIlia,
     },
     {
-      quote: "We Came up with the Idea to get Apprenticeships the easy way. I made my Apprentice Pregnant",
-      name: "Tiago Cevallos de Carvalho",
-      designation: "Digital Business Developer at Swisscom (Schweiz) AG.",
+      quote: t('testimonial.tiago.quote'),
+      name: t('testimonial.tiago.name'),
+      designation: t('testimonial.tiago.designation'),
       src: teamTiago,
     },
     {
-      quote: "I want to stay anonymous pls dont ask me anything",
-      name: "Niam Würth",
-      designation: "Digital Business Developer at Yousty AG.",
+      quote: t('testimonial.niam.quote'),
+      name: t('testimonial.niam.name'),
+      designation: t('testimonial.niam.designation'),
       src: teamNiam,
     },
   ];
