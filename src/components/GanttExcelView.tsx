@@ -1,6 +1,7 @@
-import React, { useState, useCallback, useRef } from 'react';
+import React, { useState, useCallback, useRef, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { useLanguage } from '@/contexts/LanguageContext';
+import { useIsMobile } from '@/hooks/use-mobile';
 
 interface GanttTask {
   id: string;
@@ -99,6 +100,8 @@ interface ColumnWidths {
 
 const GanttExcelView: React.FC = () => {
   const { t } = useLanguage();
+  const isMobile = useIsMobile();
+  
   const [columnWidths, setColumnWidths] = useState<ColumnWidths>({
     name: 280,
     responsible: 70,
@@ -107,6 +110,29 @@ const GanttExcelView: React.FC = () => {
     end: 70,
     day: 18,
   });
+  
+  // Adjust column widths for mobile
+  useEffect(() => {
+    if (isMobile) {
+      setColumnWidths({
+        name: 160,
+        responsible: 50,
+        progress: 45,
+        start: 55,
+        end: 55,
+        day: 14,
+      });
+    } else {
+      setColumnWidths({
+        name: 280,
+        responsible: 70,
+        progress: 60,
+        start: 70,
+        end: 70,
+        day: 18,
+      });
+    }
+  }, [isMobile]);
   
   const [rowHeight, setRowHeight] = useState(24);
   const resizingRef = useRef<{ column: keyof ColumnWidths | 'row'; startX: number; startY: number; startWidth: number; startHeight: number } | null>(null);
@@ -195,41 +221,50 @@ const GanttExcelView: React.FC = () => {
       className="bg-white rounded-2xl border border-border overflow-hidden"
     >
       {/* Title */}
-      <div className="bg-[#4472C4] text-white p-3 text-center font-bold text-lg flex items-center justify-between px-4">
+      <div className="bg-[#4472C4] text-white p-2 md:p-3 text-center font-bold text-sm md:text-lg flex flex-col md:flex-row items-center justify-between px-2 md:px-4 gap-2 md:gap-0">
         <a 
           href="/documents/Gant.xlsx" 
           download 
-          className="text-sm text-white/90 hover:text-white hover:underline flex items-center gap-1"
+          className="text-xs md:text-sm text-white/90 hover:text-white hover:underline flex items-center gap-1 order-2 md:order-1"
         >
           ↓ {t('gantt.downloadExcel')}
         </a>
-        <span>{t('gantt.title')}</span>
-        <div className="w-[140px]"></div>
+        <span className="order-1 md:order-2">{t('gantt.title')}</span>
+        <div className="hidden md:block w-[140px]"></div>
       </div>
       
       {/* Team Legend */}
-      <div className="bg-[#4472C4] text-white p-2 flex items-center justify-center gap-6 text-sm border-t border-blue-400">
-        <span className="flex items-center gap-2">
-          <span className="w-3 h-3 rounded-full bg-blue-300"></span>
+      <div className="bg-[#4472C4] text-white p-2 flex flex-wrap items-center justify-center gap-3 md:gap-6 text-xs md:text-sm border-t border-blue-400">
+        <span className="flex items-center gap-1 md:gap-2">
+          <span className="w-2 h-2 md:w-3 md:h-3 rounded-full bg-blue-300"></span>
           Tiago
         </span>
-        <span className="flex items-center gap-2">
-          <span className="w-3 h-3 rounded-full bg-purple-400"></span>
+        <span className="flex items-center gap-1 md:gap-2">
+          <span className="w-2 h-2 md:w-3 md:h-3 rounded-full bg-purple-400"></span>
           Ilia
         </span>
-        <span className="flex items-center gap-2">
-          <span className="w-3 h-3 rounded-full bg-green-400"></span>
+        <span className="flex items-center gap-1 md:gap-2">
+          <span className="w-2 h-2 md:w-3 md:h-3 rounded-full bg-green-400"></span>
           Niam
         </span>
-        <span className="flex items-center gap-2">
-          <span className="text-yellow-400">◆</span>
+        <span className="flex items-center gap-1 md:gap-2">
+          <span className="text-yellow-400 text-xs md:text-base">◆</span>
           {t('gantt.milestone')}
         </span>
       </div>
+      
+      {/* Mobile scroll hint */}
+      {isMobile && (
+        <div className="bg-blue-100 text-blue-700 text-xs p-2 text-center flex items-center justify-center gap-2">
+          <span>←</span>
+          <span>{t('gantt.scrollHint') || 'Scroll horizontally to see timeline'}</span>
+          <span>→</span>
+        </div>
+      )}
 
       {/* Scrollable Table */}
-      <div className="overflow-x-auto">
-        <table className="w-max min-w-full border-collapse text-xs" style={{ tableLayout: 'fixed' }}>
+      <div className="overflow-x-auto overflow-y-auto max-h-[60vh] md:max-h-none" style={{ WebkitOverflowScrolling: 'touch' }}>
+        <table className="w-max min-w-full border-collapse text-[10px] md:text-xs" style={{ tableLayout: 'fixed' }}>
           {/* Week Headers */}
           <thead>
             <tr className="bg-[#4472C4] text-white">

@@ -152,6 +152,7 @@ const translations: Record<Language, Record<string, string>> = {
     "gantt.endDate": "End Date",
     "gantt.milestone": "Milestone",
     "gantt.resizeHint": "Drag column and row borders to resize",
+    "gantt.scrollHint": "Scroll horizontally to see timeline",
 
     // Documents
     "documents.title": "All Project Documents",
@@ -339,6 +340,7 @@ const translations: Record<Language, Record<string, string>> = {
     "gantt.endDate": "Enddatum",
     "gantt.milestone": "Meilenstein",
     "gantt.resizeHint": "Spalten- und Zeilenränder ziehen zum Anpassen",
+    "gantt.scrollHint": "Horizontal scrollen für Zeitachse",
 
     // Documents
     "documents.title": "Alle Projektdokumente",
