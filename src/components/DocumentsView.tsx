@@ -98,28 +98,32 @@ const DocumentsView: React.FC = () => {
               transition={{ delay: idx * 0.05 }}
               className="p-4 hover:bg-background transition-colors"
             >
-              <div className="flex items-center gap-4">
-                {getFileIcon(doc.type)}
-                <div className="flex-1">
-                  <h4 className="font-medium text-foreground">{doc.name}</h4>
-                  <p className="text-sm text-muted-foreground">{t(doc.descriptionKey)}</p>
+              <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4">
+                <div className="flex items-center gap-3 sm:gap-4 flex-1 min-w-0">
+                  <div className="shrink-0">
+                    {getFileIcon(doc.type)}
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <h4 className="font-medium text-foreground text-sm sm:text-base truncate">{doc.name}</h4>
+                    <p className="text-xs sm:text-sm text-muted-foreground">{t(doc.descriptionKey)}</p>
+                  </div>
                 </div>
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-2 flex-wrap sm:flex-nowrap ml-11 sm:ml-0">
                   {doc.type === 'pdf' && (
                     <button
                       onClick={() => setPdfModal(doc.path)}
-                      className="px-3 py-1.5 text-sm bg-blue-100 text-blue-700 rounded-lg hover:bg-blue-200 transition-colors flex items-center gap-1"
+                      className="px-3 py-1.5 text-xs sm:text-sm bg-blue-100 text-blue-700 rounded-lg hover:bg-blue-200 transition-colors flex items-center gap-1 whitespace-nowrap"
                     >
-                      <ExternalLink className="w-4 h-4" />
+                      <ExternalLink className="w-3 h-3 sm:w-4 sm:h-4" />
                       {t('documents.view')}
                     </button>
                   )}
                   {doc.type === 'png' && (
                     <button
                       onClick={() => setImageModal(doc.path)}
-                      className="px-3 py-1.5 text-sm bg-blue-100 text-blue-700 rounded-lg hover:bg-blue-200 transition-colors flex items-center gap-1"
+                      className="px-3 py-1.5 text-xs sm:text-sm bg-blue-100 text-blue-700 rounded-lg hover:bg-blue-200 transition-colors flex items-center gap-1 whitespace-nowrap"
                     >
-                      <ZoomIn className="w-4 h-4" />
+                      <ZoomIn className="w-3 h-3 sm:w-4 sm:h-4" />
                       {t('documents.enlarge')}
                     </button>
                   )}
@@ -127,9 +131,9 @@ const DocumentsView: React.FC = () => {
                     href={doc.path}
                     download={doc.type !== 'png'}
                     target={doc.type === 'png' ? '_blank' : undefined}
-                    className="px-3 py-1.5 text-sm bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 transition-colors flex items-center gap-1"
+                    className="px-3 py-1.5 text-xs sm:text-sm bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 transition-colors flex items-center gap-1 whitespace-nowrap"
                   >
-                    <Download className="w-4 h-4" />
+                    <Download className="w-3 h-3 sm:w-4 sm:h-4" />
                     {t('documents.download')}
                   </a>
                 </div>
