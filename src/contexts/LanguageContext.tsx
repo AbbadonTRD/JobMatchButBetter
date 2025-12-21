@@ -24,13 +24,13 @@ const translations: Record<Language, Record<string, string>> = {
     "team.subtitle": "The passionate Digital Business Developers driving innovation at JobMatch",
 
     // Testimonials
-    "testimonial.ilia.quote": "I turn caffeine into code. Sometimes it even works.",
+    "testimonial.ilia.quote": "I make things look pretty and pretend I understand the backend.",
     "testimonial.ilia.name": "Ilia Drovossekov",
     "testimonial.ilia.designation": "Digital Business Developer at Santis Training AG",
     "testimonial.tiago.quote": "Built JobMatch so nobody has to send 100 applications like I did. You're welcome.",
     "testimonial.tiago.name": "Tiago Cevallos de Carvalho",
     "testimonial.tiago.designation": "Digital Business Developer at Swisscom (Schweiz) AG",
-    "testimonial.niam.quote": "I make things look pretty and pretend I understand the backend. I do love Linux though.",
+    "testimonial.niam.quote": "I turn caffeine into code. Sometimes it even works. I also have an obsession with Linux",
     "testimonial.niam.name": "Niam Würth",
     "testimonial.niam.designation": "Digital Business Developer at Yousty AG",
 
@@ -207,7 +207,7 @@ const translations: Record<Language, Record<string, string>> = {
     "team.subtitle": "Die leidenschaftlichen Digital Business Developer, die Innovation bei JobMatch vorantreiben",
 
     // Testimonials
-    "testimonial.ilia.quote": "Ich verwandle Koffein in Code. Manchmal funktioniert es sogar.",
+    "testimonial.ilia.quote": "Ich sorge dafür, dass alles hübsch ist und tu so, als würde ich das Backend verstehen.",
     "testimonial.ilia.name": "Ilia Drovossekov",
     "testimonial.ilia.designation": "Digital Business Developer bei Santis Training AG",
     "testimonial.tiago.quote":
@@ -215,7 +215,7 @@ const translations: Record<Language, Record<string, string>> = {
     "testimonial.tiago.name": "Tiago Cevallos de Carvalho",
     "testimonial.tiago.designation": "Digital Business Developer bei Swisscom (Schweiz) AG",
     "testimonial.niam.quote":
-      "Ich mache Dinge hübsch und tue so, als würde ich das Backend verstehen. Ich liebe Linux trotzdem.",
+      "Aus Koffein mach ich Code und mit Glück läuft’s sogar. Ausserdem ist Linux meine kleine Obsession.",
     "testimonial.niam.name": "Niam Würth",
     "testimonial.niam.designation": "Digital Business Developer bei Yousty AG",
 
