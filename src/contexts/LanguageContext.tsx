@@ -30,9 +30,9 @@ const translations: Record<Language, Record<string, string>> = {
     "testimonial.tiago.quote": "Built JobMatch so nobody has to send 100 applications like I did. You're welcome.",
     "testimonial.tiago.name": "Tiago Cevallos de Carvalho",
     "testimonial.tiago.designation": "Digital Business Developer at Swisscom (Schweiz) AG",
-    "testimonial.niam.quote": "I turn caffeine into code. Sometimes it even works. I also have an obsession with Linux",
-    "testimonial.niam.name": "Niam Würth",
-    "testimonial.niam.designation": "Digital Business Developer at Yousty AG",
+    "testimonial.dan.quote": "I turn caffeine into code. Sometimes it even works. I also have an obsession with Linux",
+    "testimonial.dan.name": "Dan Schumacher",
+    "testimonial.dan.designation": "Digital Business Developer at Yousty AG",
 
     // Products Section
     "products.header1": "We've built the",
@@ -215,10 +215,10 @@ const translations: Record<Language, Record<string, string>> = {
       "Habe JobMatch gebaut, damit niemand 100 Bewerbungen schreiben muss wie ich. Gern geschehen.",
     "testimonial.tiago.name": "Tiago Cevallos de Carvalho",
     "testimonial.tiago.designation": "Digital Business Developer bei Swisscom (Schweiz) AG",
-    "testimonial.niam.quote":
-      "Aus Koffein mach ich Code und mit Glück läuft’s sogar. Ausserdem ist Linux meine kleine Obsession.",
-    "testimonial.niam.name": "Niam Würth",
-    "testimonial.niam.designation": "Digital Business Developer bei Yousty AG",
+    "testimonial.dan.quote":
+      "Aus Koffein mach ich Code und mit Glück läuft's sogar. Ausserdem ist Linux meine kleine Obsession.",
+    "testimonial.dan.name": "Dan Schumacher",
+    "testimonial.dan.designation": "Digital Business Developer bei Yousty AG",
 
     // Products Section
     "products.header1": "Wir haben die",

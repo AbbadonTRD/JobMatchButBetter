@@ -10,7 +10,7 @@ import projektstrukturplan from '@/assets/projektstrukturplan.png';
 import netzplan from '@/assets/netzplan.png';
 import teamIlia from '@/assets/team-ilia.png';
 import teamTiago from '@/assets/team-tiago.png';
-import teamNiam from '@/assets/team-niam.png';
+import teamDan from '@/assets/team-dan.png';
 
 interface TaskNode {
   id: string;
@@ -331,7 +331,7 @@ const ProjectStructure: React.FC = () => {
                     {[
                       { name: 'Tiago', role: 'Research & Integration', color: 'bg-[#84d6fb]', image: teamTiago },
                       { name: 'Ilia', role: 'Design & Testing', color: 'bg-[#c6eb87]', image: teamIlia },
-                      { name: 'Niam', role: 'Development', color: 'bg-[#f5b8d0]', image: teamNiam },
+                      { name: 'Dan', role: 'Development', color: 'bg-[#f5b8d0]', image: teamDan },
                     ].map((member) => (
                       <motion.div
                         key={member.name}
