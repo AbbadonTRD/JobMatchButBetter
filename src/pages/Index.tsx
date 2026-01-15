@@ -5,7 +5,7 @@ import { ScrollReveal } from "@/components/ui/scroll-reveal";
 import { useLanguage } from "@/contexts/LanguageContext";
 import teamIlia from "@/assets/team-ilia.png";
 import teamTiago from "@/assets/team-tiago.png";
-import teamNiam from "@/assets/team-niam.png";
+import teamDan from "@/assets/team-dan.png";
 
 // Lazy load below-the-fold components
 const AnimatedTestimonials = lazy(() => import("@/components/ui/animated-testimonials").then(m => ({ default: m.AnimatedTestimonials })));
@@ -40,10 +40,10 @@ const Index = () => {
       src: teamTiago,
     },
     {
-      quote: t('testimonial.niam.quote'),
-      name: t('testimonial.niam.name'),
-      designation: t('testimonial.niam.designation'),
-      src: teamNiam,
+      quote: t('testimonial.dan.quote'),
+      name: t('testimonial.dan.name'),
+      designation: t('testimonial.dan.designation'),
+      src: teamDan,
     },
   ];
 
