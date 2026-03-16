@@ -127,7 +127,7 @@ const DocumentsView: React.FC = () => {
                 <div className="flex items-center gap-2 flex-wrap sm:flex-nowrap ml-11 sm:ml-0">
                   {doc.type === 'pdf' && (
                     <button
-                      onClick={() => setPdfModal(doc.path)}
+                      onClick={() => setPdfModal({ path: doc.path, name: doc.name })}
                       className="px-3 py-1.5 text-xs sm:text-sm bg-blue-100 text-blue-700 rounded-lg hover:bg-blue-200 transition-colors flex items-center gap-1 whitespace-nowrap"
                     >
                       <ExternalLink className="w-3 h-3 sm:w-4 sm:h-4" />
