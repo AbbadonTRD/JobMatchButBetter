@@ -90,7 +90,7 @@ const getFileIcon = (type: string) => {
 
 const DocumentsView: React.FC = () => {
   const [imageModal, setImageModal] = useState<string | null>(null);
-  const [pdfModal, setPdfModal] = useState<string | null>(null);
+  const [pdfModal, setPdfModal] = useState<{ path: string; name: string } | null>(null);
   const { t } = useLanguage();
 
   return (
