@@ -357,6 +357,7 @@ const translations: Record<Language, Record<string, string>> = {
     "documents.taskListDesc": "Liste aller Arbeitspakete",
     "documents.networkPlanDesc": "Netzplan als Visio-Datei",
     "documents.shareholderPitchDesc": "Shareholder-Pitch Präsentation",
+    "documents.shareholderPitchPptxDesc": "Shareholder-Pitch als PowerPoint-Datei",
 
     // Structure Plan
     "structure.title": "Projektstrukturplan",
