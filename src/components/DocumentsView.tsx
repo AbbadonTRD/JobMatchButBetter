@@ -81,6 +81,8 @@ const getFileIcon = (type: string) => {
       return <Image className="w-8 h-8 text-blue-500" />;
     case 'vsdx':
       return <File className="w-8 h-8 text-purple-500" />;
+    case 'pptx':
+      return <File className="w-8 h-8 text-orange-500" />;
     default:
       return <File className="w-8 h-8 text-gray-500" />;
   }
