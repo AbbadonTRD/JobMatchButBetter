@@ -355,6 +355,7 @@ const translations: Record<Language, Record<string, string>> = {
     "documents.ganttChartDesc": "Gantt-Diagramm als Excel-Datei",
     "documents.taskListDesc": "Liste aller Arbeitspakete",
     "documents.networkPlanDesc": "Netzplan als Visio-Datei",
+    "documents.shareholderPitchDesc": "Shareholder-Pitch Präsentation",
 
     // Structure Plan
     "structure.title": "Projektstrukturplan",
