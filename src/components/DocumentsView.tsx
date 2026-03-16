@@ -55,6 +55,13 @@ const documents: Document[] = [
     path: '/documents/Piana_Netzplan_1.vsdx',
     descriptionKey: 'documents.networkPlanDesc',
   },
+  {
+    id: '7',
+    name: 'JobMatch_Shareholder_Pitch.pdf',
+    type: 'pdf',
+    path: '/documents/JobMatch_Shareholder_Pitch.pdf',
+    descriptionKey: 'documents.shareholderPitchDesc',
+  },
 ];
 
 const getFileIcon = (type: string) => {
