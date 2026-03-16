@@ -90,7 +90,7 @@ const getFileIcon = (type: string) => {
 
 const DocumentsView: React.FC = () => {
   const [imageModal, setImageModal] = useState<string | null>(null);
-  const [pdfModal, setPdfModal] = useState<string | null>(null);
+  const [pdfModal, setPdfModal] = useState<{ path: string; name: string } | null>(null);
   const { t } = useLanguage();
 
   return (
@@ -127,7 +127,7 @@ const DocumentsView: React.FC = () => {
                 <div className="flex items-center gap-2 flex-wrap sm:flex-nowrap ml-11 sm:ml-0">
                   {doc.type === 'pdf' && (
                     <button
-                      onClick={() => setPdfModal(doc.path)}
+                      onClick={() => setPdfModal({ path: doc.path, name: doc.name })}
                       className="px-3 py-1.5 text-xs sm:text-sm bg-blue-100 text-blue-700 rounded-lg hover:bg-blue-200 transition-colors flex items-center gap-1 whitespace-nowrap"
                     >
                       <ExternalLink className="w-3 h-3 sm:w-4 sm:h-4" />
@@ -191,7 +191,7 @@ const DocumentsView: React.FC = () => {
             onClick={(e) => e.stopPropagation()}
           >
             <div className="p-4 border-b flex items-center justify-between bg-gray-50">
-              <h3 className="font-semibold">Projektstatusbericht</h3>
+              <h3 className="font-semibold">{pdfModal.name}</h3>
               <button 
                 className="text-gray-500 hover:text-gray-700 transition-colors"
                 onClick={() => setPdfModal(null)}
@@ -200,7 +200,7 @@ const DocumentsView: React.FC = () => {
               </button>
             </div>
             <iframe 
-              src={pdfModal}
+              src={pdfModal.path}
               className="flex-1 w-full"
               title="PDF Viewer"
             />
