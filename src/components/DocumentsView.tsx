@@ -7,7 +7,7 @@ import projektstrukturplan from '@/assets/projektstrukturplan.png';
 interface Document {
   id: string;
   name: string;
-  type: 'pdf' | 'xlsx' | 'png' | 'vsdx';
+  type: 'pdf' | 'xlsx' | 'png' | 'vsdx' | 'pptx';
   path: string;
   descriptionKey: string;
 }
@@ -62,6 +62,13 @@ const documents: Document[] = [
     path: '/documents/JobMatch_Shareholder_Pitch.pdf',
     descriptionKey: 'documents.shareholderPitchDesc',
   },
+  {
+    id: '8',
+    name: 'JobMatch_Shareholder_Pitch.pptx',
+    type: 'pptx',
+    path: '/documents/JobMatch_Shareholder_Pitch.pptx',
+    descriptionKey: 'documents.shareholderPitchPptxDesc',
+  },
 ];
 
 const getFileIcon = (type: string) => {
@@ -74,6 +81,8 @@ const getFileIcon = (type: string) => {
       return <Image className="w-8 h-8 text-blue-500" />;
     case 'vsdx':
       return <File className="w-8 h-8 text-purple-500" />;
+    case 'pptx':
+      return <File className="w-8 h-8 text-orange-500" />;
     default:
       return <File className="w-8 h-8 text-gray-500" />;
   }
