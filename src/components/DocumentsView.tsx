@@ -62,6 +62,13 @@ const documents: Document[] = [
     path: '/documents/JobMatch_Shareholder_Pitch.pdf',
     descriptionKey: 'documents.shareholderPitchDesc',
   },
+  {
+    id: '8',
+    name: 'JobMatch_Shareholder_Pitch.pptx',
+    type: 'pptx',
+    path: '/documents/JobMatch_Shareholder_Pitch.pptx',
+    descriptionKey: 'documents.shareholderPitchPptxDesc',
+  },
 ];
 
 const getFileIcon = (type: string) => {
