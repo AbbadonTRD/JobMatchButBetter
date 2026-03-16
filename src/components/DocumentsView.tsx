@@ -7,7 +7,7 @@ import projektstrukturplan from '@/assets/projektstrukturplan.png';
 interface Document {
   id: string;
   name: string;
-  type: 'pdf' | 'xlsx' | 'png' | 'vsdx';
+  type: 'pdf' | 'xlsx' | 'png' | 'vsdx' | 'pptx';
   path: string;
   descriptionKey: string;
 }
