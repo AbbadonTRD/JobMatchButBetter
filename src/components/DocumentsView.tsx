@@ -191,7 +191,7 @@ const DocumentsView: React.FC = () => {
             onClick={(e) => e.stopPropagation()}
           >
             <div className="p-4 border-b flex items-center justify-between bg-gray-50">
-              <h3 className="font-semibold">Projektstatusbericht</h3>
+              <h3 className="font-semibold">{pdfModal.name}</h3>
               <button 
                 className="text-gray-500 hover:text-gray-700 transition-colors"
                 onClick={() => setPdfModal(null)}
@@ -200,7 +200,7 @@ const DocumentsView: React.FC = () => {
               </button>
             </div>
             <iframe 
-              src={pdfModal}
+              src={pdfModal.path}
               className="flex-1 w-full"
               title="PDF Viewer"
             />
