@@ -16,7 +16,7 @@ const InnovationSection: React.FC = () => {
     const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
     
     if (isMobile) {
-      window.open('/documents/JobMatch-App_Projektantrag_v1.10.pdf', '_blank');
+      window.open(`${import.meta.env.BASE_URL}documents/JobMatch-App_Projektantrag_v1.10.pdf`, '_blank');
     } else {
       setIsPdfModalOpen(true);
     }
@@ -27,7 +27,7 @@ const InnovationSection: React.FC = () => {
       <PdfModal
         isOpen={isPdfModalOpen}
         onClose={() => setIsPdfModalOpen(false)}
-        pdfUrl="/documents/JobMatch-App_Projektantrag_v1.10.pdf"
+        pdfUrl={`${import.meta.env.BASE_URL}documents/JobMatch-App_Projektantrag_v1.10.pdf`}
         title="JobMatch-App Projektantrag"
       />
     <section className="py-20 px-4 sm:px-6 font-rational relative overflow-hidden">

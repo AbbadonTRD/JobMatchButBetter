@@ -230,7 +230,7 @@ const GanttExcelView: React.FC = () => {
       {/* Title */}
       <div className="bg-[#4472C4] text-white p-2 md:p-3 text-center font-bold text-sm md:text-lg flex flex-col md:flex-row items-center justify-between px-2 md:px-4 gap-2 md:gap-0">
         <a 
-          href="/documents/Gant.xlsx" 
+          href={`${import.meta.env.BASE_URL}documents/Gant.xlsx`} 
           download 
           className="text-xs md:text-sm text-white/90 hover:text-white hover:underline flex items-center gap-1 order-2 md:order-1"
         >
