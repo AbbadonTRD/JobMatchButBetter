@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { jobData } from '@/data/jobData';
 import JobCard from './JobCard';
 import MatchModal from './MatchModal';
+import { Heart, X, PartyPopper } from 'lucide-react';
 
 const SwipeDemo: React.FC = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -53,7 +54,7 @@ const SwipeDemo: React.FC = () => {
           // End of cards
           <div className="absolute inset-0 flex items-center justify-center">
             <div className="text-center p-8 bg-white rounded-2xl shadow-xl">
-              <div className="text-6xl mb-4">🎉</div>
+              <div className="mb-4 flex justify-center"><PartyPopper className="w-14 h-14 text-pink-500" /></div>
               <h3 className="text-2xl font-bold text-foreground mb-2">
                 Demo Complete!
               </h3>
@@ -122,11 +123,11 @@ const SwipeDemo: React.FC = () => {
         </p>
         <div className="flex items-center justify-center space-x-4 text-xs text-muted-foreground">
           <div className="flex items-center">
-            <span className="text-red-500 mr-1">✕</span>
+            <X className="w-4 h-4 text-red-500 mr-1" />
             Not interested
           </div>
           <div className="flex items-center">
-            <span className="text-green-500 mr-1">♥</span>
+            <Heart className="w-4 h-4 text-green-500 mr-1" />
             Interested
           </div>
         </div>

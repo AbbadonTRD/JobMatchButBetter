@@ -6,28 +6,28 @@ const HowItWorks: React.FC = () => {
       number: '1',
       title: 'Upload Your Profile',
       description: 'Create your profile with CV, skills, and preferences. Tell us what you\'re looking for.',
-      icon: '📋',
+      icon: '',
       color: 'purple'
     },
     {
       number: '2',
       title: 'Discover Opportunities',
       description: 'Browse through curated job opportunities that match your skills and career goals.',
-      icon: '🔍',
+      icon: '',
       color: 'blue'
     },
     {
       number: '3',
       title: 'Swipe to Match',
       description: 'Swipe right on jobs you love, left on those you don\'t. Companies do the same with profiles.',
-      icon: '📱',
+      icon: '',
       color: 'green'
     },
     {
       number: '4',
       title: 'Connect & Interview',
       description: 'When both parties swipe right, start chatting and schedule your interview immediately.',
-      icon: '🤝',
+      icon: '',
       color: 'orange'
     }
   ];

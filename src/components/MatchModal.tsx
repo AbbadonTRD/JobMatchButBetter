@@ -1,5 +1,6 @@
 import React from 'react';
 import { Job } from '@/data/jobData';
+import { PartyPopper } from 'lucide-react';
 
 interface MatchModalProps {
   job: Job;
@@ -27,7 +28,7 @@ const MatchModal: React.FC<MatchModalProps> = ({ job, onClose }) => {
       <div className="bg-white rounded-2xl max-w-md w-full p-6 animate-match-celebration">
         {/* Header */}
         <div className="text-center mb-6">
-          <div className="text-6xl mb-4 animate-float">🎉</div>
+          <div className="mb-4 flex justify-center animate-float"><PartyPopper className="w-16 h-16 text-pink-500" /></div>
           <h2 className="text-3xl font-bold text-foreground mb-2">It's a Match!</h2>
           <p className="text-muted-foreground">
             You and {job.company} are interested in each other!

@@ -1,5 +1,6 @@
 import React from 'react';
 import { Job } from '@/data/jobData';
+import { Check } from 'lucide-react';
 
 interface JobCardProps {
   job: Job;
@@ -63,7 +64,7 @@ const JobCard: React.FC<JobCardProps> = ({ job, isActive, onSwipe, swipeDirectio
             <ul className="space-y-1">
               {job.requirements.slice(0, 3).map((req, index) => (
                 <li key={index} className="text-sm text-muted-foreground flex items-center">
-                  <span className="text-green-600 mr-2">✓</span>
+                  <Check className="w-4 h-4 text-green-600 mr-2 flex-shrink-0" />
                   {req}
                 </li>
               ))}
@@ -93,7 +94,7 @@ const JobCard: React.FC<JobCardProps> = ({ job, isActive, onSwipe, swipeDirectio
             style={{ transitionTimingFunction: 'cubic-bezier(0.34, 1.56, 0.64, 1)' }}
             aria-label="Reject job"
           >
-            ✕
+           
           </button>
           <button
             onClick={() => onSwipe('right')}
@@ -101,7 +102,7 @@ const JobCard: React.FC<JobCardProps> = ({ job, isActive, onSwipe, swipeDirectio
             style={{ transitionTimingFunction: 'cubic-bezier(0.34, 1.56, 0.64, 1)' }}
             aria-label="Accept job"
           >
-            ♥
+           
           </button>
         </div>
       </div>

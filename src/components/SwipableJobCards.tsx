@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { motion, AnimatePresence, useMotionValue, useTransform } from "framer-motion";
+import { X } from 'lucide-react';
 
 // --- SVG Icon Components ---
 // (Adding the brand icons here so this component is self-contained)
@@ -186,7 +187,7 @@ export const SwipableJobCards = () => {
           onClick={() => swipe(-1)}
           className="w-16 h-16 bg-white border-2 border-stone-300 text-red-500 rounded-full flex items-center justify-center text-3xl font-bold hover:bg-red-50 transition active:scale-90"
         >
-          ✕
+          <X className="w-7 h-7" />
         </button>
         <button
           onClick={() => swipe(1)}

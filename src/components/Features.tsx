@@ -6,6 +6,7 @@ import { createPortal } from "react-dom";
 import { ScrollReveal } from "@/components/ui/scroll-reveal";
 import { motion, AnimatePresence } from "framer-motion";
 import { useLanguage } from "@/contexts/LanguageContext";
+import { Check } from 'lucide-react';
 
 const OVERLAY_STORAGE_KEY = 'features-interactive-overlay-seen';
 
@@ -140,7 +141,7 @@ const Features = () => {
               <IphoneMockup>
                 <div className="w-full h-full bg-white flex flex-col items-center justify-center pt-8 pb-4 px-6 text-center">
                   <div className="w-24 h-24 border-4 border-green-500 rounded-full flex items-center justify-center mb-6">
-                    <span className="text-5xl text-green-500">✓</span>
+                    <Check className="w-12 h-12 text-green-500" />
                   </div>
                   <h3 className="text-2xl font-bold mb-2">{t('features.applicationSent')}</h3>
                   <p className="text-stone-600 text-base mb-6">

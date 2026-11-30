@@ -21,7 +21,7 @@ export const jobData: Job[] = [
     description: 'Join our innovative team building next-generation web applications with React, TypeScript, and modern tools.',
     requirements: ['5+ years React experience', 'TypeScript proficiency', 'Modern CSS/Tailwind', 'Git workflows'],
     benefits: ['Remote work', 'Health insurance', '401k matching', 'Learning budget'],
-    logo: '🚀',
+    logo: 'TF',
     color: 'purple'
   },
   {
@@ -33,7 +33,7 @@ export const jobData: Job[] = [
     description: 'Build scalable data platforms and user-facing applications in a fast-paced startup environment.',
     requirements: ['Node.js & React', 'Database design', 'API development', 'Cloud platforms'],
     benefits: ['Equity package', 'Flexible hours', 'Premium healthcare', 'Team retreats'],
-    logo: '📊',
+    logo: 'DD',
     color: 'blue'
   },
   {
@@ -45,7 +45,7 @@ export const jobData: Job[] = [
     description: 'Lead infrastructure automation and deployment pipelines for sustainable technology solutions.',
     requirements: ['AWS/Azure experience', 'Kubernetes', 'CI/CD pipelines', 'Infrastructure as Code'],
     benefits: ['Environmental mission', 'Stock options', 'Unlimited PTO', 'Green commute bonus'],
-    logo: '🌱',
+    logo: 'GT',
     color: 'green'
   },
   {
@@ -57,7 +57,7 @@ export const jobData: Job[] = [
     description: 'Design beautiful, intuitive user experiences for web and mobile applications.',
     requirements: ['Figma expertise', 'Design systems', 'User research', 'Prototyping'],
     benefits: ['Creative freedom', 'Design conferences', 'Top-tier equipment', 'Wellness programs'],
-    logo: '🎨',
+    logo: 'CS',
     color: 'orange'
   },
   {
@@ -69,7 +69,7 @@ export const jobData: Job[] = [
     description: 'Build robust financial systems and APIs that handle millions of transactions securely.',
     requirements: ['Python/Java', 'Database optimization', 'Security practices', 'Microservices'],
     benefits: ['Financial bonuses', 'Learning stipend', 'Health & dental', 'Hybrid work'],
-    logo: '💰',
+    logo: 'FF',
     color: 'purple'
   },
   {
@@ -81,7 +81,7 @@ export const jobData: Job[] = [
     description: 'Create immersive gaming experiences using Unity and cutting-edge technologies.',
     requirements: ['Unity/Unreal Engine', 'C# programming', 'Game design', '3D graphics'],
     benefits: ['Game library access', 'Creative projects', 'Team gaming sessions', 'Flexible schedule'],
-    logo: '🎮',
+    logo: 'GF',
     color: 'blue'
   },
   {
@@ -93,7 +93,7 @@ export const jobData: Job[] = [
     description: 'Develop mobile health applications that improve patient outcomes and healthcare delivery.',
     requirements: ['React Native/Flutter', 'Healthcare compliance', 'API integration', 'App store deployment'],
     benefits: ['Healthcare mission', 'Professional development', 'Comprehensive benefits', 'Work-life balance'],
-    logo: '🏥',
+    logo: 'HT',
     color: 'green'
   }
 ];

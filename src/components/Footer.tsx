@@ -52,10 +52,10 @@ const Footer: React.FC = () => {
                 <div className="flex items-center gap-3 sm:gap-2 mb-8 sm:mb-0">
                   {[
                     { icon: 'X', symbol: '𝕏' },
-                    { icon: 'Discord', symbol: '💬' },
+                    { icon: 'Discord', symbol: '' },
                     { icon: 'GitHub', symbol: '⌘' },
-                    { icon: 'Chat', symbol: '💭' },
-                    { icon: 'Bolt', symbol: '⚡' },
+                    { icon: 'Chat', symbol: '' },
+                    { icon: 'Bolt', symbol: '' },
                   ].map((item, i) => (
                     <a
                       key={i}
