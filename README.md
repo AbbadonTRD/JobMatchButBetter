@@ -1,65 +1,75 @@
-# Welcome to your Lovable project
+<a href="https://abbadontrd.github.io/milk-jugglers-match-maker-21125/"><img src=".github/assets/banner.webp" alt="JobMatch, swipe your way to an apprenticeship" width="100%"></a>
 
-## Project info
+<p align="center">
+  <a href="https://abbadontrd.github.io/milk-jugglers-match-maker-21125/"><b>Website</b></a> &nbsp;·&nbsp;
+  <a href="#screenshots">Screenshots</a> &nbsp;·&nbsp;
+  <a href="#project-documents">Project documents</a> &nbsp;·&nbsp;
+  <a href="#run-it-locally">Run it locally</a>
+</p>
 
-**URL**: https://Jobmatch.fun
+<br>
 
-Changes made will be committed automatically to this repo.
+JobMatch is a school project about finding an apprenticeship the way you find everything else on your phone: you swipe. Companies post apprenticeships, students swipe through the ones that fit, and a match opens the door to an application. No endless cover letters.
 
-**Use your preferred IDE**
+The site presents the idea, lets you try the swiping in a demo, and holds every document the team of four produced along the way, from the project proposal to the shareholder pitch. It switches between German and English.
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+<br>
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+## Screenshots
 
-Follow these steps:
+<img src=".github/assets/screens.webp" alt="JobMatch landing page on a desktop browser and on a phone" width="100%">
 
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
+<br>
 
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
+## What is inside
 
-# Step 3: Install the necessary dependencies.
-npm i
+| Page | What it does |
+| --- | --- |
+| Home | The pitch, how it works, features, metrics, governance and a waitlist |
+| Start swiping | A swipeable stack of apprenticeship cards with a match screen |
+| Instant apply | How an application goes out with one tap after a match |
+| Profile boost | How students make their profile stand out |
+| Project structure | Work breakdown, network plan and Gantt chart of the project |
+| Success stories | Example matches |
 
-# Step 4: Start the development server with auto-reloading and an instant preview.
+<br>
+
+## Project documents
+
+All documents live in <code>public/documents</code> and open from the site.
+
+| Document | Format |
+| --- | --- |
+| Project proposal v1.10 | PDF |
+| Project status report | PDF |
+| Gantt chart | Excel |
+| Task and work package list | Excel |
+| Network plan | Visio |
+| Shareholder pitch | PDF and PowerPoint |
+
+<br>
+
+## Built with
+
+<table>
+  <tr><td><sub>FRAMEWORK</sub></td><td>React 18, TypeScript, Vite</td></tr>
+  <tr><td><sub>UI</sub></td><td>Tailwind CSS, shadcn/ui</td></tr>
+  <tr><td><sub>HOSTING</sub></td><td>GitHub Pages, deployed by GitHub Actions on every push to <code>main</code></td></tr>
+</table>
+
+<br>
+
+## Run it locally
+
+```bash
+git clone https://github.com/AbbadonTRD/milk-jugglers-match-maker-21125.git
+cd milk-jugglers-match-maker-21125
+npm ci
 npm run dev
 ```
 
-**Edit a file directly in GitHub**
+Then open `http://localhost:8080`.
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+<br>
 
-**Use GitHub Codespaces**
-
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
-
-## What technologies are used for this project?
-
-This project is built with:
-
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
-
-## How can I deploy this project?
-
-Simply open [Lovable](https://lovable.dev/projects/e5304bc0-2764-482a-86d9-073b596bfd19) and click on Share -> Publish.
-
-## Can I connect a custom domain to my Lovable project?
-
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/tips-tricks/custom-domain#step-by-step-guide)
+<sub>Built by <a href="https://github.com/AbbadonTRD">Tiago Cevallos</a> and the JobMatch project team in Switzerland.</sub>
